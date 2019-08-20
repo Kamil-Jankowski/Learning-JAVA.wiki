@@ -1,5 +1,4 @@
 ## Head First JAVA: 1. Chapter
-### Here you can find some of my exercises:
 
 Moja Pierwsza Aplikacja:
 ```java
