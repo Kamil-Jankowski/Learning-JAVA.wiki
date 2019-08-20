@@ -1,4 +1,4 @@
-# Welcome to the Kamil Jankowski Learning JAVA wiki!
+# Welcome to my Learning JAVA wiki!
 
 
-Here you can find some of the exercises I have done during my JAVA learning path.
+Here you can find solutions to some of the exercises I have done during my JAVA learning path.
