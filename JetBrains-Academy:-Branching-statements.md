@@ -36,7 +36,7 @@ _You should output "Will not crash" if everything will be all right; otherwise, 
 ```java
 import java.util.*;
 
-public class Main {
+public class BusTour {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         int busHeight = scanner.nextInt();
@@ -48,8 +48,7 @@ public class Main {
             if (busHeight >= bridgeHeight){
                 System.out.println("Will crash on bridge " + bridgeNumber);
                 break;
-            }
-            if (busHeight < bridgeHeight){
+            } else {
                 if (i == amountOfBridges-1){
                     System.out.println("Will not crash");
                 }
@@ -60,9 +59,11 @@ public class Main {
 ```
 ***
 
-**Profit:**
+**The (un)-ordered sequence:**
 
+_Write a program that reads a sequence of integer numbers and outputs **true** if the sequence is ordered (in ascending or descending order), otherwise, **false**. Keep in mind, if a number has the same value as the following number, it does not break the order._
 
+_The sequence ends with 0. Do not consider this number as a part of the sequence. The sequence always has at least one number (excluding 0)._
 ```java
 
 ```
