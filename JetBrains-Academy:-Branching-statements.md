@@ -65,46 +65,106 @@ _Write a program that reads a sequence of integer numbers and outputs **true** i
 
 _The sequence ends with 0. Do not consider this number as a part of the sequence. The sequence always has at least one number (excluding 0)._
 ```java
+import java.util.*;
 
+class Unordered {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        ArrayList<Integer> lista = new ArrayList<>();
+        int input;
+        boolean maleje = false;
+        boolean rosnie = false;
+        
+        while (scanner.hasNextInt()){
+            input = scanner.nextInt();
+            if (input == 0){
+                break;
+            } else {
+                lista.add(input);
+            }
+        }
+        if (lista.size() > 1){
+            for (int i = 0; i < lista.size()-1; i++){
+            if (lista.get(i) - lista.get(i+1) > 0){
+                    maleje = true;
+                } else if (lista.get(i) - lista.get(i+1) < 0){
+                    rosnie = true;
+                }
+            }
+        
+            if (maleje == rosnie){
+                System.out.println("false");
+            } else if (maleje ^ rosnie){
+                System.out.println("true");
+            }
+        } else {
+            System.out.println("true");
+        }
+    }
+}
 ```
 ***
 
-**Squares of natural numbers:**
+**The integer barrier:**
 
+_Write a program that reads a sequence of integer numbers in a loop and adds up all numbers. If a new number is equal to 0, the program must stop the loop and output the accumulated sum. When the sum is equal or exceeded **1000 (the barrier)**, the program should also stop and output the value equal to **sum - 1000**._
 
+_Note, the input can contain extra numbers. Just ignore them._
 ```java
+import java.util.Scanner;
 
+class Barrier {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int input;
+        int sum = 0;
+        int barrier = 1000;
+
+        while(scanner.hasNextInt()){
+            input = scanner.nextInt();
+            sum += input;
+            if (input == 0){
+                System.out.println(sum);
+                break;
+            }
+            if (sum >= barrier){
+                System.out.println(sum-barrier);
+                break;
+            }
+        }
+    }
+}
 ```
 ***
 
-**The length of the sequence:**
+**The Sequence:**
 
-
+_Write a program that prints a part of the sequence 1 2 2 3 3 3 4 4 4 4 5 5 5 5 5 ... (the number is repeated as many times, to what it equals to). The input to the program is a positive integer n: the number of the elements of the sequence the program should print. Output the sequence of numbers, written in a single line, space-separated._
 ```java
+import java.util.Scanner;
 
-```
-***
+class Sequence {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int n = scanner.nextInt();
+        int counter = 0;
+        int i = 1;
+	boolean running = true;
 
-**The sequence -1:**
-
-
-```java
-
-```
-***
-
-**The smallest value:**
-
-
-```java
-
-```
-***
-
-**The sum of elements:**
-
-
-```java
-
+        while (i <= n && running) {
+            int j = 1;
+            while (j <= i){
+                System.out.print(i + " ");
+                counter++;
+                j++;
+            	if (counter >= n){
+		    running = false;
+		    break;
+		}
+            }
+            i++;
+        }
+    }
+}
 ```
 ***
