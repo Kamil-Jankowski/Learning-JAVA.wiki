@@ -160,7 +160,8 @@ class DivisibleBy4 {
 
 **The smallest value:**
 
-_A user inputs a long number **M**. You need to find out what is the smallest long number **n** such that **n! > M**._
+_A user inputs a long number **M**. You need to find out what is the smallest long number **n** such that 
+**n! > M**._
 ```java
 import java.util.*;
 
