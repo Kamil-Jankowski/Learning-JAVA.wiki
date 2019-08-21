@@ -1,6 +1,6 @@
 ## Head First JAVA: 5. Chapter
 
-app:
+Statki:
 ```java
 class app
 {
