@@ -1,4 +1,4 @@
-## JetBrains Academy: while & do-while
+## JetBrains Academy: The while & do-while loops
 
 **Collatz conjecture:**
 
