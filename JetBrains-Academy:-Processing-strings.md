@@ -1,5 +1,64 @@
 ## JetBrains Academy: Processing strings
 
+**Create a euphonious word:**
+
+```java
+
+```
+***
+
+**Generating passwords:**
+
+```java
+
+```
+***
+
+**Maximum sequence of the same characters:**
+
+```java
+
+```
+***
+
+**Parse URL:**
+
+_You want to hack a website and get all available parameters. Print them "**key : value**". If you find the password (parameter **pass**), you should print it after all parameters. If a parameter doesn't have value print "**not found**"._
+
+_Note: The order of parameters should like as in the url. If a url does not contain parameter **pass**, do not print anything after parameters:
+`https://target.com/index.html?pass=12345&port=8080&cookie=&host=localhost`_
+```java
+import java.util.*;
+
+class UrlParse {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String url = scanner.nextLine();
+        String password = null;
+                
+        String[] websiteAndParameters = url.split("\\?");
+        String parameters = websiteAndParameters[1];
+        String[] parameter = parameters.split("&");
+
+        for (String p : parameter){
+            String[] keyValue = p.split("=");
+            if (keyValue.length == 1){
+                System.out.println(keyValue[0] + " : not found");
+            } else {
+                System.out.println(keyValue[0] + " : " + keyValue[1]);
+            }
+            if (keyValue[0].equals("pass") && keyValue.length > 1){
+                password = keyValue[1];
+            }
+        }
+        if (password != null){
+            System.out.println("password : " + password);
+        }
+    }
+}
+```
+***
+
 **Alphabetical order:**
 
 _Write a program that reads a string and output "true" only when the letters of the String are in alphabetical order, otherwise, "false"._
@@ -68,21 +127,98 @@ class Dna {
 ```
 ***
 
-**The (un)-ordered sequence:**
+**Convert a date:**
 
 ```java
 
 ```
 ***
 
-**The integer barrier:**
+**Count the number of times "ab" occur in a string:**
 
 ```java
 
 ```
 ***
 
-**The Sequence:**
+**Cutting out the middle of a string:**
+
+```java
+
+```
+***
+
+**Double characters:**
+
+```java
+
+```
+***
+
+**Find the first occurrence of the word "the":**
+
+```java
+
+```
+***
+
+**Move the first N characters:**
+
+```java
+
+```
+***
+
+**Number of occurrences - 1:**
+
+```java
+
+```
+***
+
+**Number of occurrences - 2:**
+
+```java
+
+```
+***
+
+**Palindrome:**
+
+```java
+
+```
+***
+
+**The longest word:**
+
+```java
+
+```
+***
+
+**The lucky ticket:**
+
+```java
+
+```
+***
+
+**The number of times two chars occur in a string - 1:**
+
+```java
+
+```
+***
+
+**The number of times two chars occur in a string - 2:**
+
+```java
+
+```
+***
+
+**The percentage of G and C characters:**
 
 ```java
 
