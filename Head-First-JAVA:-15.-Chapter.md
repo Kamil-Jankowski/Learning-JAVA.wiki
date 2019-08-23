@@ -67,6 +67,7 @@ public class MonikaIRobert implements Runnable{
 }
 ```
 
+Synchronizing:
 ```java
 package watki.wspolbieznosc;
 
