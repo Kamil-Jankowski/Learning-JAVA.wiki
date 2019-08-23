@@ -57,7 +57,7 @@ public class Piosenka implements Comparable<Piosenka>{
 }
 ```
 
-v1:
+Jukebox_v1:
 ```java
 import java.io.*;
 import java.util.*;
@@ -97,7 +97,7 @@ public class SzafaGrajaca1 {
 }
 ```
 
-v3:
+Jukebox_v3:
 ```java
 import java.io.*;
 import java.util.*;
@@ -137,7 +137,7 @@ public class SzafaGrajaca3 {
 }
 ```
 
-v4:
+Jukebox_v4:
 ```java
 import java.io.*;
 import java.util.*;
@@ -192,7 +192,7 @@ public class SzafaGrajaca4 {
 }
 ```
 
-v5:
+Jukebox_v5:
 ```java
 import java.io.BufferedReader;
 import java.io.File;
@@ -249,7 +249,7 @@ public class SzafaGrajaca5 {
 }
 ```
 
-v6:
+Jukebox_v6:
 ```java
 import java.io.BufferedReader;
 import java.io.File;
@@ -302,7 +302,7 @@ public class SzafaGrajaca6 {
 }
 ```
 
-v8:
+Jukebox_v8:
 ```java
 import java.io.*;
 import java.util.*;
