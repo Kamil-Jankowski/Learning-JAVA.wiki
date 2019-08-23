@@ -174,8 +174,26 @@ class Dna {
 
 **Count the number of times "ab" occur in a string:**
 
+_Write a program that reads a string from the standard input and outputs the number of times that "ab" occurs in the string._
 ```java
+import java.util.*;
 
+class AbCounter {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String letters = scanner.nextLine();
+        int counter = 0;
+
+        for (int i = 0; i < letters.length()-1; i++){
+            if (letters.charAt(i) == 'a'){
+                if (letters.charAt(i+1) == 'b'){
+                    counter++;
+                }
+            }
+        }
+        System.out.println(counter);
+    }
+}
 ```
 ***
 
