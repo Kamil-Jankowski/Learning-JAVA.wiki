@@ -182,7 +182,7 @@ _Write a program that reads a string, and then outputs the string without its mi
 ```java
 import java.util.*;
 
-class Main {
+class MiddleOut {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         String word = scanner.nextLine();
@@ -246,8 +246,29 @@ class Main {
 
 **The longest word:**
 
-```java
+_In the given string find the first longest word and output it._
 
+_Given a string in a single line. Words in the string are separated by a single space._
+
+_Output the longest word. If there are several such words, you should output the one, which occurs earlier._
+```java
+import java.util.*;
+
+class Longest {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String sentence = scanner.nextLine();
+        String[] words = sentence.split(" ");
+        String longest = words[0];
+
+        for (int i = 0; i < words.length-1; i++){
+            if (longest.length() < words[i+1].length()){
+                longest = words[i+1];
+            }
+        }
+        System.out.println(longest);
+    }
+}
 ```
 ***
 
