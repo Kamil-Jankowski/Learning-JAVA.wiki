@@ -2,6 +2,16 @@
 
 **Create a euphonious word:**
 
+_All the letters of the English alphabet are divided into vowels and consonants._
+
+* _The vowels are: a, e, i, o, u, y._
+* _The remaining letters are consonants._
+
+_A word is considered euphonious if it has not three or more vowels or consonants in a row. Otherwise, it is considered discordant._
+
+_Your task is to create euphonious words from discordant. You can insert any letters inside word. You should output the minimum number of characters needed to create a euphonious word from a given word._
+
+_For example, word "schedule" is considered discordant because it has three consonants in a row - "sch". To create a euphonious word you need to add any vowel between 's' and 'c' or between 'c' and 'h'._
 ```java
 
 ```
