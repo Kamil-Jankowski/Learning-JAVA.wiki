@@ -178,8 +178,27 @@ class Dna {
 
 **Cutting out the middle of a string:**
 
+_Write a program that reads a string, and then outputs the string without its middle character when the length is odd, and without the middle 2 characters when the length is even._
 ```java
+import java.util.*;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String word = scanner.nextLine();
+
+        if(word.length() % 2 == 0){
+            String start = word.substring(0, word.length()/2-1);
+            String end = word.substring(word.length()/2+1);
+            word = start.concat(end);
+        } else {
+            String start = word.substring(0, word.length()/2);
+            String end = word.substring(word.length()/2+1);
+            word = start.concat(end);
+        }
+        System.out.println(word);
+    }
+}
 ```
 ***
 
