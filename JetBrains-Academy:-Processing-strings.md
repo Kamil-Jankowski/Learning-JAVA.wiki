@@ -204,8 +204,23 @@ class MiddleOut {
 
 **Double characters:**
 
+_Write a program that reads a string and then output another string with doubled characters._
 ```java
+import java.util.*;
 
+class Double {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String word = scanner.nextLine();
+        String wordDouble = "";
+
+        for (int i = 0; i < word.length(); i++){
+            char temp = word.charAt(i);
+            wordDouble = wordDouble.concat(temp + "" + temp);
+        }
+        System.out.println(wordDouble);
+    }
+}
 ```
 ***
 
