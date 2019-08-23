@@ -13,7 +13,32 @@ _Your task is to create euphonious words from discordant. You can insert any let
 
 _For example, word "schedule" is considered discordant because it has three consonants in a row - "sch". To create a euphonious word you need to add any vowel between 's' and 'c' or between 'c' and 'h'._
 ```java
+import java.util.*;
 
+public class Euphonius {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String input = scanner.nextLine();
+        String[] word = input.split("");
+        int counter = 0;
+        ArrayList<String> vowels = new ArrayList<>(Arrays.asList(new String[] {"a", "e", "i", "o", "u", "y"}));
+                
+        for (int i = 0; i < word.length; i++){
+            if (word.length - i > 2){
+                if(vowels.contains(word[i]) && vowels.contains(word[i+1]) && vowels.contains(word[i+2])){
+                    counter++;
+                    i++;
+                } else if(!vowels.contains(word[i]) && !vowels.contains(word[i+1]) && !vowels.contains(word[i+2])){
+                    counter++;
+                    i++;
+                }
+            } else {
+                break;
+            }
+        }
+        System.out.println(counter);
+    }
+}
 ```
 ***
 
