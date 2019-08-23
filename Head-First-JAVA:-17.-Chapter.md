@@ -1,7 +1,5 @@
 ## Head First JAVA: 17. Chapter
 
-### JWS
-
 WelcomeJWS:
 ```java
 package com.kj;
