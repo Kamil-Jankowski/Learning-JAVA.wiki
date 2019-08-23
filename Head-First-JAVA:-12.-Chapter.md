@@ -86,6 +86,29 @@ public class ArchiwizatorStanuGry {
 ***
 ### Quiz Cards
 
+Card:
+```java
+package eKarteczki;
+
+class KartaKwizowa {
+    private String pytanie;
+    private String odpowiedz;
+
+    KartaKwizowa(String p, String o){
+        pytanie = p;
+        odpowiedz = o;
+    }
+
+    String getPytanie() {
+        return pytanie;
+    }
+
+    String getOdpowiedz() {
+        return odpowiedz;
+    }
+}
+```
+
 Editor:
 ```java
 package eKarteczki;
@@ -219,29 +242,6 @@ public class KartaKwizowaEdytor {
             System.out.println("Nie można zapisać pliku kart!");
             ex.printStackTrace();
         }
-    }
-}
-```
-
-Card:
-```java
-package eKarteczki;
-
-class KartaKwizowa {
-    private String pytanie;
-    private String odpowiedz;
-
-    KartaKwizowa(String p, String o){
-        pytanie = p;
-        odpowiedz = o;
-    }
-
-    String getPytanie() {
-        return pytanie;
-    }
-
-    String getOdpowiedz() {
-        return odpowiedz;
     }
 }
 ```
