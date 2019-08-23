@@ -1,7 +1,5 @@
 ## Head First JAVA: 15. Chapter
 
-### Threads
-
 Bank account:
 ```java
 package watki.wspolbieznosc;
