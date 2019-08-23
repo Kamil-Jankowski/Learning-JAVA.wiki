@@ -44,6 +44,9 @@ public class Euphonius {
 
 **Generating passwords:**
 
+_The password is hard to crack if it contains at least A uppercase letters, at least B lowercase letters, at least C digits and includes exactly N symbols. Also, a password cannot contain two or more same characters coming one after another. For a given numbers A, B, C, N you should output password that matches these requirements._
+
+`3 4 1 8` > `PaSsw0rD`
 ```java
 
 ```
