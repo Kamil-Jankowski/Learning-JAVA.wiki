@@ -48,7 +48,105 @@ _The password is hard to crack if it contains at least A uppercase letters, at l
 
 `3 4 1 8` > `PaSsw0rD`
 ```java
+import java.util.*;
 
+public class PasswordGenerator {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int a = scanner.nextInt();
+        int b = scanner.nextInt();
+        int c = scanner.nextInt();
+	int digitCount = 0;
+        int n = scanner.nextInt();
+        char[] passElements = new char[n];
+	char[] bigLetters = new char[a];
+
+        if (a+b+c <= n){
+            // big letters generator - different
+            for (int i = 0; i < a; i++){
+                char tmp = (char) (Math.random() * 25 + 65);
+	        if (i > 0){
+	            while(tmp == bigLetters[i-1]){
+	  	        tmp = (char) (Math.random() * 25 + 65);
+		    }
+                }
+	        bigLetters[i] = tmp;
+	        // big letters placement
+	        if (a <= (n-1)/2+1){
+		    passElements[i*2] = bigLetters[i];
+	        } else {
+		    passElements[i] = bigLetters[i];
+	        }
+	    }
+            
+            // small letters generator - different
+	    for (int i = 0; i < b; i++){
+                char tmp = (char) (Math.random() * 25 + 97);
+	        if (i > 0){
+		    while(tmp == passElements[i-1]){
+	    	        tmp = (char) (Math.random() * 25 + 97);
+		    }
+	        }
+	        for(int j = 0; j < n; j++){
+		    if (b <= n/2){
+	 	        passElements[i*2+1] = tmp;
+		        break;
+		    } else {
+		        if(passElements[j] == 0){
+			    passElements[j] = tmp;
+			    break;
+		        }
+		    }
+ 	        }
+	    }
+
+            // digits generator
+	    for (int i = 0; i < n; i++){
+                if (digitCount == c){
+		    break;
+	        }
+	        if (passElements[i] == 0){
+		    char tmp = (char) (Math.random() * 10 + 48);
+		    if (i > 0){
+	  	        while(tmp == passElements[i-1]){
+			    tmp = (char) (Math.random() * 10 + 48);
+		        }
+		        passElements[i] = tmp;
+		        digitCount++;
+		    } else {
+	                passElements[i] = tmp;
+		        digitCount++;
+		    }
+	        }	
+            }
+			
+	    if (a+b+c < n) {
+                // additional small letters generator
+                for (int i = 0; i < n; i++){
+                    char tmp = (char) (Math.random() * 25 + 97);
+		    if (passElements[i] == 0){
+		        if (i > 0 && i != passElements.length-1){
+			    while(tmp == passElements[i-1] || tmp == passElements[i+1]){
+			        tmp = (char) (Math.random() * 25 + 97);
+			    }
+			    passElements[i] = tmp;
+		        } else if (i > 1 && i == passElements.length-1){
+			    while(tmp == passElements[i-1]){
+			        tmp = (char) (Math.random() * 25 + 97);
+			    }
+			    passElements[i] = tmp;
+		        } else {
+			    passElements[i] = tmp;
+		        }
+		    }
+                }
+            }  
+        } else {
+            System.out.println("Parameters invalid to create password");
+        }
+        System.out.println(String.valueOf(passElements));
+    }
+}
 ```
 ***
 
