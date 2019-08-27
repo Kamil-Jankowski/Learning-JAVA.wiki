@@ -152,6 +152,9 @@ public class PasswordGenerator {
 
 **Maximum sequence of the same characters:**
 
+_For a given string you need to find a length of the maximum sequence containing only same characters._
+
+_The input string could be empty._
 ```java
 
 ```
