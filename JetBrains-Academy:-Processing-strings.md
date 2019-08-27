@@ -302,7 +302,26 @@ _For instance, the input **2007-07-21** will result in the following output **07
 
 _The program must print **"Incorrect input"** if the date is not possible. Assume that every month has 31 days and that the year, month or day cannot be 0 (or 00)._
 ```java
+import java.util.*;
 
+class SimpleDateConverter {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String[] dateInput = scanner.nextLine().split("-");
+        int dayMax = 31;
+        int monthMax = 12;
+        int year = Integer.valueOf(dateInput[0]);
+        int month = Integer.valueOf(dateInput[1]);
+        int day = Integer.valueOf(dateInput[2]);
+
+        if (year <= 0 || month <= 0 || month > monthMax || day <= 0 || day > dayMax){
+            System.out.println("Incorrect input");
+        } else {
+            String dateUs = String.format("%s/%s/%s", dateInput[1], dateInput[2], dateInput[0]);
+            System.out.println(dateUs);
+        }
+    }
+}
 ```
 ***
 
