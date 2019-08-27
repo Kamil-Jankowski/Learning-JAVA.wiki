@@ -296,6 +296,11 @@ class Dna {
 
 **Convert a date:**
 
+_Write a program that takes a date string formatted as **YYYY-MM-DD** as input, then converts and outputs it as **MM/DD/YYYY**._
+
+_For instance, the input **2007-07-21** will result in the following output **07/21/2007**._
+
+_The program must print **"Incorrect input"** if the date is not possible. Assume that every month has 31 days and that the year, month or day cannot be 0 (or 00)._
 ```java
 
 ```
