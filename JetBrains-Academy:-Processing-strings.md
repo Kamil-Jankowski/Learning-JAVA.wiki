@@ -156,7 +156,35 @@ _For a given string you need to find a length of the maximum sequence containing
 
 _The input string could be empty._
 ```java
+import java.util.*;
 
+public class LongestSequence {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String letters = scanner.nextLine();
+        int currentMax = 0;
+        int counter = 1;
+
+        if (letters.length() != 0){
+            currentMax = 1;
+            if (letters.length() > 1){
+                for (int i = 1; i < letters.length(); i++){
+                    if (letters.charAt(i) == letters.charAt(i-1)){
+                        counter++;
+                        if (currentMax < counter){
+                            currentMax = counter;
+                        }
+                        continue;
+                    }
+                    counter = 1;
+                }
+            } else {
+                currentMax = 1;
+            }
+        } 
+        System.out.println(currentMax);
+    }
+}
 ```
 ***
 
