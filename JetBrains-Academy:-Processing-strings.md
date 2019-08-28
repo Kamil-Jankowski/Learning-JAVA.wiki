@@ -477,8 +477,29 @@ class Double {
 
 **Find the first occurrence of the word "the":**
 
-```java
+_Write a program that takes a sentence as input and returns the index of the first occurrence of the word **"the"**, regardless of the capitalization. If there is no occurrence of it must output -1._
 
+_For instance, if the sentence is **“The apple is red.”** the output should be 0, if the sentence is **“I ate the red apple.”** the output should be 6, and if the sentence is **“I love apples.”** the output should be -1._
+
+_Note, **the** and **The** are equal._
+```java
+import java.util.*;
+
+class TheFinder {
+    static Locale plLocale = new Locale.Builder().setLanguage("pl").setRegion("PL").build();
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String sentence = scanner.nextLine().toLowerCase(plLocale);
+
+        if (sentence.contains("the")){
+            int place = sentence.indexOf("the");
+            System.out.println(place);
+        } else {
+            System.out.println("-1");
+        }
+    }
+}
 ```
 ***
 
