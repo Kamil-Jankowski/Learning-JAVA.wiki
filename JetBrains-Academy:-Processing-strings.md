@@ -461,7 +461,24 @@ _Note, in the string **"bbb"** , the sequence **"bb"** occurs two times._
 
 _The single input line contains a string and two characters: `abcd b c`._
 ```java
+import java.util.Scanner;
 
+class TwoCharsCounter {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        char[] input = scanner.next().toCharArray();
+        char key1 = scanner.next().charAt(0);
+        char key2 = scanner.next().charAt(0);
+        int counter = 0;
+
+        for (int i = 0; i < input.length - 1; i++){
+            if (input[i] == key1 && input[i+1] == key2){
+                counter++;
+            }
+        }
+        System.out.println(counter);
+    }
+}
 ```
 ***
 
