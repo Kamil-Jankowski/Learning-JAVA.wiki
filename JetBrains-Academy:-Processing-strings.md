@@ -402,7 +402,7 @@ class LeapYear {
 ```
 ***
 
-**Count the number of occurrences**
+**Count the number of occurrences:**
 
 _Write a program that counts the number of occurrences of a given character in a string._
 
@@ -453,7 +453,7 @@ class AbCounter {
 ```
 ***
 
-**Count the number of times two chars occur in a string**
+**Count the number of times two chars occur in a string:**
 
 _Write a program that counts the number of times that the two characters occur consecutively in a string. The order of characters should be the same as in the input._
 
@@ -587,15 +587,11 @@ class Moving {
 ```
 ***
 
-**Number of occurrences - 1:**
+**Number of occurrences:**
 
-```java
+_Write a program that finds the frequency of occurrences of substring in given string._
 
-```
-***
-
-**Number of occurrences - 2:**
-
+_The first input line contains a string, the second one contains a substring._
 ```java
 
 ```
