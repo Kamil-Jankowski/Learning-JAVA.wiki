@@ -323,6 +323,83 @@ class SimpleDateConverter {
     }
 }
 ```
+Improved:
+```java
+import java.util.*;
+
+public class DateConverter {
+    public static void main(String []args){
+        Scanner scanner = new Scanner(System.in);
+        final int MONTH_MAX = 12;
+        int dayMax = 31;
+        boolean running = true;
+        // loop program until correct input is provided
+        while (true){
+            System.out.println("Please enter date to be converted (YYYY-MM-DD  >>>  mm/dd/yyyy):");
+            String dateIn = scanner.nextLine();
+            // check if date has required amount of signs
+            if (dateIn.length() == 10){    
+                char delimiter1 = dateIn.charAt(4), delimiter2 = dateIn.charAt(7);
+                String digitsString = dateIn.substring(0, 4)+""+dateIn.substring(5, 7)+""+dateIn.substring(8);
+                char[] digits = digitsString.toCharArray();
+                // check if all signs apart from delimiters are numbers
+                for (char ch : digits) {
+                    if (ch >= 48 && ch <= 57) {
+                        running = true;
+                    } else {
+                        running = false;
+                        break;
+                    }
+                }
+                // check if delimiters are '-'
+                if (delimiter1 == '-' && delimiter2 == '-' && running){
+                    String[] date = dateIn.split("-");
+                    int year = Integer.valueOf(date[0]);
+                    int month = Integer.valueOf(date[1]);
+                    int day = Integer.valueOf(date[2]);
+                    // check if this is a leap year, and adjust number of maximum days for February
+                    if (year > 1582 && year <= 4500 && month == 2){
+                        if(LeapYear.leapYearCheck(year)){
+                            dayMax = 29;
+                        } else {
+                            dayMax = 28;
+                        }
+                    } else {
+                    // if it is not February then adjust dayMax accordingly 
+                        if (month > 1 && month < 8 && month % 2 == 0 || month > 7 && month <= MONTH_MAX && month % 2 != 0){
+                            dayMax = 30;
+                        }
+                    }
+                    // verify if year, month and day exist
+                    if (year <= 0 || month <= 0 || day <= 0 || month > MONTH_MAX || day > dayMax){
+                        System.out.println("Incorrect input - there is no such day, or was, and there never will...");
+                        continue;
+                    } else {
+                        String dateUs = String.format("%s/%s/%s",date[1] ,date[2] ,date[0]);
+                        System.out.println(dateUs);
+                    }
+                    break;
+                } else {
+                    System.out.println("Incorrect date format");
+                }
+            } else {
+                System.out.println("Incorrect input - date is to short");
+                continue;
+            }
+        }
+    }
+}
+// class verifying the leap year occurrence
+class LeapYear {
+    public static boolean leapYearCheck (int y){
+        if (y % 4 == 0 && y % 100 != 0 || y % 400 == 0){
+            return true;
+        } else {
+            return false;
+        }
+    }
+}
+```
 ***
 
 **Count the number of times "ab" occur in a string:**
