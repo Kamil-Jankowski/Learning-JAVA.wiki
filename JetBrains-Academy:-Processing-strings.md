@@ -402,6 +402,32 @@ class LeapYear {
 ```
 ***
 
+**Count the number of occurrences**
+
+_Write a program that counts the number of occurrences of a given character in a string._
+
+_The single input line contains a string and a character separated by a space._
+```java
+import java.util.Scanner;
+
+class SimpleCounter {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        char[] input = scanner.next().toCharArray();
+        char key = scanner.next().charAt(0);
+        int counter = 0;
+
+        for (char ch : input){
+            if (ch == key){
+                counter++;
+            }
+        }
+        System.out.println(counter);
+    }
+}
+```
+***
+
 **Count the number of times "ab" occur in a string:**
 
 _Write a program that reads a string from the standard input and outputs the number of times that "ab" occurs in the string._
@@ -424,6 +450,18 @@ class AbCounter {
         System.out.println(counter);
     }
 }
+```
+***
+
+**Count the number of times two chars occur in a string**
+
+_Write a program that counts the number of times that the two characters occur consecutively in a string. The order of characters should be the same as in the input._
+
+_Note, in the string **"bbb"** , the sequence **"bb"** occurs two times._
+
+_The single input line contains a string and two characters: `abcd b c`._
+```java
+
 ```
 ***
 
