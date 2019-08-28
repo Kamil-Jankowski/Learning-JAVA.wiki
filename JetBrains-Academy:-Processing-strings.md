@@ -560,8 +560,30 @@ class TheFinder {
 
 **Move the first N characters:**
 
-```java
+_Write a program that reads a string **s** and an int **n**, and then moves the first **n** characters of **s** to the end of the string. The program must output the changed string. If **n** is greater than the length of the string, it must output the string unchanged._
 
+_Note, the `substring` method can help you, but you may choose another way to solve the problem._
+
+_The single input line contains **s** and **n** separated by a space: `Hello 3`_
+```java
+import java.util.Scanner;
+
+class Moving {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String input = scanner.next();
+        int key = scanner.nextInt();
+
+        if (key < input.length()){
+            String firstPart = input.substring(0, key);
+            String secondPart = input.substring(key);
+            String output = secondPart.concat(firstPart);
+            System.out.println(output);
+        } else {
+            System.out.println(input);
+        }
+    }
+}
 ```
 ***
 
