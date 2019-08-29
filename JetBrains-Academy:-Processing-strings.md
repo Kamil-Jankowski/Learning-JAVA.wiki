@@ -599,8 +599,49 @@ _The first input line contains a string, the second one contains a substring._
 
 **Palindrome:**
 
-```java
+_Write a program that reads a string and checks whether it is a palindrome, i.e. it reads the same both left-to-right and right-to-left._
 
+_The program must output **“yes”** if the string is a palindrome and **“no”** otherwise._
+```java
+import java.util.*;
+
+class Palindrome {         
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String input = scanner.next();
+        String output = "";
+        String palindrome = "no";
+        
+        for (int i = input.length()-1; i >= 0; i--){
+            output = output +""+ input.charAt(i);
+        }
+        if (input.equalsIgnoreCase(output)){
+            palindrome = "yes";
+        }
+        System.out.println(palindrome);
+    }
+}
+```
+or:
+```java
+import java.util.*;
+
+class Palindrome {
+    static Locale plLocale = new Locale.Builder().setLanguage("pl").setRegion("PL").build();
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        char[] input = scanner.next().toLowerCase(plLocale).toCharArray();
+        String palindrome = "yes";
+
+        for (int i = 0; i < input.length/2 + 1; i++){
+            if (input[i] != input[input.length-1-i]){
+                palindrome = "no";
+            }
+        }
+        System.out.println(palindrome);
+    }
+}
 ```
 ***
 
