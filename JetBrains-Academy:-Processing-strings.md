@@ -643,6 +643,25 @@ class Palindrome {
     }
 }
 ```
+or:
+```java
+import java.util.*;
+
+class Palindrome {         
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+       	StringBuilder word = new StringBuilder(scanner.next());
+	String input = word.toString();
+        String output = word.reverse().toString();
+        String palindrome = "no";
+        
+        if (input.equalsIgnoreCase(output)){
+            palindrome = "yes";
+        }
+        System.out.println(palindrome);
+    }
+}
+```
 ***
 
 **The longest word:**
