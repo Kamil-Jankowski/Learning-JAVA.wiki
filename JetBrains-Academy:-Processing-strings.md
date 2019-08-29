@@ -738,19 +738,57 @@ class LuckyNumber {
     }
 }
 ```
-***
-
-**The number of times two chars occur in a string - 1:**
-
+or:
 ```java
+import java.util.Scanner;
 
+class LuckyNumber {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String[] number = scanner.nextLine().split("");
+        int sumFirst = 0;
+        int sumLast = 0;
+	String ticket = "Regular";
+	// for length 4 and more
+	for (int i = 0; i < number.length/2 && i < 3; i++){
+	    sumFirst += Integer.parseInt(number[i]);
+	    sumLast += Integer.parseInt(number[number.length-1 - i]);
+	}
+		
+	if (sumFirst == sumLast){
+	    ticket = "Lucky";
+	}
+	System.out.println(ticket);
+    }
+}
 ```
 ***
 
-**The number of times two chars occur in a string - 2:**
+**The number of times two chars occur in a string:**
 
+_Write a program that takes a string and two characters from the standard input and then prints the number of time the two characters occur consecutively in the string (in any order)._
+
+_The single input line contains a string and two characters: `abcd b c`._
 ```java
+import java.util.Scanner;
 
+class TwoCharsCounterV2 {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        char[] input = scanner.next().toCharArray();
+        char key1 = scanner.next().charAt(0);
+        char key2 = scanner.next().charAt(0);
+        int counter = 0;
+
+        for (int i = 0; i < input.length - 1; i++){
+            if (input[i] == key1 && input[i+1] == key2 || 
+                input[i] == key2 && input[i+1] == key1){
+                    counter++;
+                }
+        }
+        System.out.println(counter);
+    }
+}
 ```
 ***
 
