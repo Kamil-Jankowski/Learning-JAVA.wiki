@@ -794,6 +794,14 @@ class TwoCharsCounterV2 {
 
 **The percentage of G and C characters:**
 
+_GC-content is an important feature of the genome sequences and is defined as the percentage ratio of the sum of all guanines and cytosines to the overall number of nucleic bases in the genome sequence._
+_Write a program, which calculates the percentage of G characters (guanine) and C characters (cytosine) in the entered string. Your program should be case independent._
+
+_For example, in the string **"acggtgttat"** the percentage of characters G and C equals to **4/10 ⋅ 100 = 40.0**, where 4 is the number of symbols G and C, and 10 is the length of the string._
+
+_The single input line contains a sequence._
+
+_Output: The percentage of G an C characters as a double. Do not round/format the value, output it as is._
 ```java
 
 ```
