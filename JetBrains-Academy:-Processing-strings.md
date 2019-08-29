@@ -602,7 +602,7 @@ class Occurrence {
 	String key = scanner.nextLine();
 	int counter = 0;
 	
-	for (int i = 0; i >= 0 && i < sentence.length(); i++){
+	for (int i = 0; i < sentence.length(); i++){
 	    i = sentence.indexOf(key, i);
 	    if (i >= 0){
 		counter++;
