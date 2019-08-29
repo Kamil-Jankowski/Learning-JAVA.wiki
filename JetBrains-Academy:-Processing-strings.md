@@ -593,7 +593,26 @@ _Write a program that finds the frequency of occurrences of substring in given s
 
 _The first input line contains a string, the second one contains a substring._
 ```java
+import java.util.Scanner;
 
+class Occurrence {
+    public static void main(String[] args){
+	Scanner scanner = new Scanner(System.in);
+	String sentence = scanner.nextLine();
+	String key = scanner.nextLine();
+	int counter = 0;
+	
+	for (int i = 0; i >= 0 && i < sentence.length(); i++){
+	    i = sentence.indexOf(key, i);
+	    if (i >= 0){
+		counter++;
+	    } else {
+	    break;
+	    }
+        }
+	System.out.println(counter);		
+    }
+}
 ```
 ***
 
