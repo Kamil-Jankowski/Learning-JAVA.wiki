@@ -713,8 +713,30 @@ class Longest {
 
 **The lucky ticket:**
 
-```java
+_Paul loves to ride public transport and after receiving the ticket, he immediately checks whether he got the lucky one. A ticket is considered a lucky one if the sum of the first three numbers in this ticket matches the sum of the last three numbers in the same ticket._
 
+_However, Paul does not count well in head that is why he asks you to write the program, which will check the equality of the sums and display "Lucky" if the sums match, and "Regular" if the sums differ._
+
+_A string of six digits is provided as input to the program._
+
+_You need to print out only the word **"Lucky"** or **"Regular"** with a capital letter (without quotes)._
+```java
+import java.util.Scanner;
+
+class LuckyNumber {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String[] number = scanner.nextLine().split("");
+        int sumFirst = Integer.parseInt(number[0]) + Integer.parseInt(number[1]) + Integer.parseInt(number[2]);
+        int sumLast = Integer.parseInt(number[3]) + Integer.parseInt(number[4]) + Integer.parseInt(number[5]);
+	String ticket = "Regular";
+	
+	if (sumFirst == sumLast){
+	    ticket = "Lucky";
+	}
+	System.out.println(ticket);
+    }
+}
 ```
 ***
 
