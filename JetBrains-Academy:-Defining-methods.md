@@ -2,8 +2,17 @@
 
 **Calculating factorials:**
 
-```java
+_Write a method that calculates the factorial of a given number._
 
+_The **factorial of n** is calculated by the product of integer number **from 1 to n (inclusive)**. The factorial of 0 is equal to 1._
+```java
+public static long factorial(long n) {
+    long result = 1;
+    for (int i = 1; i <= n; i++){
+        result *= i;
+    }
+    return result;
+}
 ```
 ***
 
@@ -26,8 +35,6 @@
 _Given the method named `getNumberOfMaxParam` that takes three integer numbers. It should return the number of the first max in the order of the method parameters._
 
 _The first parameter has the number 1, the second one is 2, the third one is 3._
-
-_Write a body of the method._
 ```java
 public static int getNumberOfMaxParam(int a, int b, int c) {
     int max = 0;
@@ -49,21 +56,9 @@ _Given the method named `extractInt` that takes a double value and returns an in
 
 _Write a body of the method. It should return only the integer part of the given value._
 ```java
-import java.util.Scanner;
-
-public class Main {
-
-    public static int extractInt(double d) {
-        int i = (int) d;
-        return i;
-    }
-
-    /* Do not change code below */
-    public static void main(String args[]) {
-        final Scanner scanner = new Scanner(System.in);
-        final double d = scanner.nextDouble();
-        System.out.println(extractInt(d));
-    }
+public static int extractInt(double d) {
+    int i = (int) d;
+    return i;
 }
 ```
 ***
@@ -109,22 +104,10 @@ _Implement a method for checking the given English letter is a vowel or not. The
 
 _Do not consider the letter 'y' as a vowel._
 ```java
-import java.util.*;
-
-public class Main {
-
-    public static boolean isVowel(char ch) {
-        List<Character> vowels = Arrays.asList('a', 'e', 'i', 'o', 'u');
-        ch = Character.toLowerCase(ch);
-        return vowels.contains(ch);
-    }
-
-    /* Do not change code below */
-    public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        char letter = scanner.nextLine().charAt(0);
-        System.out.println(isVowel(letter) ? "YES" : "NO");
-    }
+public static boolean isVowel(char ch) {
+    List<Character> vowels = Arrays.asList('a', 'e', 'i', 'o', 'u');
+    ch = Character.toLowerCase(ch);
+    return vowels.contains(ch);
 }
 ```
 ***
