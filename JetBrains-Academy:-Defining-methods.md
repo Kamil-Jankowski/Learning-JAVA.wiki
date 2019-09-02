@@ -51,8 +51,13 @@ public class Main {
 ```
 ***
 
-**asdf:**
+**Find the max of three numbers:**
 
+_Given the method named `getNumberOfMaxParam` that takes three integer numbers. It should return the number of the first max in the order of the method parameters._
+
+_The first parameter has the number 1, the second one is 2, the third one is 3._
+
+_Write a body of the method._
 ```java
 
 ```
