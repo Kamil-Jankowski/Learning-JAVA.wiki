@@ -36,7 +36,8 @@ import java.util.*;
 public class Main {
 
     public static boolean isVowel(char ch) {
-        List<Character> vowels = Arrays.asList('a', 'A', 'e', 'E', 'i', 'I', 'o', 'O', 'u', 'U');
+        List<Character> vowels = Arrays.asList('a', 'e', 'i', 'o', 'u');
+        ch = Character.toLowerCase(ch);
         return vowels.contains(ch);
     }
 
