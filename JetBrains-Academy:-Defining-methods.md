@@ -59,7 +59,17 @@ _The first parameter has the number 1, the second one is 2, the third one is 3._
 
 _Write a body of the method._
 ```java
-
+public static int getNumberOfMaxParam(int a, int b, int c) {
+    int max = 0;
+    if (a >= b && a >= c){ 
+        max = 1;
+    } else if (b > a && b >= c){
+        max = 2;
+    } else if (c > a && c > b){
+        max = 3;
+    }
+    return max;
+}
 ```
 ***
 
