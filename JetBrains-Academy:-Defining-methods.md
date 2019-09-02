@@ -1,5 +1,48 @@
 ## JetBrains Academy: Defining methods
 
+**Calculating factorials:**
+
+```java
+
+```
+***
+
+**Composite numbers:**
+
+```java
+
+```
+***
+
+**Division:**
+
+```java
+
+```
+***
+
+**Find the max of three numbers:**
+
+_Given the method named `getNumberOfMaxParam` that takes three integer numbers. It should return the number of the first max in the order of the method parameters._
+
+_The first parameter has the number 1, the second one is 2, the third one is 3._
+
+_Write a body of the method._
+```java
+public static int getNumberOfMaxParam(int a, int b, int c) {
+    int max = 0;
+    if (a >= b && a >= c){ 
+        max = 1;
+    } else if (b > a && b >= c){
+        max = 2;
+    } else if (c > a && c > b){
+        max = 3;
+    }
+    return max;
+}
+```
+***
+
 **Integer part of a number:**
 
 _Given the method named `extractInt` that takes a double value and returns an integer value._
@@ -22,6 +65,41 @@ public class Main {
         System.out.println(extractInt(d));
     }
 }
+```
+***
+
+**Raise to the power:**
+
+```java
+
+```
+***
+
+**Sum of numbers in the range:**
+
+```java
+
+```
+***
+
+**The sign of a number:**
+
+```java
+
+```
+***
+
+**Reversing strings:**
+
+```java
+
+```
+***
+
+**Sorting numbers:**
+
+```java
+
 ```
 ***
 
@@ -48,55 +126,5 @@ public class Main {
         System.out.println(isVowel(letter) ? "YES" : "NO");
     }
 }
-```
-***
-
-**Find the max of three numbers:**
-
-_Given the method named `getNumberOfMaxParam` that takes three integer numbers. It should return the number of the first max in the order of the method parameters._
-
-_The first parameter has the number 1, the second one is 2, the third one is 3._
-
-_Write a body of the method._
-```java
-public static int getNumberOfMaxParam(int a, int b, int c) {
-    int max = 0;
-    if (a >= b && a >= c){ 
-        max = 1;
-    } else if (b > a && b >= c){
-        max = 2;
-    } else if (c > a && c > b){
-        max = 3;
-    }
-    return max;
-}
-```
-***
-
-**asdf:**
-
-```java
-
-```
-***
-
-**asdf:**
-
-```java
-
-```
-***
-
-**asdf:**
-
-```java
-
-```
-***
-
-**asdf:**
-
-```java
-
 ```
 ***
