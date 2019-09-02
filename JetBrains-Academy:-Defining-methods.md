@@ -25,10 +25,28 @@ public class Main {
 ```
 ***
 
-**asdf:**
+**Vowel or not:**
 
+_Implement a method for checking the given English letter is a vowel or not. The input may be in any case._
+
+_Do not consider the letter 'y' as a vowel._
 ```java
+import java.util.*;
 
+public class Main {
+
+    public static boolean isVowel(char ch) {
+        List<Character> vowels = Arrays.asList('a', 'A', 'e', 'E', 'i', 'I', 'o', 'O', 'u', 'U');
+        return vowels.contains(ch);
+    }
+
+    /* Do not change code below */
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        char letter = scanner.nextLine().charAt(0);
+        System.out.println(isVowel(letter) ? "YES" : "NO");
+    }
+}
 ```
 ***
 
