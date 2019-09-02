@@ -18,15 +18,30 @@ public static long factorial(long n) {
 
 **Composite numbers:**
 
-```java
+_Write a method that tests the given number is composite or not. The composite number is a positive integer that has at least one divisor other than 1 and itself._
 
+_The method should return a value of the boolean type._
+```java
+public static boolean isComposite(long number) {
+    for (int i = 2; i < number; i++){
+        if (number % i == 0){
+            return true;
+        }
+    }
+    return false;
+}
 ```
 ***
 
 **Division:**
 
-```java
+_Given the method named `divide` that takes two long numbers and returns a double value._
 
+_Write a body of the method. It should return the result of the division the first argument by the second one. It's guaranteed the second argument is not equal to zero._
+```java
+public static double divide(long a, long b) {
+    return (double) a / b;
+}
 ```
 ***
 
