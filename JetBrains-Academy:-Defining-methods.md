@@ -80,29 +80,73 @@ public static int extractInt(double d) {
 
 **Raise to the power:**
 
-```java
+_Given the method `power` that takes two int numbers **n** and **m**. The method should return the result value as a long value._
 
+_Write a body of the method._
+```java
+public static long power(int n, int m) {
+    long result = 1;                //  -- alternatively --
+    for (int i = 0; i < m; i++){    //
+        result *= n;                //
+    }                               //
+    return result;                  //  return (long) Math.pow(n, m);
+}
 ```
 ***
 
 **Sum of numbers in the range:**
 
+_Implement a method `sumInRange` for calculating the sum of numbers in the range **from** (inclusive), **to** (exclusive)._
 ```java
+/**
+ * The method calculates the sum of integers in a given range
+ * 
+ * @param from inclusive
+ * @param to exclusive
+ * @return the sum (long)
+ */
 
+public static long sumInRange(int from, int to) {
+    long sum = 0;
+    for (int i = from; i < to; i++){
+        sum += i;
+    }
+    return sum;
+}
 ```
 ***
 
 **The sign of a number:**
 
+_Write a method with the name `sign` that takes an int number and checks whether the number is negative, positive or zero. The method should return -1, +1 or 0 respectively._
 ```java
-
+public static int sign(int number) {
+    if (number > 0){
+        return 1;
+    } else if (number < 0){
+        return -1;
+    } else {
+        return 0;
+    }
+}
 ```
 ***
 
 **Reversing strings:**
 
-```java
+_Implement a method for reversing a given array of strings. The array can have any size._
 
+_The method may reverse and return the existing array or returns a new array._
+
+_Example: the sequence of strings "java", "programming", "methods" is reversed as "methods", "programming", "java"._
+```java
+public static String[] reverse(String... words) {
+    String[] output = new String[words.length];
+    for (int i = 0; i < words.length; i++){
+        output[words.length - 1 - i] = words[i];
+    }
+    return output;
+}
 ```
 ***
 
