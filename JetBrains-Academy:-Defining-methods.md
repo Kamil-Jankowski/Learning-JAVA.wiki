@@ -152,8 +152,12 @@ public static String[] reverse(String... words) {
 
 **Sorting numbers:**
 
+_Implement a method for sorting a given array of integers in the ascending order._
+_You can use any algorithm for sorting it._
 ```java
-
+public static void sort(int[] numbers) {
+    Arrays.sort(numbers);
+}
 ```
 ***
 
