@@ -46,9 +46,27 @@ class Problem {
 
 **Calculator - 1:**
 
-
+_Write a program that takes an operator ("+", "-", "*") and two values as the command-line arguments and then outputs the result of the operator in the standard output. If the passed operator is not from the list, it must output the string "**Unknown operator**" without quotes._
 ```java
+class Problem {
 
+    public static void main(String args[]) {
+        int result = 0;
+        
+        if (args[0].equals("+")){
+            result = Integer.parseInt(args[1]) + Integer.parseInt(args[2]);
+            System.out.println(result);
+        } else if (args[0].equals("-")){
+            result = Integer.parseInt(args[1]) - Integer.parseInt(args[2]);
+            System.out.println(result);
+        } else if (args[0].equals("*")){
+            result = Integer.parseInt(args[1]) * Integer.parseInt(args[2]);
+            System.out.println(result);
+        } else {
+            System.out.println("Unknown operator");
+        }
+    }
+}
 ```
 ***
 
@@ -142,37 +160,5 @@ class Problem {
         return sum;
     }
 }
-```
-***
-
-**Task:**
-
-
-```java
-
-```
-***
-
-**Task:**
-
-
-```java
-
-```
-***
-
-**Task:**
-
-
-```java
-
-```
-***
-
-**Task:**
-
-
-```java
-
 ```
 ***
