@@ -1,4 +1,4 @@
-## JetBrains Academy: NEW
+## JetBrains Academy: Instance methods
 
 **task:**
 
