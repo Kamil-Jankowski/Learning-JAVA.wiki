@@ -1,6 +1,6 @@
 ## JetBrains Academy: Inheritance
 
-**task:**
+**Employees:**
 
 _Develop a class hierarchy of employees. The hierarchy should include three classes:_
 
