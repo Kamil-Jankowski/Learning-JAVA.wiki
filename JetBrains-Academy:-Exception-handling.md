@@ -1,4 +1,5 @@
-## JetBrains Academy: NEW
+## JetBrains Academy: Exception handling
+
 
 **task:**
 
