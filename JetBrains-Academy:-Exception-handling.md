@@ -52,9 +52,9 @@ _If a string can be converted to an integer number, output the number multiplied
 
 _To implement this logic, use the exception handling mechanism._
 
-_**Input data format** is a sequence of integer numbers and other strings, each in a new line._
+_Input data format is a sequence of integer numbers and other strings, each in a new line._
 
-_**Output data format** is a sequence of integer numbers and warnings, each in a new line._
+_Output data format is a sequence of integer numbers and warnings, each in a new line._
 ```java
 import java.util.*;
 
