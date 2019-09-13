@@ -2,7 +2,7 @@
 
 **Find the greatest number in a file:**
 
-_There is a [file](https://github.com/Kamil-Jankowski/Learnig-JAVA/blob/Kamil-Jankowski-adding_files_to_read/files/dataset_91007.txt) containing a sequence of integers separated by spaces._
+_There is a [file](https://github.com/Kamil-Jankowski/Learnig-JAVA/blob/master/files/dataset_91007.txt) containing a sequence of integers separated by spaces._
 
 _Download it and write a Java program that finds the greatest number in this file._
 ```java
@@ -31,7 +31,7 @@ public class FindMax {
 
 **Count numbers in a file:**
 
-_There is a [file](https://github.com/Kamil-Jankowski/Learnig-JAVA/blob/Kamil-Jankowski-adding_files_to_read/files/dataset_91022.txt) containing a sequence of integers separated by spaces._
+_There is a [file](https://github.com/Kamil-Jankowski/Learnig-JAVA/blob/master/files/dataset_91022.txt) containing a sequence of integers separated by spaces._
 
 _Download it and write a Java program and count numbers which are greater than or equal to 9999._
 ```java
@@ -59,7 +59,7 @@ public class FileReadingCounter{
 
 **Count even numbers:**
 
-_There is a [file](https://github.com/Kamil-Jankowski/Learnig-JAVA/blob/Kamil-Jankowski-adding_files_to_read/files/dataset_91065.txt) containing a sequence of integers. Each number starts with a new line._
+_There is a [file](https://github.com/Kamil-Jankowski/Learnig-JAVA/blob/master/files/dataset_91065.txt) containing a sequence of integers. Each number starts with a new line._
 
 _Download the file and write a Java program to count the number of even numbers in this file. You should stop counting if you get 0 or the last number is reached._
 ```java
@@ -89,17 +89,39 @@ public class CountEven {
 
 **The sum of numbers in a file:**
 
-_There is a [file](https://github.com/Kamil-Jankowski/Learnig-JAVA/blob/Kamil-Jankowski-adding_files_to_read/files/dataset_91033.txt) containing a sequence of integers. Each number starts with a new line._
+_There is a [file](https://github.com/Kamil-Jankowski/Learnig-JAVA/blob/master/files/dataset_91033.txt) containing a sequence of integers. Each number starts with a new line._
 
 _Download it and write a Java program to find the sum of these numbers._
 ```java
+import java.util.*;
+import java.io.*;
 
+public class Sumator{
+    public static void main(String[] args){
+	long sum = 0;
+        String pathToFile = "E:\\Documents\\_PROGRAMOWANIE_\\Java\\JetBrains\\cwiczenia\\pliki\\dataset_91033.txt";
+	File file = new File(pathToFile);
+		
+	try (Scanner scanner = new Scanner(file)){
+	    while (scanner.hasNext()){
+		sum += scanner.nextInt();
+	    }
+	} catch (FileNotFoundException e){
+	    System.out.println(e.getMessage());
+	}
+	System.out.println(sum);
+    }
+}
 ```
 ***
 
 **Task:**
 
+_There is a [file](https://github.com/Kamil-Jankowski/Learnig-JAVA/blob/master/files/dataset_91069.txt) which stores world population since 1950, according to United States Census Bureau (2017)._
 
+_Download the file and write a Java program to find the year in which the largest increase in population occurred in relation to the previous year._
+
+_The downloaded file has two columns: year and population._
 ```java
 
 ```
