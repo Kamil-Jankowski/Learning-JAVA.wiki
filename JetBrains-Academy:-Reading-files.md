@@ -115,7 +115,7 @@ public class Sumator{
 ```
 ***
 
-**Task:**
+**World population:**
 
 _There is a [file](https://github.com/Kamil-Jankowski/Learnig-JAVA/blob/master/files/dataset_91069.txt) which stores world population since 1950, according to United States Census Bureau (2017)._
 
