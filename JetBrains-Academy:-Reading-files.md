@@ -123,6 +123,36 @@ _Download the file and write a Java program to find the year in which the larges
 
 _The downloaded file has two columns: year and population._
 ```java
+import java.util.*;
+import java.io.*;
 
+public class WorldPopulation{
+    public static void main(String[] args){
+	String year = "";
+	long diffMax = 0;
+	long temp = 0;
+	String pathToFile = "(...)\\dataset_91069.txt";
+	File file = new File(pathToFile);
+		
+	try (Scanner scanner = new Scanner(file)){
+	    String input = "";
+	    while (scanner.hasNext()){
+		input += scanner.next().replace(",", "") + " ";
+	    }
+	    String[] inputArray = input.split(" ");
+			
+	    for(int i = 5; i < inputArray.length; i += 2){
+		temp = Long.parseLong(inputArray[i]) - Long.parseLong(inputArray[i-2]);
+		if (temp > diffMax){
+	   	    diffMax = temp;
+		    year = inputArray[i-1];
+		}
+	    }
+	} catch (Exception e){
+	    e.printStackTrace();
+	}
+	System.out.println("Maximum growth in: " + year);
+    }
+}
 ```
 ***
