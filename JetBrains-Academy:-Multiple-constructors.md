@@ -68,7 +68,7 @@ _You are given a class named `Movie`. Write two constructors for the class._
 
 _The first constructor should take three arguments (`title`, `desc`, `year`) and initialize the corresponding fields._
 
-_The second one should take only two arguments (`title`, `year`) and initialize name and year. In this case, the field desc should have a value "empty"._
+_The second one should take only two arguments (`title`, `year`) and initialize name and year. In this case, the field desc should have a value **"empty"**._
 ```java
 class Movie {
     private String title;
