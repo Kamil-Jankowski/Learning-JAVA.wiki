@@ -1,6 +1,6 @@
 ## JetBrains Academy: NEW
 
-**task:**
+**Task:**
 
 
 ```java
