@@ -147,22 +147,137 @@ Account[] accounts = ...
 AccountService service = new AccountServiceImpl(accounts);
 ```
 ```java
+interface AccountService {
+    /**
+     * It finds an account by owner id
+     * @param id owner unique identifier
+     * @return account or null
+     */
+    Account findAccountByOwnerId(long id);
+    /**
+     * It count the number of account with balance > the given value
+     * @param value
+     * @return the number of accounts
+     */
+    long countAccountsWithBalanceGreaterThan(long value);
+}
 
+// Declare and implement your AccountServiceImpl here
+class AccountServiceImpl implements AccountService{
+
+    private Account[] arrayOfAccounts;
+
+    public AccountServiceImpl(Account[] accounts){
+        this.arrayOfAccounts = accounts;
+    }
+
+    @Override
+    public Account findAccountByOwnerId(long id) {
+        for (Account acc: arrayOfAccounts){
+            if(acc.getOwner().getId() == id){
+                return acc;
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public long countAccountsWithBalanceGreaterThan(long value) {
+        long counter = 0;
+        for (Account acc : arrayOfAccounts){
+            if(acc.getBalance() > value){
+                counter++;
+            }
+        }
+        return counter;
+    }
+}
+
+class Account {
+
+    private long id;
+    private long balance;
+    private User owner;
+
+    public Account(long id, long balance, User owner) {
+        this.id = id;
+        this.balance = balance;
+        this.owner = owner;
+    }
+
+    public long getId() { return id; }
+
+    public long getBalance() { return balance; }
+
+    public User getOwner() { return owner; }
+}
+
+class User {
+
+    private long id;
+    private String firstName;
+    private String lastName;
+
+    public User(long id, String firstName, String lastName) {
+        this.id = id;
+        this.firstName = firstName;
+        this.lastName = lastName;
+    }
+
+    public long getId() { return id; }
+
+    public String getFirstName() { return firstName; }
+
+    public String getLastName() { return lastName; }
+}
 ```
 ***
 
-**Task:**
+**Compact strings with AsciiCharSequence:**
 
+_Write a class named `AsciiCharSequence` that implements compact storage of ASCII-character sequences. Their codes can be stored in one single byte, unlike Unicode characters. Compared to the standard String class, your class will require twice less memory (before Java 9)._
 
+_The class `AsciiCharSequence` should:_
+* _implement the interface `java.lang.CharSequence`;_
+* _have a constructor that takes a byte array;_
+* _define methods `length`, `charAt`, `subSequence`, and `toString`._
+_You can see the declaration of methods and their behavior in the description of `java.lang.CharSequence` (JavaDoc or sources)._
 ```java
+public class AsciiCharSequence implements CharSequence{
 
-```
-***
+    private byte[] sequence;
 
-**Task:**
+    public AsciiCharSequence(byte[] args){
+        this.sequence = args;
+    }
 
+    @Override
+    public int length() {
+        return sequence.length;
+    }
 
-```java
+    @Override
+    public char charAt(int index) {
+        return (char) sequence[index];
+    }
 
+    @Override
+    public CharSequence subSequence(int start, int end) {
+        byte[] subSequence = new byte[end-start];
+        for (int i = 0; i < subSequence.length; i++) {
+            subSequence[i] = sequence[start+i];
+        }
+        return new AsciiCharSequence(subSequence);
+    }
+
+    @Override
+    public String toString(){
+        char[] charSequence = new char[sequence.length];
+        for(int i = 0; i < sequence.length; i++){
+            charSequence[i] = (char) sequence[i];
+        }
+        return String.valueOf(charSequence);
+    }
+}
 ```
 ***
