@@ -106,7 +106,74 @@ _Perhaps, you should add some fields to the classes as well._
 
 _Please do not change the class Person and the interface `PersonSelectionAlgorithm`, and do not rename existing methods._
 ```java
+class SelectionContext {
 
+    private PersonSelectionAlgorithm algorithm;
+
+    public void setAlgorithm(PersonSelectionAlgorithm algorithm) {
+        this.algorithm = algorithm;
+    }
+
+    public Person[] selectPersons(Person[] persons) {
+        return this.algorithm.select(persons);
+    }
+}
+
+interface PersonSelectionAlgorithm {
+
+    Person[] select(Person[] persons);
+}
+
+class TakePersonsWithStepAlgorithm implements PersonSelectionAlgorithm {
+
+    private int step;
+
+    public TakePersonsWithStepAlgorithm(int step) {
+        this.step = step;
+    }
+
+    @Override
+    public Person[] select(Person[] persons) {
+        int selectedLength = persons.length % step == 0 ? persons.length/step : persons.length/step + 1;
+        Person[] selected = new Person[selectedLength];
+        for (int i = 0, j = 0; i < persons.length; i++){
+            if (i % step == 0){
+                selected[j] = persons[i];
+                j++;
+            }
+        }
+        return selected;
+    }
+}
+
+
+class TakeLastPersonsAlgorithm implements PersonSelectionAlgorithm {
+
+    private int count;
+
+    public TakeLastPersonsAlgorithm(int count) {
+        this.count = count;
+    }
+
+    @Override
+    public Person[] select(Person[] persons) {
+        Person[] selected = new Person[count];
+        int startingPoint = persons.length - count;
+        for(int i = startingPoint, j=0; i < persons.length; i++, j++){
+            selected[j] = persons[i];
+        }
+        return selected;
+    }
+}
+
+class Person {
+
+    String name;
+
+    public Person(String name) {
+        this.name = name;
+    }
+}
 ```
 ***
 
