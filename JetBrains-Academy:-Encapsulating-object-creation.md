@@ -92,7 +92,49 @@ _`Time noon = Time.noon();`_
 * _do not change fields of the class `Time`;_
 * _in a real application, it may be better to throw an exception than return `null` when arguments are incorrect._
 ```java
+class Time {
 
+    int hour;
+    int minute;
+    int second;
+
+    public static Time noon() {
+        Time time = new Time();
+        time.hour = 12;
+        time.minute = 0;
+        time.second = 0;
+        return time;
+    }
+
+    public static Time midnight() {
+        Time time = new Time();
+        time.hour = 0;
+        time.minute = 0;
+        time.second = 0;
+        return time;
+    }
+
+    public static Time of(int hour, int minute, int second) {
+        if (hour >= 0 && hour < 24 && minute >= 0 && minute < 60 && second >= 0 && second < 60){
+            Time time = new Time();
+            time.hour = hour;
+            time.minute = minute;
+            time.second = second;
+            return time;
+        } else {
+            return null;
+        }
+
+    }
+
+    public static Time ofSeconds(long seconds) {
+        Time time = new Time();
+        time.hour = (int) (seconds / 3600 % 24);
+        time.minute = (int) (seconds / 60 % 60);
+        time.second = (int) (seconds % 60);
+        return time;
+    }
+}
 ```
 ***
 
