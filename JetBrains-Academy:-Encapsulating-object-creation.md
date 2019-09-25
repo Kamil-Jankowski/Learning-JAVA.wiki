@@ -115,12 +115,14 @@ class Time {
     }
 
     public static Time of(int hour, int minute, int second) {
-        if (hour >= 0 && hour < 24 && minute >= 0 && minute < 60 && second >= 0 && second < 60){
-            Time time = new Time();
-            time.hour = hour;
-            time.minute = minute;
-            time.second = second;
-            return time;
+        if (hour >= 0 && hour < 24 &&
+            minute >= 0 && minute < 60 &&
+            second >= 0 && second < 60){
+                Time time = new Time();
+                time.hour = hour;
+                time.minute = minute;
+                time.second = second;
+                return time;
         } else {
             return null;
         }
@@ -135,13 +137,5 @@ class Time {
         return time;
     }
 }
-```
-***
-
-**Task:**
-
-
-```java
-
 ```
 ***
