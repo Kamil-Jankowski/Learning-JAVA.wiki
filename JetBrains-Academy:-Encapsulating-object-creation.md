@@ -126,7 +126,6 @@ class Time {
         } else {
             return null;
         }
-
     }
 
     public static Time ofSeconds(long seconds) {
