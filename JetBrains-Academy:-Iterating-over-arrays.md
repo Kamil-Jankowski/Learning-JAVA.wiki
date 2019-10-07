@@ -40,9 +40,18 @@ class Main {
 ```
 ***
 
-**Task:**
+**Cyclically shifting elements:**
 
+_Write a program that reads an array of ints named `A` and cyclically shift the elements of the array to the right: `A[0]` goes to the place of `A[1]`, `A[1]` - to the place of `A[2]`, ..., and the last element goes to the place of `A[0]`)._
 
+Input data format:
+
+_The first line of the input contains the number of elements in the array._<br>
+_The second line – the elements of the array._
+
+Output data format:
+
+_The single line contains all shifted elements of the array. Elements must be separated by the space character._
 ```java
 
 ```
