@@ -53,13 +53,42 @@ Output data format:
 
 _The single line contains all shifted elements of the array. Elements must be separated by the space character._
 ```java
+import java.util.Scanner;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int size = scanner.nextInt();
+        int[] array = new int[size];
+        for (int i = 0; i < size; i++){
+            array[i] = scanner.nextInt();
+        }
+
+        int temp = array[size-1];
+        for (int i = size-1; i >= 0; i--){
+            if (i == 0){
+                array[i] = temp;
+            } else {
+                array[i] = array[i-1];
+            }
+        }
+        
+        for (int i : array){
+            System.out.print(i + " ");
+        }
+    }
+}
 ```
 ***
 
-**Task:**
+**The longest ascending sequence:**
 
+_Write a program that reads an array of ints and outputs the length of the longest sequence in ascending order. Elements of the sequence must go one after another._
 
+Input data format:
+
+_The first line contains the size of an array._<br>
+_The second line contains elements of the array separated by spaces._
 ```java
 
 ```
