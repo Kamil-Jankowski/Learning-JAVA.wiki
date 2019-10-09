@@ -555,7 +555,13 @@ class Main {
 
 **Individual taxes:**
 
+_In some country, there are N companies, and the law of that country say that the taxes of each company are individual and appointed by a president. President wants to know which company pays the most taxes. But sadly, none of the president's proxies know math very well, so this work is transferred to you. Can you solve this problem?_
 
+_The first line of the input contains N - the number of companies in this country.<br>
+The second line contains yearly incomes of each company. All numbers are non-negative integers.<br>
+The third line contains individual taxes for each company in percents of the company's income. All numbers are integers from 0 to 100 inclusive._
+
+_You should output № of the company that pays the most taxes. Keep in mind that the enumeration of the companies starts from number 1. If there are several companies with the same payments sizes, output the number of the company with the lowest number._
 ```java
 
 ```
