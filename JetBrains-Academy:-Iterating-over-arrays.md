@@ -522,9 +522,34 @@ class Main {
 
 **Right rotation:**
 
+_A right rotation is an operation which shifts each element of the array to the right._
 
+_For example, if a right rotation is 1 and array is {1,2,3,4,5}, the new array will be {5,1,2,3,4}._
+
+_Another example, if a right rotation is 2 and array {1,2,3,4,5}, the new array will be {4,5,1,2,3}, because {1,2,3,4,5} ->  {5,1,2,3,4} ->  {4,5,1,2,3}._
 ```java
+import java.util.Scanner;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String[] data = scanner.nextLine().split(" ");
+        int rotations = scanner.nextInt();
+        int length = data.length;
+        int[] numbers = new int[length];
+        for (int i = 0; i < length; i++){
+            numbers[i] = Integer.parseInt(data[i]);
+        }
+
+        int[] rotatedNumbers = new int[length];
+        for (int i = 0; i < length; i++){
+            rotatedNumbers[(i + rotations) % length] = numbers[i];
+        }
+        for (int elem : rotatedNumbers){
+            System.out.print(elem + " ");
+        }
+    }
+}
 ```
 ***
 
