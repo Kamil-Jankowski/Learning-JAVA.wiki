@@ -127,14 +127,12 @@ _Write a program that read an array of ints and an integer number **n**._
 
 _The program must check how many times **n** occurs in the array._
 
-Input data format:
-
+Input data format:<br>
 _The first line contains the size of the input array._<br>
 _The second line contains elements of the array separated by spaces._<br>
 _The third line contains **n**._
 
-Output data format:
-
+Output data format:<br>
 _The result is only a single non-negative integer number._
 ```java
 import java.util.Scanner;
@@ -299,7 +297,26 @@ _The first line of the input contains the number of elements in the array.<br>
 The second line contains the elements of the array separated by spaces.<br>
 The array always has at least one element._
 ```java
+import java.util.Scanner;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int length = scanner.nextInt();
+        int[] array = new int[length];
+        int no1Max = 1;
+        int no2Max = 1;
+        for (int i = 0; i < length; i++){
+            array[i]=scanner.nextInt();
+            if(array[i] > no1Max){
+                no1Max = array[i];
+            } else if (array[i] > no2Max){
+                no2Max = array[i];
+            }
+        }
+        System.out.println(no1Max * no2Max);
+    }
+}
 ```
 ***
 
@@ -307,8 +324,7 @@ The array always has at least one element._
 
 _Write a program that reads an array of ints and outputs the length of the longest sequence in ascending order. Elements of the sequence must go one after another._
 
-Input data format:
-
+Input data format:<br>
 _The first line contains the size of an array._<br>
 _The second line contains elements of the array separated by spaces._
 ```java
@@ -367,13 +383,11 @@ class Main {
 
 _Write a program that reads an array of ints named `A` and cyclically shift the elements of the array to the right: `A[0]` goes to the place of `A[1]`, `A[1]` - to the place of `A[2]`, ..., and the last element goes to the place of `A[0]`)._
 
-Input data format:
-
+Input data format:<br>
 _The first line of the input contains the number of elements in the array._<br>
 _The second line – the elements of the array._
 
-Output data format:
-
+Output data format:<br>
 _The single line contains all shifted elements of the array. Elements must be separated by the space character._
 ```java
 import java.util.Scanner;
