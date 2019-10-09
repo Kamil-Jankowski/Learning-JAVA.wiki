@@ -43,17 +43,81 @@ class Main {
 
 **Two numbers never occur to each other:**
 
+_Write a program that reads an array of integers and two numbers **n** and **m**. The program must check that **n** and **m** never occur next to each other (in any order) in the array._
 
+Input data format:<br>
+_The first line contains the size of an array.<br>
+The second line contains elements of the array.<br>
+The third line contains two integer numbers **n** and **m**.<br>
+All numbers in the same line are separated by the space character._
+
+Output data format:<br>
+_The result is a single value - **true**, if **n** and **m** never occur to each other, otherwise, **false**._
 ```java
+import java.util.Scanner;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        boolean neverOccur = true;
+        int arraySize = scanner.nextInt();
+        
+        int[] array = new int[arraySize];
+        for (int i = 0; i < arraySize; i++){
+            array[i] = scanner.nextInt();
+        }
+        
+        int n = scanner.nextInt();
+        int m = scanner.nextInt();
+
+        for (int i = 1; i < arraySize; i++){
+            if (array[i] == n && array[i-1] == m || array[i] == m && array[i-1] == n){
+                neverOccur = false;
+                break;
+            }
+        }
+        System.out.println(neverOccur);
+    }
+}
 ```
 ***
 
-**Does ab array contain N?:**
+**Does an array contain N?:**
 
+_Write a program that reads an array of integers and an integer number **n**. The program must check that array contains **n**._
 
+Input data format:<br>
+_The first line contains the size of an array.<br>
+The second line contains elements of the array separated by the space.<br>
+The third line contains one integer number **n**._
+
+Output data format:<br>
+_Only a single value: **true** or **false**._
 ```java
+import java.util.Scanner;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int arrayLength = scanner.nextInt();
+        
+        int[] array = new int[arrayLength];
+        for (int i = 0; i < arrayLength; i++){
+            array[i] = scanner.nextInt();
+        }
+
+        int n = scanner.nextInt();
+        
+        boolean contains = false;
+        for (int element : array){
+            if (element == n){
+                contains = true;
+                break;
+            }
+        }
+        System.out.println(contains);
+    }
+}
 ```
 ***
 
@@ -99,17 +163,65 @@ class Main {
 
 **The sum of array elements:**
 
+_Write a program that calculates the sum of the elements of an array of ints._
 
+Input data format:<br>
+_The first line contains the size of an array.<br>
+The second line contains elements of the array separated by spaces._
+
+Output data format:<br>
+_The sum of the input array elements._
 ```java
+import java.util.Scanner;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int length = scanner.nextInt();
+        int sum = 0;
+        for (int i = 0; i < length; i++){
+            sum += scanner.nextInt();
+        }
+        System.out.println(sum);
+    }
+}
 ```
 ***
 
 **Sum array elements greater than a value:**
 
+_Write a program that reads an array of ints and an integer number **n**. The program must sum all the array elements greater than **n**._
 
+Input data format:<br>
+_The first line contains the size of an array.<br>
+The second line contains elements of the array separated by spaces.<br>
+The third line contains the number **n**._
+
+Output data format:<br>
+_Only a single number representing the sum._
 ```java
+import java.util.Scanner;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int length = scanner.nextInt();
+        int[] array = new int[length];
+        for (int i = 0; i < length; i++){
+            array[i] = scanner.nextInt();
+        }
+        int n = scanner.nextInt();
+        int sum = 0;
+        
+        for (int element : array){
+            if (element > n){
+                sum += element;
+            }
+        }
+
+        System.out.println(sum);
+    }
+}
 ```
 ***
 
