@@ -6,21 +6,83 @@ _Given a two-dimensional array (matrix) and the two numbers: i and j. Swap the c
 
 _Input contains matrix dimensions n and m, not exceeding 100, then the elements of the matrix, then the indexes i and j._
 ```java
+import java.util.Scanner;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int rows = scanner.nextInt();
+        int elementsInRow = scanner.nextInt();
+        int[][] matrix = new int[rows][elementsInRow];
+
+        for (int i = 0; i < rows; i++){
+            for (int j = 0; j < elementsInRow; j++){
+                matrix[i][j] = scanner.nextInt();
+            }
+        }
+
+        int index1 = scanner.nextInt();
+        int index2 = scanner.nextInt();
+
+        int[][] newMatrix = new int[rows][elementsInRow];
+        for (int i = 0; i < rows; i++){
+            for (int j = 0; j < elementsInRow; j++){
+                if (j == index1){
+                    newMatrix[i][j] = matrix[i][index2];
+                } else if (j == index2){
+                    newMatrix[i][j] = matrix[i][index1];
+                } else {
+                    newMatrix[i][j] = matrix[i][j];
+                }
+                System.out.printf("%d ", newMatrix[i][j]);
+            }
+            System.out.println();
+        }
+    }
+}
 ```
 ***
 
-**Task:**
+**Symmetric matrix:**
 
+_Given the number n, not exceeding 10, and a matrix of size n × n._
 
+_Check whether this matrix is symmetric in relation to the main diagonal. Output the word “YES”, if it is symmetric and the word “NO” otherwise._
 ```java
+import java.util.Scanner;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        final int size = scanner.nextInt();
+        int[][] matrix = new int[size][size];
+        boolean symmetric = true;
+
+        for (int i = 0; i < size; i++){
+            for (int j = 0; j < size; j++){
+                matrix[i][j] = scanner.nextInt();
+            }
+        }
+
+        for (int i = 0; i < size; i++){
+            for (int j = 0; j < size; j++){
+                if (matrix[i][j] != matrix[j][i]){
+                    symmetric = false;
+                    break;
+                }
+            }
+        }
+        System.out.println(symmetric ? "YES" : "NO");
+    }
+}
 ```
 ***
 
-**Task:**
+**Sum of neighbours:**
 
+_Write a program, which inputs the rectangular matrix from a sequence of lines, ending with a line, containing the only word **"end"** (without the quotation marks)._
 
+_The program should output the matrix of the same size, where each element in the position `(i, j)` is equal to the sum of the elements from the first matrix on the positions `(i-1, j)`, `(i+1, j)`, `(i, j-1)`, `(i, j+1)`. Boundary elements have neighbours on the opposite side of the matrix. In the case of one row or column, the element itself may be its neighbour._
 ```java
 
 ```
