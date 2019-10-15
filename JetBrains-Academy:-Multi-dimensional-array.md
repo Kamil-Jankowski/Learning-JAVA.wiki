@@ -2,17 +2,75 @@
 
 **Fill the matrix by numbers:**
 
-
+_Given the number n, not greater than 100. Create the matrix of size n×n and fill it by the following rule. Numbers 0 should be stored on the primary diagonal. The two diagonals, adjacent to the primary one, should contain numbers 1. The next two diagonals - numbers 2, etc._
 ```java
+import java.util.Scanner;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int size = scanner.nextInt();
+        int[][] matrix = new int[size][size];
+        // filling the matrix
+        for (int i = 0; i < size; i++){
+            for (int j = 0; j < size; j++){
+                matrix[i][j] = Math.abs(i-j);
+            }
+        }
+        // printing
+        for (int i = 0; i < size; i++){
+            for (int j = 0; j < size; j++){
+                System.out.printf("%d ", matrix[i][j]);
+            }
+            System.out.println();
+        }        
+    }
+}
 ```
 ***
 
 **Rotate a rectangle array:**
 
+_Given a rectangle array n×m in size. Rotate it by 90 degrees clockwise, by recording the result into the new array m×n in size._
 
+Input data format<br>
+_Input the two numbers n and m, not exceeding 100, and then an array n×m in size._
+
+Output data format<br>
+_Output the resulting array. Separate numbers by a single space in the output._
 ```java
+import java.util.Scanner;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int rows = scanner.nextInt();
+        int columns = scanner.nextInt();
+        int[][] matrix = new int[rows][columns];
+        for (int i = 0; i < rows; i++){
+            for (int j = 0; j < columns; j++){
+                matrix[i][j] = scanner.nextInt();
+            }
+        }
+
+        int tmp = rows;
+        rows = columns;
+        columns = tmp;
+        int[][] rotatedMatrix = new int[rows][columns];
+        for (int i = 0; i < rows; i++){
+            for (int j = 0; j < columns; j++){
+                rotatedMatrix[i][j] = matrix[columns-1-j][i];
+            }
+        }
+
+        for (int i = 0; i < rows; i++){
+            for (int j = 0; j < columns; j++){
+                System.out.printf("%d ", rotatedMatrix[i][j]);
+            }
+            System.out.println();
+        }
+    }
+}
 ```
 ***
 
