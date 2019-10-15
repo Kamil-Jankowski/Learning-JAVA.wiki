@@ -1,5 +1,21 @@
 ## JetBrains Academy: Multi-dimensional array
 
+**Fill the matrix by numbers:**
+
+
+```java
+
+```
+***
+
+**Rotate a rectangle array:**
+
+
+```java
+
+```
+***
+
 **Swap the columns:**
 
 _Given a two-dimensional array (matrix) and the two numbers: i and j. Swap the columns with indexes i and j within the matrix._
@@ -43,38 +59,27 @@ class Main {
 ```
 ***
 
-**Symmetric matrix:**
+**The star figure:**
 
-_Given the number n, not exceeding 10, and a matrix of size n × n._
 
-_Check whether this matrix is symmetric in relation to the main diagonal. Output the word “YES”, if it is symmetric and the word “NO” otherwise._
 ```java
-import java.util.Scanner;
 
-class Main {
-    public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        final int size = scanner.nextInt();
-        int[][] matrix = new int[size][size];
-        boolean symmetric = true;
+```
+***
 
-        for (int i = 0; i < size; i++){
-            for (int j = 0; j < size; j++){
-                matrix[i][j] = scanner.nextInt();
-            }
-        }
+**Cinema:**
 
-        for (int i = 0; i < size; i++){
-            for (int j = 0; j < size; j++){
-                if (matrix[i][j] != matrix[j][i]){
-                    symmetric = false;
-                    break;
-                }
-            }
-        }
-        System.out.println(symmetric ? "YES" : "NO");
-    }
-}
+
+```java
+
+```
+***
+
+**Spiral:**
+
+
+```java
+
 ```
 ***
 
@@ -137,7 +142,58 @@ class Main {
 ```
 ***
 
-**Task:**
+**Symmetric matrix:**
+
+_Given the number n, not exceeding 10, and a matrix of size n × n._
+
+_Check whether this matrix is symmetric in relation to the main diagonal. Output the word “YES”, if it is symmetric and the word “NO” otherwise._
+```java
+import java.util.Scanner;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        final int size = scanner.nextInt();
+        int[][] matrix = new int[size][size];
+        boolean symmetric = true;
+
+        for (int i = 0; i < size; i++){
+            for (int j = 0; j < size; j++){
+                matrix[i][j] = scanner.nextInt();
+            }
+        }
+
+        for (int i = 0; i < size; i++){
+            for (int j = 0; j < size; j++){
+                if (matrix[i][j] != matrix[j][i]){
+                    symmetric = false;
+                    break;
+                }
+            }
+        }
+        System.out.println(symmetric ? "YES" : "NO");
+    }
+}
+```
+***
+
+**Maximum element in a matrix:**
+
+
+```java
+
+```
+***
+
+**Check Sudoku:**
+
+
+```java
+
+```
+***
+
+**Pretty looking pattern:**
 
 
 ```java
