@@ -197,7 +197,7 @@ class Main {
 
 **Spiral:**
 
-
+_Output the matrix of size n×n, filled by the integers from 1 to n^2 in a spiral, coming from the top left corner and twisted clockwise._
 ```java
 
 ```
