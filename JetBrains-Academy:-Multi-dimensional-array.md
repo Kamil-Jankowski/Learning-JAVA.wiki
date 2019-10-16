@@ -158,7 +158,40 @@ _On the input, the program gets the numbers n and m. Next go n lines, each conta
 Output data format<br>
 _The program should output the row number in which there are k consecutive available seats. If there are several such rows, output the number of the smallest such row. If there is no such row, output the number 0._
 ```java
+import java.util.Scanner;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int rows = scanner.nextInt();
+        int seats = scanner.nextInt();
+        int[][] cinema = new int[rows][seats];
+        for (int i = 0; i < rows; i++){
+            for (int j = 0; j < seats; j++){
+                cinema[i][j] = scanner.nextInt();
+            }
+        }
+        int selectedAmount = scanner.nextInt();
+        int rowNumber = Integer.MAX_VALUE;
+        
+        for (int i = 0; i < rows; i++){
+            for (int j = 0; j <= seats - selectedAmount; j++){
+                int emtySeatCounter = 0;
+                for (int k = 0; k < selectedAmount; k++){
+                    if (cinema[i][j+k] == 0){
+                        emtySeatCounter++;
+                    }
+                }
+                if (emtySeatCounter == selectedAmount && i+1 < rowNumber){
+                    rowNumber = i+1;
+                }
+                
+            }
+        }
+
+        System.out.println(rowNumber != Integer.MAX_VALUE ? rowNumber : 0);
+    }
+}
 ```
 ***
 
