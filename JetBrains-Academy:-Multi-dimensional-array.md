@@ -299,15 +299,49 @@ class Main {
 
 **Maximum element in a matrix:**
 
+_Find the indexes of the initial appearance of the maximum element in a matrix._
 
+Input data format:<br>
+_On the input, the program receives the size of matrix n and m, and then n lines having m integer numbers in each. n and m do not exceed 100._
+
+Output data format:<br>
+_Output two numbers: the row number and the column number, in which the greatest item in the two-dimensional array (matrix) is located. If there are several such elements, output the one, which has the smaller row number; and if row numbers are the same - the one having the smaller column number._
 ```java
+import java.util.Scanner;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int rows = scanner.nextInt();
+        int columns = scanner.nextInt();
+        int[][] matrix = new int[rows][columns];
+        int max = Integer.MIN_VALUE;
+        String coordinates = "";
+
+        for (int i = 0; i < rows; i++){
+            for (int j = 0; j < columns; j++){
+                matrix[i][j] = scanner.nextInt();
+                if (matrix[i][j] > max){
+                    max = matrix[i][j];
+                    coordinates = String.format("%d %d", i, j);
+                }
+            }
+        }
+        System.out.println(coordinates);
+    }
+}
 ```
 ***
 
 **Check Sudoku:**
 
+_N-size sudoku is a game with a square table of N^2 width and height divided into N^2 smaller squares of N width and height. In a solved state, each of this smaller squares, as well as each row and column of a full square, contains all numbers from 1 to N^2 without repetition._
 
+_Given a number N on the first line and a full sudoku table on the next N^2 lines. Every line contains N^2 integers._
+
+_Your task is to determine whether this sudoku is solved or not. Output "YES" if this sudoku table is solved, otherwise "NO"._
+
+_N can be from 1 to 10._
 ```java
 
 ```
@@ -315,7 +349,9 @@ class Main {
 
 **Pretty looking pattern:**
 
+_In some design style, a 4x4 matrix pattern is considered looking pretty if it doesn't consist of a 2x2 matrix of the same color. Your task is to write the program that outputs "YES" if the 4x4 matrix is looking pretty, otherwise output "NO"._
 
+_Input contains 4 lines, each line contains 4 symbols, different symbols represent different colors: **W** stands for white color, **B** - black, **R** - red, **G** - green, **Y** - yellow._
 ```java
 
 ```
