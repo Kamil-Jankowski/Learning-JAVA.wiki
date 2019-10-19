@@ -199,7 +199,117 @@ class Main {
 
 _Output the matrix of size n×n, filled by the integers from 1 to n^2 in a spiral, coming from the top left corner and twisted clockwise._
 ```java
+import java.util.Scanner;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int size = scanner.nextInt();
+
+        // filling-in the matrix
+        int[][] spiral = new int[size][size];
+        if (size % 2 != 0){                                                     // for odd size
+            // ----- diagonals ----- //
+            for (int i = 0; i < size; i++){
+                for (int j = 0; j < size; j++){
+                    if (i == size/2 && j == size/2){                            // center
+                        spiral[i][j] = (int) Math.pow(size, 2);
+                    } else if (i+j == size-1 && i > size/2){                    // lower left diagonal
+                        if (i == size/2 + 1 && j == size/2 - 1){
+                            spiral[i][j] = spiral[i-1][j+1] - 2;
+                        } else {
+                            spiral[i][j] = spiral[i-1][j+1] - 2 - 8 * ((i-size/2)-1);
+                        }
+                    } else if (i == j && i > size/2 && j > size/2){             // lower right diagonal
+                        if (i == size/2 + 1 && j == size/2 + 1){
+                            spiral[i][j] = spiral[i-1][j-1] - 4;
+                        } else {
+                            spiral[i][j] = spiral[i-1][j-1] - 4 - 8 * ((i-size/2)-1);
+                        }
+                    } else if (i+j == size-1 && i < size/2){                    // upper right diagonal
+                        if (i == 0){
+                            spiral[i][j] = j+1;
+                        } else {
+                            spiral[i][j] = spiral[i-1][j+1] + 6 + 8 * ((j-size/2));
+                        }
+                    } else if (i == j && i < size/2 && j < size/2){             // upper left diagonal
+                        if (i == 0){
+                            spiral[i][j] = j+1;
+                        } else {
+                            spiral[i][j] = spiral[i-1][j-1] + 8 + 8 * ((size/2-j));
+                        }
+                    }
+                }
+            }
+        } else {                                                                    // for even numbers
+            // ----- diagonals ----- //
+            for (int i = 0; i < size; i++) {
+                for (int j = 0; j < size; j++) {
+                    if (i == size / 2 && j == size / 2 - 1) {                            // max
+                        spiral[i][j] = (int) Math.pow(size, 2);
+                    } else if (i == size / 2 && j == size / 2) {
+                        spiral[i][j] = (int) Math.pow(size, 2) - 1;
+                    } else if (i == size / 2 - 1 && j == size / 2) {
+                        spiral[i][j] = (int) Math.pow(size, 2) - 2;
+                    } else if (i == size / 2 - 1 && j == size / 2 - 1) {
+                        spiral[i][j] = (int) Math.pow(size, 2) - 3;
+                    } else if (i + j == size - 1 && i > size / 2) {                    // lower left diagonal
+                        if (i == size / 2 + 1 && j == size / 2 - 2) {
+                            spiral[i][j] = spiral[i - 1][j + 1] - 6;
+                        } else {
+                            spiral[i][j] = spiral[i - 1][j + 1] - 6 - 8 * ((i - size / 2) - 1);
+                        }
+                    } else if (i == j && i > size / 2 && j > size / 2) {             // lower right diagonal
+                        if (i == size / 2 + 1 && j == size / 2 + 1) {
+                            spiral[i][j] = spiral[i - 1][j - 1] - 8;
+                        } else {
+                            spiral[i][j] = spiral[i - 1][j - 1] - 8 - 8 * ((i - size / 2) - 1);
+                        }
+                    } else if (i + j == size - 1 && i < size / 2) {                    // upper right diagonal
+                        if (i == 0) {
+                            spiral[i][j] = j + 1;
+                        } else {
+                            spiral[i][j] = spiral[i - 1][j + 1] + 10 + 8 * ((j - size / 2));
+                        }
+                    } else if (i == j && i < size / 2 && j < size / 2) {             // upper left diagonal
+                        if (i == 0) {
+                            spiral[i][j] = j + 1;
+                        } else {
+                            spiral[i][j] = spiral[i - 1][j - 1] + 12 + 8 * ((size / 2 - 1 - j));
+                        }
+                    }
+                }
+            }
+        }
+        // ----- sides ----- //
+        for (int k = 0; k < size-2; k++){
+            for (int i = 0; i < size; i++){
+                for (int j = 0; j < size; j++){
+                    if (i != j && i+j != size-1){
+                        if (i<j && i+j < size-1){                               // top triangle
+                            spiral[i][j] = spiral[i][j-1]+1;
+                        } else if (i>j && i+j > size-1){                        // bottom triangle
+                            spiral[i][j] = spiral[i][j-1]-1;
+                        } else if (i>j && i+j < size-1){                        // left triangle
+                            spiral[i][j] = spiral[i+1][j]+1;
+                        } else if (i<j && i+j > size-1){                        // right triangle
+                            spiral[i][j] = spiral[i-1][j]+1;
+                        }
+                    }
+                }
+            }
+        }
+
+        // printing
+        for (int i = 0; i < size; i++){
+            for (int j = 0; j < size; j++){
+                System.out.printf("%d ", spiral[i][j]);
+            }
+            System.out.println();
+        }
+
+    }
+}
 ```
 ***
 
