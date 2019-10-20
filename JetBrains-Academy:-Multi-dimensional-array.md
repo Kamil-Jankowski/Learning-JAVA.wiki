@@ -311,6 +311,58 @@ class Main {
     }
 }
 ```
+or
+```java
+import java.util.Scanner;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int size = scanner.nextInt();
+        int[][] spiral = new int[size][size];
+        int value = 1;
+
+        // defining boundaries
+        int minColumn = 0;
+        int minRow = 0;
+        int maxColumn = size-1;
+        int maxRow = size;
+
+        // filling-in the matrix
+        while (value <= size*size){
+            for (int i = minColumn; i < maxColumn+1; i++){
+                spiral[minRow][i] = value;
+                value++;
+            }
+            for (int i = minRow+1; i < maxRow; i++){
+                spiral[i][maxColumn] = value;
+                value++;
+            }
+            for (int i = maxColumn-1; i > minColumn; i--){
+                spiral[maxRow-1][i] = value;
+                value++;
+            }
+            for (int i = maxRow-1; i > minRow; i--){
+                spiral[i][minColumn] = value;
+                value++;
+            }
+
+            minRow++;
+            minColumn++;
+            maxColumn--;
+            maxRow--;
+        }
+
+        // printing
+        for (int i = 0; i < size; i++){
+            for (int j = 0; j < size; j++){
+                System.out.printf("%d ", spiral[i][j]);
+            }
+            System.out.println();
+        }
+    }
+}
+```
 ***
 
 **Sum of neighbours:**
