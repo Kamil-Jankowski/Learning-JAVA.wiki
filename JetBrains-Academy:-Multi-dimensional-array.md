@@ -515,6 +515,29 @@ _In some design style, a 4x4 matrix pattern is considered looking pretty if it d
 
 _Input contains 4 lines, each line contains 4 symbols, different symbols represent different colors: **W** stands for white color, **B** - black, **R** - red, **G** - green, **Y** - yellow._
 ```java
+import java.util.*;
 
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        char[][] pattern = new char[4][4];
+        boolean pretty = true;
+        
+        for (int i = 0; i < pattern.length; i++){
+            pattern[i] = scanner.nextLine().toCharArray();
+        }
+
+        for (int i = 0; i < pattern.length-1; i++){
+            for (int j = 0; j < pattern.length-1; j++){
+                if (pattern[i][j] == pattern[i+1][j] && pattern[i][j] == pattern[i][j+1] && pattern[i][j] == pattern[i+1][j+1]){
+                    pretty = false;
+                    i = pattern.length;
+                    break;
+                }
+            }
+        }
+        System.out.println(pretty ? "YES" : "NO");
+    }
+}
 ```
 ***
