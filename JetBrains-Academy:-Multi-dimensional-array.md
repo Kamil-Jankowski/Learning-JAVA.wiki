@@ -505,8 +505,88 @@ _Your task is to determine whether this sudoku is solved or not. Output "YES" if
 
 _N can be from 1 to 10._
 ```java
-work in progress:
+import java.util.*;
 
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int size = scanner.nextInt();
+        int[][] sudoku = new int[size * size][size * size];
+        // scanning the input game field
+        for (int i = 0; i < sudoku.length; i++) {
+            for (int j = 0; j < sudoku[i].length; j++) {
+                sudoku[i][j] = scanner.nextInt();
+            }
+        }
+        // writing section block into rows in new array
+        int[][] blocks = new int[size*size][size*size];
+        int rowNumber=0;
+        int columnNumber=0;
+
+        for (int i = 0; i < blocks.length-size+1; i+=size){
+            for (int j = 0; j < blocks.length-size+1; j+=size){
+                for (int k = i; k < i+size; k++){
+                    for (int l = j; l < j+size; l++){
+                        blocks[rowNumber][columnNumber] = sudoku[k][l];
+                        columnNumber++;
+                    }
+                }
+                rowNumber++;
+                columnNumber=0;
+            }
+        }
+
+        // defining conditions and fields
+        boolean uniqueValuesInRows = false;
+        boolean uniqueValuesInColumns = false;
+        boolean uniqueValuesInBlocks = false;
+        boolean checking = true;
+        int iterator = 0;
+
+        // checking all three conditions
+        while (iterator < sudoku.length && checking) {
+            // checking rows
+            String row = Arrays.toString(sudoku[iterator]);
+            for (int j = 0; j < sudoku[iterator].length; j++) {
+                if (row.contains(String.valueOf(j + 1))) {
+                    uniqueValuesInRows = true;
+                } else {
+                    uniqueValuesInRows = false;
+                    checking = false;
+                    break;
+                }
+            }
+            // checking columns
+            String column = "";
+            for (int j = 0; j < sudoku[iterator].length; j++) {
+                column = column.concat(String.format("%d ", sudoku[j][iterator]));
+            }
+            if (column.contains(String.valueOf(iterator + 1))) {
+                uniqueValuesInColumns = true;
+            } else {
+                uniqueValuesInColumns = false;
+                checking = false;
+                break;
+            }
+            // checking square blocks
+            String block = Arrays.toString(blocks[iterator]);
+            for (int j = 0; j < blocks[iterator].length; j++) {
+                if (block.contains(String.valueOf(j + 1))) {
+                    uniqueValuesInBlocks = true;
+                } else {
+                    uniqueValuesInBlocks = false;
+                    checking = false;
+                    break;
+                }
+            }
+            
+            iterator++;
+        }
+
+        //printing
+        System.out.println(uniqueValuesInRows && uniqueValuesInColumns && uniqueValuesInBlocks ? "YES" : "NO");
+    }
+}
 ```
 ***
 
