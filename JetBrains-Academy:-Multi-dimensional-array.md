@@ -505,7 +505,57 @@ _Your task is to determine whether this sudoku is solved or not. Output "YES" if
 
 _N can be from 1 to 10._
 ```java
+work in progress:
 
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        int size = 3;
+        int[][] pattern = new int[size*size][size*size];
+        int index=0;
+ 
+        for (int i = 0; i < pattern.length-size+1; i+=size){
+            for (int j = 0; j < pattern.length-size+1; j+=size){
+                for (int k = i; k < i+size; k++){
+                    for (int l = j; l < j+size; l++){
+                        pattern[k][l] = index+1;
+                        index++;
+                    }
+                }
+                index=0;
+            }
+        }
+        for (int k = 0; k < pattern.length; k++){
+            System.out.println(Arrays.toString(pattern[k]));
+        }
+        System.out.println();
+
+        String block = "";
+        String[] blocks = new String[pattern.length];
+        for (int i = 0; i < pattern.length-size+1; i+=size){
+            for (int j = 0; j < pattern.length-size+1; j+=size){
+                for (int k = i; k < i+size; k++){
+                    for (int l = j; l < j+size; l++){
+                        block = block.concat(String.format("%d ", pattern[k][l]));
+                        index++;
+                    }
+                    blocks[index] = block;
+                }
+                System.out.println(Arrays.toString(blocks));
+                
+                block = "";
+                index=0;
+
+            }
+        }
+        
+        for (int i = 0; i < block.length(); i++){
+            System.out.println(block.contains(String.valueOf(i + 1)) ? "YES" : "NO");
+        }
+        
+    }
+}
 ```
 ***
 
