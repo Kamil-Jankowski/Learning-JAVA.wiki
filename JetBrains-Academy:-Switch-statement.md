@@ -81,9 +81,13 @@ class Main {
 ```
 ***
 
-**Task:**
+**Floor-space of the room:**
 
+_Residents of the country of Malevia often experiment with the plan of their rooms. Rooms can be triangular, rectangular, and round._
+ 
+_To quickly calculate the floorage it is required **to write a program that gets the type of the room shape and the relevant parameters as input**. The program should output the area of the resulting room._
 
+_The value of 3.14 is used instead of the number π in Malevia._
 ```java
 
 ```
