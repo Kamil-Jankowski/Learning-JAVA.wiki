@@ -89,7 +89,38 @@ _To quickly calculate the floorage it is required **to write a program that gets
 
 _The value of 3.14 is used instead of the number π in Malevia._
 ```java
+import java.util.Scanner;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String roomShape = scanner.nextLine();
+        double floorage = 0.0;
+
+        switch (roomShape){
+            case "triangle":
+                double a = scanner.nextDouble();
+                double b = scanner.nextDouble();
+                double c = scanner.nextDouble();
+                double heron = (a+b+c)/2;
+                floorage = Math.sqrt(heron*(heron-a)*(heron-b)*(heron-c));
+                break;
+            case "rectangle":
+                double sideA = scanner.nextDouble();
+                double sideB = scanner.nextDouble();
+                floorage = sideA * sideB;
+                break;
+            case "circle":
+                double r = scanner.nextDouble();
+                floorage = 3.14 * Math.pow(r, 2);
+                break;
+            default:
+                System.out.println("Unrecognizable shape");
+                return;
+        }
+        System.out.println(floorage);
+    }
+}
 ```
 ***
 
