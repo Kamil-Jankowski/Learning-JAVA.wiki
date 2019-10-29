@@ -85,7 +85,41 @@ _If a user performs division and the second number is 0, it is necessary to outp
 
 _If the input operator is not one from the list, the program should output "Unknown operator"._
 ```java
+import java.util.Scanner;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        long firstNumber = scanner.nextLong();
+        String operator = scanner.next();
+        long secondNumber = scanner.nextLong();
+
+        switch (operator){
+            case "+":
+                System.out.println(firstNumber + secondNumber);
+                break;
+            case "-":
+                System.out.println(firstNumber - secondNumber);
+                break;
+            case "/":
+                switch ((int)secondNumber){
+                    case 0:
+                        System.out.println("Division by 0!");
+                        break;
+                    default:
+                        System.out.println(firstNumber / secondNumber);
+                        break;
+                }
+                break;
+            case "*":
+                System.out.println(firstNumber * secondNumber);
+                break;
+            default:
+                System.out.println("Unknown operator");
+                break;
+        }
+    }
+}
 ```
 ***
 
@@ -136,16 +170,36 @@ class Main {
 
 _We need your help to improve an adaptive system. Write a program that asks learners what programming language they are learning. I hope you know which answer is correct._
 
-_Question: what programming language are you learning here?_
+_**Question**: what programming language are you learning here?_
 
-1. _**Java**_
+1. _Java_
 2. _Kotlin_
 3. _Scala_
 4. _Python_
 
 _The program should read the answer’s number from the standard input and output the result of the test: "**Yes!**", "**No!**" or "**Unknown number**"._
 ```java
+import java.util.Scanner;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        switch (scanner.nextInt()){
+            case 1:
+                System.out.println("Yes!");
+                break;
+            case 2:
+            case 3:
+            case 4:
+                System.out.println("No!");
+                break;
+            default:
+                System.out.println("Unknown number");
+                break;
+        }
+    }
+}
 ```
 ***
 
