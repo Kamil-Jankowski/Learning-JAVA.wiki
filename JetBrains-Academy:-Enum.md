@@ -24,11 +24,33 @@ public enum Currency{
 ```
 ***
 
-**Task:**
+**Danger levels:**
 
+_You are given an enum named `DangerLevel`._
 
+_Add an integer field to store danger levels and match the number with each constant:_
+
+_**HIGH** — 3_<br>
+_**MEDIUM** — 2_<br>
+_**LOW** — 1_
+
+_You should also add the instance method `getLevel` that returns the associated integer number._
 ```java
+enum DangerLevel {
+    HIGH(3),
+    MEDIUM(2),
+    LOW(1);
 
+    private int level;
+
+    DangerLevel(int danger){
+        this.level = danger;
+    }
+
+    public int getLevel(){
+        return level;
+    }
+}
 ```
 ***
 
