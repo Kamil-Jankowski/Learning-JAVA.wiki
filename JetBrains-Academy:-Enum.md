@@ -24,36 +24,6 @@ public enum Currency{
 ```
 ***
 
-**Danger levels:**
-
-_You are given an enum named `DangerLevel`._
-
-_Add an integer field to store danger levels and match the number with each constant:_
-
-_**HIGH** — 3_<br>
-_**MEDIUM** — 2_<br>
-_**LOW** — 1_
-
-_You should also add the instance method `getLevel` that returns the associated integer number._
-```java
-enum DangerLevel {
-    HIGH(3),
-    MEDIUM(2),
-    LOW(1);
-
-    private int level;
-
-    DangerLevel(int danger){
-        this.level = danger;
-    }
-
-    public int getLevel(){
-        return level;
-    }
-}
-```
-***
-
 **Balance management:**
 
 _You are given the enum `Operation` and the class `Account`. Their implementations are shown below._
@@ -148,10 +118,56 @@ public class Main {
 ```
 ***
 
-**Task:**
+**Robot control:**
 
 
 ```java
 
+```
+***
+
+**Days of week:**
+
+
+```java
+
+```
+***
+
+**The secret enumeration:**
+
+
+```java
+
+```
+***
+
+**Danger levels:**
+
+_You are given an enum named `DangerLevel`._
+
+_Add an integer field to store danger levels and match the number with each constant:_
+
+_**HIGH** — 3_<br>
+_**MEDIUM** — 2_<br>
+_**LOW** — 1_
+
+_You should also add the instance method `getLevel` that returns the associated integer number._
+```java
+enum DangerLevel {
+    HIGH(3),
+    MEDIUM(2),
+    LOW(1);
+
+    private int level;
+
+    DangerLevel(int danger){
+        this.level = danger;
+    }
+
+    public int getLevel(){
+        return level;
+    }
+}
 ```
 ***
