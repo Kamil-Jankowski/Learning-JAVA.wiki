@@ -161,7 +161,49 @@ public enum Direction {
 
 _Create `moveRobot(Robot robot, int toX, int toY)` method._
 ```java
+static void moveRobot(Robot robot, int toX, int toY) {
+    int currentX = robot.getX();
+    int currentY = robot.getY();
+    int numberOfStepsX = toX - currentX;
+    int numberOfStepsY = toY - currentY;
+    int moveX = Math.abs(numberOfStepsX);
+    int moveY = Math.abs(numberOfStepsY);
+    // reset direction
+    while (robot.getDirection() != Direction.UP){
+        robot.turnRight();
+    }
 
+    if (numberOfStepsY > 0){
+        for (int i = 0; i < moveY; i++) {
+            robot.stepForward();
+            numberOfStepsY--;
+        }
+    } else if (numberOfStepsY < 0){
+        robot.turnRight();
+        robot.turnRight();
+        for (int i = 0; i < moveY; i++) {
+            robot.stepForward();
+            numberOfStepsY--;
+        }
+    }
+    // reset direction
+    while (robot.getDirection() != Direction.UP){
+        robot.turnRight();
+    }
+    if (numberOfStepsX > 0){
+        robot.turnRight();
+        for (int i = 0; i < moveX; i++) {
+            robot.stepForward();
+            numberOfStepsX--;
+        }
+    } else if (numberOfStepsX < 0){
+        robot.turnLeft();
+        for (int i = 0; i < moveX; i++){
+            robot.stepForward();
+            numberOfStepsX--;
+        }
+    }
+}
 ```
 ***
 
