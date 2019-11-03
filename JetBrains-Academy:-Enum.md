@@ -120,7 +120,46 @@ public class Main {
 
 **Robot control:**
 
+_There is a robot on the game field. The position of the robot on this field is described by two integer coordinates: X and Y. The X axis is oriented from left to right, the Y axis — from bottom to top._
 
+_At the initial moment, the robot is in some coordinate on the field. It's also known where the robot looks: up, down, to the right or to the left. The initial position of the robot and its direction can have any values. You need to bring the robot to the destination point of the game field._
+
+_A robot is described by the Robot class. You can use the following methods of this class (with unknown implementation):_
+```
+public class Robot {
+    public Direction getDirection() {
+        // current direction
+    }
+    public int getX() {
+        // current X coordinate
+    }
+    public int getY() {
+        // current Y o
+    }
+    public void turnLeft() {
+        // rotate the robot 90 degrees counterclockwise
+    }
+    public void turnRight() {
+        // rotate the robot 90 degrees clockwise
+    }
+    public void stepForward() {
+        // take one step in the current direction
+        // x or y coordinate will be changed by 1
+    }
+}
+```
+
+_The direction of the robot is an enumeration:_
+```
+public enum Direction {
+    UP,
+    DOWN,
+    LEFT,
+    RIGHT
+}
+```
+
+_Create `moveRobot(Robot robot, int toX, int toY)` method._
 ```java
 
 ```
