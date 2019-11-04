@@ -209,17 +209,34 @@ static void moveRobot(Robot robot, int toX, int toY) {
 
 **Days of week:**
 
-
+_Declare an enum named `DayOfWeek`. It should include all days of the week in uppercase._
 ```java
-
+enum DayOfWeek{
+    MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY;
+}
 ```
 ***
 
 **The secret enumeration:**
 
+_You are given a hidden enum named `Secret` with some constants in uppercase._
 
+_Write a program that counts how many constants in the enumeration start with "STAR"._
+
+_The enum is accessible during testing._
 ```java
+public class Main {
 
+    public static void main(String[] args) {
+        int counter = 0;
+        for(Secret e : Secret.values()) {
+			if (e.name().startsWith("STAR")){
+			    counter++;
+			}
+		}
+		System.out.println(counter);
+    }
+}
 ```
 ***
 
