@@ -28,9 +28,13 @@ class User {
 ```
 ***
 
-**Task:**
+**Time as a string:**
 
+_You are given a class named `Time`. It has three int fields: `hours`, `minutes` and `seconds`. Override the method `toString()` in the class to return a string representation of an object._
 
+_The overridden method must return a string with hours, minutes and seconds separated by colons. If a number contains only a single digit, add a zero first._
+
+_Here are some examples: **"23:59:59"**, **"11:08:05"**, **"01:01:01"**._
 ```java
 
 ```
