@@ -56,9 +56,13 @@ class Time {
 ```
 ***
 
-**Task:**
+**Books as strings:**
 
+_Here's a class named `Book`. It has three fields: string field `title`, int field `yearOfPublishing` and an array of strings `authors`. Override the method `toString()` in the class to return string representations of books._
 
+_The overridden method must return a string including all field-value pairs separated by commas. An array of authors always includes at least one author. Do not add a comma after the last author._
+
+_Here is an example: **"title=Java 8 & 9 in Action,yearOfPublishing=2017,authors=[Mario Fusco,Alan Mycroft]"**._
 ```java
 
 ```
