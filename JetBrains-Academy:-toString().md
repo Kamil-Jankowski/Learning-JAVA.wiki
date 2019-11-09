@@ -36,7 +36,23 @@ _The overridden method must return a string with hours, minutes and seconds sepa
 
 _Here are some examples: **"23:59:59"**, **"11:08:05"**, **"01:01:01"**._
 ```java
+class Time {
 
+    private int hours;
+    private int minutes;
+    private int seconds;
+
+    public Time(int hours, int minutes, int seconds) {
+        this.hours = hours;
+        this.minutes = minutes;
+        this.seconds = seconds;
+    }
+
+    @Override
+    public String toString(){
+        return String.format("%02d:%02d:%02d", hours, minutes, seconds);
+    }
+}
 ```
 ***
 
