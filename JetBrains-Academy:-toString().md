@@ -64,7 +64,24 @@ _The overridden method must return a string including all field-value pairs sepa
 
 _Here is an example: **"title=Java 8 & 9 in Action,yearOfPublishing=2017,authors=[Mario Fusco,Alan Mycroft]"**._
 ```java
+class Book {
 
+    private String title;
+    private int yearOfPublishing;
+    private String[] authors;
+
+    public Book(String title, int yearOfPublishing, String[] authors) {
+        this.title = title;
+        this.yearOfPublishing = yearOfPublishing;
+        this.authors = authors;
+    }
+
+   @Override
+   public String toString(){
+       String fromArray = java.util.Arrays.toString(authors).replace(", ",  ",");
+       return "title="+title+",yearOfPublishing="+yearOfPublishing+",authors="+ fromArray;
+   }
+}
 ```
 ***
 
