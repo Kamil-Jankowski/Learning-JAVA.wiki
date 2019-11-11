@@ -2,9 +2,20 @@
 
 **An anonymous class with a single method:**
 
-
+_There is an interface:_
+```
+interface SingleMethodInterface {
+    void doSomething();
+}
+```
+_You should create an anonymous class that implements the given interface and assign the instance to the variable `instance`. The anonymous class must override the method `doSomething()` so that it outputs "**The anonymous class does something**" to the standard output._
 ```java
-
+SingleMethodInterface instance = new SingleMethodInterface(){
+    @Override
+    public void doSomething(){
+        System.out.println("The anonymous class does something");
+    }
+};
 ```
 ***
 
@@ -41,17 +52,61 @@ ThreeMethodsInterface instance = new ThreeMethodsInterface(){
 
 **Calculator:**
 
+_There is an abstract class `Calculator`:_
+```
+abstract class Calculator {
+    public abstract long sum(long val1, long val2);
+    public abstract long subtraction(long val1, long val2);
+}
+```
+_You should create an anonymous class that extends the given class and assign the instance to the variable `anonymousCalculator`._
 
+_The anonymous class must override both abstract methods of the class. The method `sum` should return the sum of its arguments. The method `subtraction` should return the difference between the first and second argument._
 ```java
+Calculator anonymousCalculator = new Calculator(){
+    @Override
+    public long sum(long val1, long val2){
+        return val1 + val2;
+    }
 
+    @Override
+    public long subtraction(long val1, long val2){
+        return val1 - val2;
+    }
+};
 ```
 ***
 
 **String reverser:**
 
-
+_There is an interface `StringReverser`:_
+```
+interface StringReverser {
+    String reverse(String str);
+}
+```
+_You should create an anonymous class that implements the interface and assign the instance to the variable `reverser`. The anonymous class must override the method `reverse` of the interface. It should return the reversed input string._
 ```java
-
+StringReverser reverser = new StringReverser(){
+    @Override
+    public String reverse(String str){
+        char[] strings = str.toCharArray();
+        char[] reversed = new char[strings.length];
+        for (int i = 0; i < strings.length; i++){
+            reversed[strings.length-1 - i] = strings[i];
+        }
+        return String.valueOf(reversed);
+    }
+};
+```
+or:
+```java
+StringReverser reverser = new StringReverser() {
+    @Override
+    public String reverse(String str) {
+        return new StringBuilder(str).reverse().toString();
+    }
+};
 ```
 ***
 
