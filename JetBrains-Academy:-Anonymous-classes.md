@@ -112,7 +112,37 @@ StringReverser reverser = new StringReverser() {
 
 **A long process:**
 
+_A program system manages a long process. To start the process you should invoke the static method `startLongProcess` that takes a callback. Here is the declaration of this method:_<br>
+_`public static void startLongProcess(Callback callback)`_
 
+_The Callback interface has three methods:_
+```
+interface Callback {
+    void onStarted();
+    void onStopped(String cause);
+    void onFinished(int code);
+}
+```
+_You should create an anonymous class that implements the `Callback` interface and pass the instance to the method `startLongProcess` as an argument. The method will call the passed callbacks at different stages of the process._
+
+_The anonymous class must override all methods of the Callback interface (otherwise the code won't be compiled)._
+
+* _The method `onStarted` must print the message "**The process started**" in the standard output._
+* _The method `onStopped` takes a cause and print it to the standard output._
+* _The method `onFinished` takes a code of the process completion. It should print "**The process successfully finished**" if the process is finished with the code 0, otherwise, the method should print the text "**The process is finished with error: **" plus the given code (for example, "**The process is finished with error: 43**")._
+_All strings must be printed without quotes. Each message should be in a new line._
+
+_If the instance (`callback`) of your anonymous class is created correctly, after calling the following code:_
+```
+callback.onStarted();
+callback.onFinished(0);
+```
+_you will get the following output:_
+```
+The process started
+The process successfully finished
+```
+_Use the provided code template, do not copy the given class and the method._
 ```java
 
 ```
