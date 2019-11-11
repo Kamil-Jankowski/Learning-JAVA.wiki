@@ -257,6 +257,7 @@ abstract class SuperClass {
 _You should create an anonymous class that extends this abstract class and assign it to the instance variable. The anonymous class should override methods which can be overridden. Each overridden method must print its name to the standard output on a separate line without parentheses "()"._
 ```java
 SuperClass instance = new SuperClass(){
+    @Override    
     public void method2(){
         System.out.println("method2");
     }
