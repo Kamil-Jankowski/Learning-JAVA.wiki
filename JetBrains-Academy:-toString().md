@@ -1,5 +1,33 @@
 ## JetBrains Academy: toString()
 
+**Account:**
+
+_There is a class named `Account`. It includes three fields: `id`, `code` and `balance`._
+
+_Override the method `toString()` in this class. The method should return a string representation of an instance of the `Account`._
+
+_Do not make the class public._
+```java
+class Account {
+
+    private long id;
+    private String code;
+    private Long balance;
+
+    public Account(long id, String code, Long balance) {
+        this.id = id;
+        this.code = code;
+        this.balance = balance;
+    }
+
+    @Override
+    public String toString(){
+        return String.format("Account{id=%d, code='%s', balance=%d}", id, code, balance);
+    }
+}
+```
+***
+
 **Users as strings:**
 
 _You are given a class named `User`. It has three string fields: `login`, `firstName`, `lastName`. Override the method `toString()` in the class to return string representations of users._
@@ -23,34 +51,6 @@ class User {
     @Override
     public String toString(){
         return String.format("login=%s,firstName=%s,lastName=%s", login, firstName, lastName);
-    }
-}
-```
-***
-
-**Time as a string:**
-
-_You are given a class named `Time`. It has three int fields: `hours`, `minutes` and `seconds`. Override the method `toString()` in the class to return a string representation of an object._
-
-_The overridden method must return a string with hours, minutes and seconds separated by colons. If a number contains only a single digit, add a zero first._
-
-_Here are some examples: **"23:59:59"**, **"11:08:05"**, **"01:01:01"**._
-```java
-class Time {
-
-    private int hours;
-    private int minutes;
-    private int seconds;
-
-    public Time(int hours, int minutes, int seconds) {
-        this.hours = hours;
-        this.minutes = minutes;
-        this.seconds = seconds;
-    }
-
-    @Override
-    public String toString(){
-        return String.format("%02d:%02d:%02d", hours, minutes, seconds);
     }
 }
 ```
@@ -85,29 +85,29 @@ class Book {
 ```
 ***
 
-**Account:**
+**Time as a string:**
 
-_There is a class named `Account`. It includes three fields: `id`, `code` and `balance`._
+_You are given a class named `Time`. It has three int fields: `hours`, `minutes` and `seconds`. Override the method `toString()` in the class to return a string representation of an object._
 
-_Override the method `toString()` in this class. The method should return a string representation of an instance of the `Account`._
+_The overridden method must return a string with hours, minutes and seconds separated by colons. If a number contains only a single digit, add a zero first._
 
-_Do not make the class public._
+_Here are some examples: **"23:59:59"**, **"11:08:05"**, **"01:01:01"**._
 ```java
-class Account {
+class Time {
 
-    private long id;
-    private String code;
-    private Long balance;
+    private int hours;
+    private int minutes;
+    private int seconds;
 
-    public Account(long id, String code, Long balance) {
-        this.id = id;
-        this.code = code;
-        this.balance = balance;
+    public Time(int hours, int minutes, int seconds) {
+        this.hours = hours;
+        this.minutes = minutes;
+        this.seconds = seconds;
     }
 
     @Override
     public String toString(){
-        return String.format("Account{id=%d, code='%s', balance=%d}", id, code, balance);
+        return String.format("%02d:%02d:%02d", hours, minutes, seconds);
     }
 }
 ```
