@@ -125,7 +125,7 @@ interface Callback {
 ```
 _You should create an anonymous class that implements the `Callback` interface and pass the instance to the method `startLongProcess` as an argument. The method will call the passed callbacks at different stages of the process._
 
-_The anonymous class must override all methods of the Callback interface (otherwise the code won't be compiled)._
+_The anonymous class must override all methods of the `Callback` interface (otherwise the code won't be compiled)._
 
 * _The method `onStarted` must print the message "**The process started**" in the standard output._
 * _The method `onStopped` takes a cause and print it to the standard output._
@@ -144,7 +144,22 @@ The process successfully finished
 ```
 _Use the provided code template, do not copy the given class and the method._
 ```java
+startLongProcess(new Callback(){
+    @Override
+    public void onStarted(){
+        System.out.println("The process started");
+    }
 
+    @Override
+    public void onStopped(String cause){
+        System.out.println(cause);
+    }
+
+    @Override
+    public void onFinished(int code){
+        System.out.println(code == 0 ? "The process successfully finished" : "The process is finished with error: " + code);
+    }
+});
 ```
 ***
 
@@ -185,7 +200,14 @@ static void startIterations(int numberOfIterations) {
 
 **Returning values from an anonymous class:**
 
-
+_There is an interface `Returner`:_
+```
+interface Returner {
+    public String returnString();
+    public int returnInt();
+}
+```
+_You should create an anonymous class that implements the interface and assign the instance to the variable `returner`. The anonymous class must override both methods of the interface. The method `returnString` should capture the string variable `str` from the context and return it, the second method should capture the integer variable `number` from the context and return it. These variables will be accessible during testing._
 ```java
 
 ```
