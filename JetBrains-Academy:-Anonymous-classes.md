@@ -209,7 +209,17 @@ interface Returner {
 ```
 _You should create an anonymous class that implements the interface and assign the instance to the variable `returner`. The anonymous class must override both methods of the interface. The method `returnString` should capture the string variable `str` from the context and return it, the second method should capture the integer variable `number` from the context and return it. These variables will be accessible during testing._
 ```java
+Returner returner = new Returner(){
+    @Override
+    public String returnString(){
+        return str;
+    }
 
+    @Override
+    public int returnInt(){
+        return number;
+    }
+};
 ```
 ***
 
@@ -236,8 +246,25 @@ public static Runnable createRunnable(String text, int repeats) {
 
 **Output names of the methods:**
 
-
+_There is an abstract class:_
+```
+abstract class SuperClass {    
+    public static void method1() { }    
+    public void method2() { }    
+    public abstract void method3();
+}
+```
+_You should create an anonymous class that extends this abstract class and assign it to the instance variable. The anonymous class should override methods which can be overridden. Each overridden method must print its name to the standard output on a separate line without parentheses "()"._
 ```java
-
+SuperClass instance = new SuperClass(){
+    public void method2(){
+        System.out.println("method2");
+    }
+    
+    @Override
+    public void method3(){
+        System.out.println("method3");
+    }
+};
 ```
 ***
