@@ -85,10 +85,122 @@ class Book {
 ```
 ***
 
-**Task:**
+**Account:**
 
+_There is a class named `Account`. It includes three fields: `id`, `code` and `balance`._
 
+_Override the method `toString()` in this class. The method should return a string representation of an instance of the `Account`._
+
+_Do not make the class public._
 ```java
+class Account {
 
+    private long id;
+    private String code;
+    private Long balance;
+
+    public Account(long id, String code, Long balance) {
+        this.id = id;
+        this.code = code;
+        this.balance = balance;
+    }
+
+    @Override
+    public String toString(){
+        return String.format("Account{id=%d, code='%s', balance=%d}", id, code, balance);
+    }
+}
+```
+***
+
+**Convert persons and patients to string:**
+
+_Here are two classes `Person` and `Patient`. The second class extends the first one._
+
+_Override `toString()` in both classes to return a string representation of persons and patients._
+
+_If an object is `Person`, the overridden method `toString()` must return something like:_
+
+_`Person{name=Case Maxwell,age=30}`_
+
+_If an object is `Patient`, the overridden method `toString()` must return something like:_
+
+_`Patient{name=John Purcell,age=30,height=182}`_
+```java
+class Person {
+
+    protected String name;
+    protected int age;
+
+    public Person(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
+
+    @Override
+    public String toString(){
+        return String.format("Person{name=%s,age=%d}", name, age);
+    }
+}
+
+class Patient extends Person {
+
+    protected int height;
+
+    public Patient(String name, int age, int height) {
+        super(name, age);
+        this.height = height;
+    }
+
+    @Override
+    public String toString(){
+        return String.format("Patient{name=%s,age=%d,height=%d}", name, age, height);
+    }
+}
+```
+***
+
+**Convert vehicles and cars to string:**
+
+_There are two classes `Vehicle` and `Car`. The second class extends the first one._
+
+_Override `toString()` in both classes to return a string representation of vehicles and cars._
+
+_If an object is `Vehicle`, the overridden method `toString()` must return something like:_
+
+_`Vehicle{licensePlate=ABC123}`_
+
+_If an object is `Car`, the overridden method `toString()` must return something like:_
+
+_`Car{licensePlate=ABC123,numberOfSeats=4}`_
+```java
+class Vehicle {
+
+    protected String licensePlate;
+
+    public Vehicle(String licensePlate) {
+        this.licensePlate = licensePlate;
+    }
+
+    @Override
+    public String toString(){
+        return String.format("Vehicle{licensePlate=%s}", licensePlate);
+    }
+}
+
+class Car extends Vehicle {
+
+    protected int numberOfSeats;
+
+    public Car(String licensePlate, int numberOfSeats) {
+        super(licensePlate);
+        this.numberOfSeats = numberOfSeats;
+    }
+
+    @Override
+    public String toString(){
+        return String.format("Car{licensePlate=%s,numberOfSeats=%d}", licensePlate, numberOfSeats);
+    }
+}
 ```
 ***
