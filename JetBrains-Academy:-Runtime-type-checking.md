@@ -30,13 +30,61 @@ _Classes `Polygon` and `Circle` both extend the class `Shape`, the class `Square
 
 _You need to implement a method that takes `Shape` array and adds every element to one of the provided Lists based on their class._
 ```java
-
+public static void sortShapes(Shape[] array,
+                              List<Shape> shapes,
+                              List<Polygon> polygons,
+                              List<Square> squares,
+                              List<Circle> circles) {
+    for (Shape shape : array){
+        if (shape instanceof Square){
+            squares.add((Square) shape);
+        } else if (shape instanceof Polygon){
+            polygons.add((Polygon) shape);
+        } else if (shape instanceof Circle){
+            circles.add((Circle) shape);
+        } else if (shape instanceof Shape){
+            shapes.add(shape);
+        }
+    }
+}
 ```
 ***
 
-**Task:**
+**Sum of the areas:**
 
+_You are given the following classes:_
 
+```
+class Shape {} 
+
+class Square extends Shape { 
+    private int side; 
+    public int getSide() { 
+        return side; 
+    } 
+    public void setSide(int side) { 
+        this.side = side; 
+    } 
+}
+ 
+class Rectangle extends Shape { 
+    private int width, height; 
+    public int getWidth() { 
+        return width; 
+    } 
+    public void setWidth(int width) {
+        this.width = width; 
+    } 
+    public int getHeight() { 
+        return height; 
+    } 
+    public void setHeight(int height) { 
+        this.height = height; 
+    } 
+}
+```
+
+_Unfortunately, the author of this class hierarchy forgot to add the `getArea()` method to these classes. Now you need to implement a method that calculates the sum of areas of the `Shape` array. If some elements are instances of the class `Shape`, their area equals 0._
 ```java
 
 ```
