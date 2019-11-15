@@ -86,13 +86,40 @@ class Rectangle extends Shape {
 
 _Unfortunately, the author of this class hierarchy forgot to add the `getArea()` method to these classes. Now you need to implement a method that calculates the sum of areas of the `Shape` array. If some elements are instances of the class `Shape`, their area equals 0._
 ```java
-
+public static int sumOfAreas(Shape[] array) {
+    int area = 0;
+    for (Shape shape : array){
+        if (Square.class.isInstance(shape)){
+            area += ((Square)shape).getSide() * ((Square)shape).getSide();
+        } else if (Rectangle.class.isInstance(shape)){
+            area += ((Rectangle)shape).getWidth() * ((Rectangle)shape).getHeight();
+        } else if (Shape.class.isInstance(shape)){
+            area += 0;
+        }
+    }
+    return area;
+}
 ```
 ***
 
-**Task:**
+**Counting 2D shapes:**
 
+_Below is a part of a class hierarchy consisting of a lot of classes:_
 
+```
+class Shape { }
+class Shape2D extends Shape { }
+class Shape3D extends Shape { }
+class Circle extends Shape2D { }
+ 
+// ...  classes which extends Shape2D
+ 
+class Cube extends Shape3D { }
+ 
+// ...  classes which extends Shape3D
+```
+
+_Implement a method that takes an array of shapes and counts how many objects of classes that extend `Shape2D` the array contains. Do not count objects of `Shape2D`, only its subclasses._
 ```java
 
 ```
