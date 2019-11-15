@@ -22,6 +22,39 @@ public static void determineWhoIsWho(Employee[] employees) {
 ```
 ***
 
+**Counting 2D shapes:**
+
+_Below is a part of a class hierarchy consisting of a lot of classes:_
+
+```
+class Shape { }
+class Shape2D extends Shape { }
+class Shape3D extends Shape { }
+class Circle extends Shape2D { }
+ 
+// ...  classes which extends Shape2D
+ 
+class Cube extends Shape3D { }
+ 
+// ...  classes which extends Shape3D
+```
+
+_Implement a method that takes an array of shapes and counts how many objects of classes that extend `Shape2D` the array contains. Do not count objects of `Shape2D`, only its subclasses._
+```java
+public static int count2DShapes(Shape[] shapes) {
+    int counter = 0;
+    for (Shape shape : shapes){
+        if (shape instanceof Shape2D){
+            if (shape.getClass() != Shape2D.class){
+                counter++;
+            }
+        }
+    }
+    return counter;
+}
+```
+***
+
 **Sort out the classes:**
 
 _You are given 4 classes — `Shape`, `Polygon`, `Square`, `Circle`._
@@ -99,28 +132,5 @@ public static int sumOfAreas(Shape[] array) {
     }
     return area;
 }
-```
-***
-
-**Counting 2D shapes:**
-
-_Below is a part of a class hierarchy consisting of a lot of classes:_
-
-```
-class Shape { }
-class Shape2D extends Shape { }
-class Shape3D extends Shape { }
-class Circle extends Shape2D { }
- 
-// ...  classes which extends Shape2D
- 
-class Cube extends Shape3D { }
- 
-// ...  classes which extends Shape3D
-```
-
-_Implement a method that takes an array of shapes and counts how many objects of classes that extend `Shape2D` the array contains. Do not count objects of `Shape2D`, only its subclasses._
-```java
-
 ```
 ***
