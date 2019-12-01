@@ -52,7 +52,48 @@ public class Main {
 
 _Implement a method for finding the symmetric difference of two given sets. Elements in the resulting set can be in any order._
 ```java
+import java.util.*;
 
+class SetUtils {
+
+    /**
+     * @return symmetric difference between set1 and set2
+     */
+    public static <T> Set<T> symmetricDifference(Set<? extends T> set1, Set<? extends T> set2) {
+        Set<T> difference = new HashSet<>();
+        for (T element : set1) {
+            if(!(set2.contains(element))){
+                difference.add(element);
+            }
+        }
+
+        for (T element : set2) {
+            if(!(set1.contains(element))){
+                difference.add(element);
+            }
+        }
+        return difference;
+    }
+}
+
+/* Do not change code below */
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String strSet1 = scanner.nextLine();
+        String strSet2 = scanner.nextLine();
+        Set<String> set1 = new HashSet<>();
+        Set<String> set2 = new HashSet<>();
+        if (!strSet1.equals("empty")){
+            Collections.addAll(set1, strSet1.split(" "));
+        }
+        if (!strSet2.equals("empty")){
+            Collections.addAll(set2, strSet2.split(" "));
+        }
+        Set<String> resultSet = SetUtils.symmetricDifference(set1, set2);
+        resultSet.forEach(e -> System.out.print(e + " "));
+    }
+}
 ```
 ***
 
