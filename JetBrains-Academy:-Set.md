@@ -48,7 +48,15 @@ public class Main {
 ```
 ***
 
-**Processing sets - 1:**
+**Symmetric difference:**
+
+_Implement a method for finding the symmetric difference of two given sets. Elements in the resulting set can be in any order._
+```java
+
+```
+***
+
+**Processing sets:**
 
 _Implement two methods._
 _The first method should create a set from a string of numbers separated by a space._
@@ -86,33 +94,17 @@ public class Main {
 ```
 ***
 
-**Task:**
+**Removing duplicates and sorting:**
 
+_Write a program that reads a sequence of strings from the standard input and displays them in a lexicographic order without duplicates._
 
-```java
+_Try to write your solution using a set._
 
-```
-***
+Input data format:<br>
+_The first line contains the size of a string sequence. Next lines contain strings._
 
-**Task:**
-
-
-```java
-
-```
-***
-
-**Task:**
-
-
-```java
-
-```
-***
-
-**Task:**
-
-
+Output data format:<br>
+_A sorted sequence of strings without duplicates. Each string must be in a new line._
 ```java
 
 ```
