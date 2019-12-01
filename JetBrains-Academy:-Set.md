@@ -42,7 +42,35 @@ _Implement two methods._
 _The first method should create a set from a string of numbers separated by a space._
 _The second method should remove all numbers greater than 10 from the given set._
 ```java
+import java.util.*;
 
+class SetUtils {
+
+    public static Set<Integer> getSetFromString(String str) {
+        String[] input = str.split(" ");
+        SortedSet<Integer> numbers = new TreeSet<>();
+        for (String s : input) {
+            numbers.add(Integer.parseInt(String.valueOf(s)));
+        }
+        return numbers;
+    }
+
+    public static void removeAllNumbersGreaterThan10(Set<Integer> set) {
+        set.removeIf((Integer element) -> element > 10);
+    }
+
+}
+
+/* Do not change code below */
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String numbers = scanner.nextLine();
+        Set<Integer> set = SetUtils.getSetFromString(numbers);
+        SetUtils.removeAllNumbersGreaterThan10(set);
+        set.forEach(e -> System.out.print(e + " "));
+    }
+}
 ```
 ***
 
