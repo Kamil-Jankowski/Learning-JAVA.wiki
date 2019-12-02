@@ -147,6 +147,22 @@ _The first line contains the size of a string sequence. Next lines contain strin
 Output data format:<br>
 _A sorted sequence of strings without duplicates. Each string must be in a new line._
 ```java
+import java.util.*;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int lines = scanner.nextInt();
+        scanner.nextLine();
+        SortedSet<String> sortedSet = new TreeSet<>();
+        for (int i = 0; i < lines ; i++){
+            sortedSet.add(scanner.nextLine());
+        }
+
+        for (String s : sortedSet){
+            System.out.println(s);
+        }
+    }
+}
 ```
 ***
