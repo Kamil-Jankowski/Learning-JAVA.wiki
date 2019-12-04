@@ -97,7 +97,31 @@ _The first line of the input contains **d** – number of records in the list of
 
 _Write a program that outputs those words from the text, which are not found in the dictionary (i.e. erroneous). Your spell checker should be case insensitive. The words are entered in an arbitrary order. Words, which are not found in the dictionary, should not be duplicated in the output._
 ```java
+import java.util.*;
 
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int dictionaryLines = Integer.parseInt(scanner.nextLine());
+        SortedMap<String, Integer> dictionary = new TreeMap<>();
+        for(int i = 1; i <= dictionaryLines; i++){
+            dictionary.put(scanner.nextLine().toLowerCase(), i);
+        }
+
+        int inputLines = Integer.parseInt(scanner.nextLine());
+        Set<String> text = new HashSet<>();
+        for(int i = 0; i < inputLines; i++){
+            text.addAll(Arrays.asList(scanner.nextLine().toLowerCase().split(" ")));
+        }
+
+        // check if map dictionary contains key equal to provided words
+        for (String word : text) {
+            if (!dictionary.containsKey(word)){
+                System.out.println(word);
+            }
+        }
+    }
+}
 ```
 ***
 
