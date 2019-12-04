@@ -87,6 +87,28 @@ _Remember: these "words" are case-insensitive._
 ```
 ***
 
+**Spell checker:**
+
+_The simplest spell checker is based on a list of known words. Every word in the checked text is searched for in this list and, if such a word was not found, it is marked as erroneous._
+
+_Write this spell checker._
+
+_The first line of the input contains **d** – number of records in the list of known word. Next go **d** lines contain one known word per line, next — the number **l** of lines of the text, after which — **l** lines of the text._
+
+_Write a program that outputs those words from the text, which are not found in the dictionary (i.e. erroneous). Your spell checker should be case insensitive. The words are entered in an arbitrary order. Words, which are not found in the dictionary, should not be duplicated in the output._
+```java
+
+```
+***
+
+**Task:**
+
+
+```java
+
+```
+***
+
 **Task:**
 
 
