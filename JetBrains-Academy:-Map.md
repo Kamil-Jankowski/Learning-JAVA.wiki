@@ -125,11 +125,27 @@ public class Main {
 ```
 ***
 
-**Task:**
+**Displaying pairs:**
 
+_The map is given. Output each its key-value pair in the loop with a new line._
 
+_Each line must be in form of key=value (for example, Gamma=3)._
 ```java
+import java.util.*;
 
+public class Main {
+    public static void main(String[] args) {
+        Map<String, Integer> map = new TreeMap<>();
+        map.put("Gamma",  3);
+        map.put("Omega", 24);
+        map.put("Alpha",  1);
+
+        Set<String> keys = map.keySet();
+        for (String key : keys){
+            System.out.println(String.format("%s=%d", key, map.get(key)));
+        }
+    }
+}
 ```
 ***
 
