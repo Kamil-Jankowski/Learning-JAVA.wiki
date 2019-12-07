@@ -54,10 +54,40 @@ public class Main {
 
 _Modify and return the given map as follows:_
 _If the key "a" has a value, set the key "b" to have that same value. In all cases remove the key "c", leaving the rest of the map unchanged._
-
-_`{"a":"abstraction","b":"boolean","c":"xyz"} -> {"a":"abstraction","b":"abstraction"}`_
 ```java
+import java.util.*;
 
+class MapUtils {
+
+    public static void mapShare(Map<String, String> map) {
+
+        if(map.containsKey("a")){
+            String valueOfA = map.get("a");
+            if(map.containsKey("b")){
+                map.replace("b", valueOfA);
+            } else {
+                map.put("b", valueOfA);
+            }
+        }
+        map.remove("c");
+    }
+
+}
+
+/* Do not modify code below */
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        Map<String, String> map = new HashMap<>();
+        while (scanner.hasNextLine()) {
+            String s = scanner.nextLine();
+            String[] pair = s.split(":");
+            map.put(pair[0], pair[1]);
+        }
+        MapUtils.mapShare(map);
+        map.forEach((key, value) -> System.out.println(key + ":" + value));
+    }
+}
 ```
 ***
 
