@@ -98,7 +98,37 @@ _Given an array of strings implement these two methods:_
 * _On wordCount() return a SortedMap<String, Integer> with a key for each different string, with the value the number of times that string appears in the array. The method takes an array of strings as input._
 * _On printMap() using System.out.println() print all items of the Map ("key : value")_
 ```java
+import java.util.*;
 
+class MapUtils {
+
+    public static SortedMap<String, Integer> wordCount(String[] strings) {
+        SortedMap<String, Integer> counter = new TreeMap<>();
+        for (String element : strings){
+            if (counter.containsKey(element)){
+                int count = counter.get(element) + 1;
+                counter.put(element, count);
+            } else {
+                counter.putIfAbsent(element, 1);
+            }
+        }
+        return counter;
+    }
+
+    public static void printMap(Map<String, Integer> map) {
+        map.forEach((key, value) -> System.out.println(key + " : " + value));
+    }
+
+}
+
+/* Do not change code below */
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String[] words = scanner.nextLine().split(" ");
+        MapUtils.printMap(MapUtils.wordCount(words));
+    }
+}
 ```
 ***
 
