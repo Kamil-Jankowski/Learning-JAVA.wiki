@@ -225,7 +225,13 @@ _When you pass your solution to the submit form, do not remove the interface and
 
 **Getting submaps:**
 
+_Write a program that reads key-value pairs and outputs pairs whose keys belongs to the specified range (inclusive) in the ascending order by the key._
 
+Input data format:<br>
+_The first line contains two values - range borders. The second line contains the number of key-value pairs. Next lines contain pair (an integer key and a string value separated by a space)._
+
+Output data format:<br>
+_All pairs whose keys belong to the range. Each pair in a new line. The key and the value of a pair must be separated by a space._
 ```java
 
 ```
@@ -233,7 +239,18 @@ _When you pass your solution to the submit form, do not remove the interface and
 
 **Sherlock Holmes - 1:**
 
+_In this problem, you are Sherlock Holmes and you want to find all anagrams._
 
+_You have two words. If the words are an anagram, print "**yes**", else "**no**"._
+
+_**Note:** anagrams are words which contain the same characters with the same frequencies._
+
+_For example:_
+
+* _"**ppaaagg**" (p - 2; a - 3; g - 2) and "**gagaapp**" (p - 2; a - 3; g - 2) are anagrams;_
+* _"**hello**" (h - 1; e - 1; l - 2; o - 1) and "**helllo**" (h - 1; e - 1; l - 3; o - 1) are not anagrams._
+
+_**Remember**: anagrams are case-insensitive_
 ```java
 
 ```
@@ -241,7 +258,11 @@ _When you pass your solution to the submit form, do not remove the interface and
 
 **Kidnapper of Ice cream:**
 
+_Now you are a kidnapper of ice cream, you need to write a note to get some money, but you do not want to be busted. So you get a newspaper and find available words._
 
+_In this problem, you get two lines: one - available words you have in a newspaper, another second - your note. Print if you can write a note from available words("**You get money**") or you will be busted("**You are busted**")._
+
+_**Remeber**:  note case-sensitive_
 ```java
 
 ```
