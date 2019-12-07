@@ -26,6 +26,52 @@ public class Main {
 ```
 ***
 
+**Displaying pairs:**
+
+_The map is given. Output each its key-value pair in the loop with a new line._
+
+_Each line must be in form of key=value (for example, Gamma=3)._
+```java
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Map<String, Integer> map = new TreeMap<>();
+        map.put("Gamma",  3);
+        map.put("Omega", 24);
+        map.put("Alpha",  1);
+
+        Set<String> keys = map.keySet();
+        for (String key : keys){
+            System.out.println(String.format("%s=%d", key, map.get(key)));
+        }
+    }
+}
+```
+***
+
+**Processing maps - 1:**
+
+_Modify and return the given map as follows:_
+_If the key "a" has a value, set the key "b" to have that same value. In all cases remove the key "c", leaving the rest of the map unchanged._
+
+_`{"a":"abstraction","b":"boolean","c":"xyz"} -> {"a":"abstraction","b":"abstraction"}`_
+```java
+
+```
+***
+
+**Counting words:**
+
+_Given an array of strings implement these two methods:_
+
+* _On wordCount() return a SortedMap<String, Integer> with a key for each different string, with the value the number of times that string appears in the array. The method takes an array of strings as input._
+* _On printMap() using System.out.println() print all items of the Map ("key : value")_
+```java
+
+```
+***
+
 **Processing maps - 2:**
 
 _Modify and return the given map as follows:_
@@ -75,13 +121,15 @@ public class Main {
 ```
 ***
 
-**Sherlock Holmes - 2:**
+**War and peace:**
 
-_For this problem, imagine that you are Sherlock Holmes. You've deduced that the clues are somehow hidden within the pairs of words that contain only the same letters with the same frequencies. To crack the case, you now need to find out how many characters must be deleted to get such words (character sequences) from the given ones._
+_When Anthony read "War and Peace", he wondered how many words and how much of them were used in this book._
 
-_For example: for two words "case" and "seal" you'll need to remove characters "c" and "l" respectively to get "ase" and "sea". In this case, the answer is 2 ("c" and "l")._
+_Help Anthony to write a simplified version of a program that can count the words, separated by a space and output the resulting statistics._
 
-_Remember: these "words" are case-insensitive._
+_The program must read one line from the standard input and for each unique word in this line output the count of its repeated occurrence (**case insensitive**) in the "word amount" format (see the output example)._
+
+_The order of words output may be arbitrary. Each unique word must appear in the output only once._
 ```java
 
 ```
@@ -125,33 +173,87 @@ public class Main {
 ```
 ***
 
-**Displaying pairs:**
+**Substitution cipher:**
 
-_The map is given. Output each its key-value pair in the loop with a new line._
+_At some point in the Bioinformatics Institute, biology students no longer understood what did the computer science students said: they spoke a strange set of sounds._
 
-_Each line must be in form of key=value (for example, Gamma=3)._
-```java
-import java.util.*;
+_And one of the biologists had suddenly discovered the secret of computer science students: they used the substitution cipher in their communication, i.e. they replaced each symbol of the initial message to the corresponding another symbol. Biologists gained the key to the cipher and now they need help:_
 
-public class Main {
-    public static void main(String[] args) {
-        Map<String, Integer> map = new TreeMap<>();
-        map.put("Gamma",  3);
-        map.put("Omega", 24);
-        map.put("Alpha",  1);
+_Write a program that can encode and decode the substitution cipher. The program accepts two input strings of the same length; the first line contains the characters of the original alphabet, the second line - the symbols of a resulting alphabet, then goes a line you need to encode by the transmitted key, and another line to be decrypted._
 
-        Set<String> keys = map.keySet();
-        for (String key : keys){
-            System.out.println(String.format("%s=%d", key, map.get(key)));
-        }
-    }
-}
+For example, the program takes the following input:
+```
+abcd
+*d%#
+abacabadaba
+#*%*d*%
+```
+_You get the following lines, which you should be the output of the program:_
+```
+*d*%*d*#*d*
+dacabac
+```
+_It means that symbol **a** of the initial message is changed to symbol **\*** in the cipher, **b** changed to **d**, **c** — to **%** and **d** — to **#**. You need to encode the string **abacabadaba** and decode the string **#*%*d*%** using this cipher._
+```java_
+
 ```
 ***
 
-**Task:**
+**Multiset:**
+
+_A **multiset** is a generalization of the concept of a set. Unlike sets, it can store duplicate elements. The number of instances of an element is the **multiplicity**._
+
+_For example, given the following multiset:_
+
+_`{a, a, b, b, b, c}`_
+
+_The multiplicity of **a** is 2, the multiplicity of **b** is 3, the multiplicity of **c** is 1. If a multiset does not have an element, the multiplicity of it is 0._
+
+_Write an implementation of the provided generic interface **Multiset**. The template for your generic class named **HashMultiset** is given as well. You should implement all methods of the class, according to its interface. You also can add additional methods for helping._
+
+_Read the given interface to understand the common multiset operations (add, remove, union, intersection and so one)._
+
+_Do not forget to test your class. If your implementation is not correct, the testing system gives you a hint throwing an exception with a text, like:_
+
+_`Exception in thread "main" java.lang.AssertionError: size() returned an incorrect result`_
+
+_When you pass your solution to the submit form, do not remove the interface and do not make it and the class public._
+```java
+
+```
+***
+
+**Getting submaps:**
 
 
+```java
+
+```
+***
+
+**Sherlock Holmes - 1:**
+
+
+```java
+
+```
+***
+
+**Kidnapper of Ice cream:**
+
+
+```java
+
+```
+***
+
+**Sherlock Holmes - 2:**
+
+_For this problem, imagine that you are Sherlock Holmes. You've deduced that the clues are somehow hidden within the pairs of words that contain only the same letters with the same frequencies. To crack the case, you now need to find out how many characters must be deleted to get such words (character sequences) from the given ones._
+
+_For example: for two words "case" and "seal" you'll need to remove characters "c" and "l" respectively to get "ase" and "sea". In this case, the answer is 2 ("c" and "l")._
+
+_Remember: these "words" are case-insensitive._
 ```java
 
 ```
