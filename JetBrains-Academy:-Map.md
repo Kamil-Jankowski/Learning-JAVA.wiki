@@ -203,7 +203,37 @@ _The program must read one line from the standard input and for each unique word
 
 _The order of words output may be arbitrary. Each unique word must appear in the output only once._
 ```java
+import java.util.*;
 
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String[] words = scanner.nextLine().replace(",", "")
+                                           .replace(".", "")
+                                           .replace("‘", "").split(" ");
+        MapUtils.printMap(MapUtils.wordCount(words));
+    }
+}
+
+class MapUtils {
+    static Map<String, Integer> wordCount(String[] strings) {
+        Map<String, Integer> counter = new LinkedHashMap<>();
+        for (String element : strings){
+            element = element.toLowerCase();
+            if (counter.containsKey(element)){
+                int count = counter.get(element) + 1;
+                counter.put(element, count);
+            } else {
+                counter.putIfAbsent(element, 1);
+            }
+        }
+        return counter;
+    }
+
+    static void printMap(Map<String, Integer> map) {
+        map.forEach((key, value) -> System.out.println(key + " " + value));
+    }
+}
 ```
 ***
 
