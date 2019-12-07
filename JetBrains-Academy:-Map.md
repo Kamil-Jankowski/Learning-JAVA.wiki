@@ -116,6 +116,18 @@ class MapUtils {
     }
 
     public static void printMap(Map<String, Integer> map) {
+        /*
+        for (String key : map.keySet()){
+            System.out.println(key + " : " + map.get(key));
+        }
+        */
+        
+        /*
+        for (Map.Entry<String, Integer> entry : map.entrySet()){
+            System.out.println(entry.getKey() + " : " + entry.getValue());
+        }
+        */
+
         map.forEach((key, value) -> System.out.println(key + " : " + value));
     }
 
