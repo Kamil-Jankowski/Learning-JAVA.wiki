@@ -290,14 +290,61 @@ abcd
 abacabadaba
 #*%*d*%
 ```
-_You get the following lines, which you should be the output of the program:_
+_You get the following lines, which should be the output of the program:_
 ```
 *d*%*d*#*d*
 dacabac
 ```
 _It means that symbol **a** of the initial message is changed to symbol **\*** in the cipher, **b** changed to **d**, **c** — to **%** and **d** — to **#**. You need to encode the string **abacabadaba** and decode the string **#*%*d*%** using this cipher._
 ```java_
+import java.util.*;
 
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String alphabet = scanner.nextLine();
+        String cipherKey = scanner.nextLine();
+        String message = scanner.nextLine();
+        String cipheredMessage = scanner.nextLine();
+
+        Map encoder = Enigma.createCipher(alphabet, cipherKey);
+        Map decoder = Enigma.createCipher(cipherKey, alphabet);
+        Enigma.printProcessedMessages(message, cipheredMessage, encoder, decoder);
+    }
+}
+
+class Enigma {
+    static Map createCipher(String alphabet, String cipherKey) {
+        List<String> keys = Arrays.asList(alphabet.split(""));
+        List<String> values = Arrays.asList(cipherKey.split(""));
+        Map<String, String> cipher = new LinkedHashMap<>();
+        for (int i = 0; i < keys.size(); i ++){
+            cipher.putIfAbsent(keys.get(i), values.get(i));
+        }
+        return cipher;
+    }
+
+    private static String processMessage(String message, Map<String, String> code) {
+        List<String> codedMessage = Arrays.asList(message.split(""));
+        for(int i = 0; i < codedMessage.size(); i++){
+            codedMessage.set(i, code.get(codedMessage.get(i)));
+        }
+
+        StringBuilder sb = new StringBuilder();
+        for (String s : codedMessage)
+        {
+            sb.append(s);
+        }
+
+        return sb.toString();
+    }
+
+    static void printProcessedMessages(String toCipher, String toDecode, Map<String, String> code, Map<String, String> decode) {
+        System.out.println(processMessage(toCipher, code));
+        System.out.println(processMessage(toDecode, decode));
+    }
+
+}
 ```
 ***
 
