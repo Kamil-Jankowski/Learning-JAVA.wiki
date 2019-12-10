@@ -536,7 +536,44 @@ _The first line contains two values - range borders. The second line contains th
 Output data format:<br>
 _All pairs whose keys belong to the range. Each pair in a new line. The key and the value of a pair must be separated by a space._
 ```java
+import java.util.*;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        Map<Integer, String> map = new HashMap<>();
+
+        int lowerBound = scanner.nextInt();
+        int upperBound = scanner.nextInt();
+        int size = scanner.nextInt();
+        scanner.nextLine();
+
+        for (int i = 0; i < size; i++){
+            int key = Integer.parseInt(scanner.next());
+            map.put(key, scanner.next());
+        }
+
+        SortedMap subMap = MapUtils.createSubMap(map, lowerBound, upperBound);
+        MapUtils.printMap(subMap);
+    }
+}
+
+class MapUtils {
+    static SortedMap createSubMap(Map<Integer, String> map, int lowerBound, int upperBound){
+        SortedMap<Integer, String> subMap = new TreeMap<>();
+
+        for (Integer key : map.keySet()){
+            if (key >= lowerBound && key <= upperBound){
+                subMap.put(key, map.get(key));
+            }
+        }
+        return subMap;
+    }
+
+    static void printMap(Map<Integer, String> map) {
+        map.forEach((key, value) -> System.out.println(key + " " + value));
+    }
+}
 ```
 ***
 
