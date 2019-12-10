@@ -368,7 +368,161 @@ _`Exception in thread "main" java.lang.AssertionError: size() returned an incorr
 
 _When you pass your solution to the submit form, do not remove the interface and do not make it and the class public._
 ```java
+interface Multiset<E> {
 
+    /**
+     * Add an element to the multiset.
+     * It increases the multiplicity of the element by 1.
+     */
+    void add(E elem);
+
+    /**
+     * Remove an element from the multiset.
+     * It decreases the multiplicity of the element by 1.
+     */
+    void remove(E elem);
+
+    /**
+     * Union this multiset with another one. The result is the modified multiset (this).
+     * It will contain all elements that are present in at least one of the initial multisets.
+     * The multiplicity of each element is equal to the maximum multiplicity of
+     * the corresponding elements in both multisets.
+     */
+    void union(Multiset<E> other);
+
+    /**
+     * Intersect this multiset with another one. The result is the modified multiset (this).
+     * It will contain all elements that are present in the both multisets.
+     * The multiplicity of each element is equal to the minimum multiplicity of
+     * the corresponding elements in the intersecting multisets.
+     */
+    void intersect(Multiset<E> other);
+
+    /**
+     * Returns multiplicity of the given element.
+     * If the set doesn't contain it, the multiplicity is 0
+     */
+    int getMultiplicity(E elem);
+    
+    /**
+     * Sets multiplicity of the given element.
+     */
+    void setMultiplicity(E elem, int multiplicity);
+
+    /**
+     * Check the multiset contains an element,
+     * i.e. the multiplicity > 0
+     */
+    boolean contains(E elem);
+
+    /**
+     * The number of unique elements
+     */
+    int numberOfUniqueElements();
+
+    /**
+     * The size of the multiset, including repeated elements
+     */
+    int size();
+
+    /**
+     * The set of unique elements (without repeating)
+     */
+    Set<E> toSet();
+}
+
+class HashMultiset<E> implements Multiset<E> {
+
+    private Map<E, Integer> map = new HashMap<>();
+
+    @Override
+    public void add(E elem) {
+        if (map.containsKey(elem)){
+            map.replace(elem, getMultiplicity(elem) + 1);
+        } else {
+            map.putIfAbsent(elem, 1);
+        }
+    }
+
+    @Override
+    public void remove(E elem) {
+        if(map.containsKey(elem) && getMultiplicity(elem) > 0) {
+            map.replace(elem, getMultiplicity(elem) - 1);
+            if(getMultiplicity(elem) == 0){ map.remove(elem);}
+        }
+    }
+
+    @Override
+    public void union(Multiset<E> other) {
+        for (E elem : other.toSet()){
+            map.putIfAbsent(elem, other.getMultiplicity(elem));
+        }
+        for (E elem : this.toSet()){
+            setMultiplicity(elem, Math.max(this.getMultiplicity(elem), other.getMultiplicity(elem)));
+        }
+    }
+
+    @Override
+    public void intersect(Multiset<E> other) {
+        this.toSet().removeIf(e -> !(other.contains(e)));
+
+        /*
+        Set<E> temp = this.toSet();
+        for(Iterator<E> iterator = temp.iterator(); iterator.hasNext();){
+            if (!(other.contains(iterator.next()))){
+                iterator.remove();
+            }
+        }
+         */
+
+        for (E elem : this.toSet()){
+            setMultiplicity(elem, Math.min(this.getMultiplicity(elem), other.getMultiplicity(elem)));
+        }
+    }
+
+    @Override
+    public int getMultiplicity(E elem) {
+        return map.getOrDefault(elem, 0);
+    }
+
+    @Override
+    public void setMultiplicity(E elem, int multiplicity){
+        map.put(elem, multiplicity);
+    }
+
+    @Override
+    public boolean contains(E elem) {
+        return getMultiplicity(elem) > 0;
+    }
+
+    @Override
+    public int numberOfUniqueElements() {
+        // works if key with value 0 is removed from map
+        return toSet().size();
+        /*
+        // works even if the key with value 0 is not removed from map
+        int counter = 0;
+        for (E elem : toSet()){
+            counter = getMultiplicity(elem) > 0 ? counter+1 : counter;
+        }
+        return counter;
+         */
+    }
+
+    @Override
+    public int size() {
+        int size = 0;
+        for (E elem : toSet()){
+            size += getMultiplicity(elem);
+        }
+        return size;
+    }
+
+    @Override
+    public Set<E> toSet() {
+        return map.keySet();
+    }
+}
 ```
 ***
 
