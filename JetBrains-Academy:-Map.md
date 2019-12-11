@@ -592,7 +592,111 @@ _For example:_
 
 _**Remember**: anagrams are case-insensitive_
 ```java
+import java.util.*;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String word1 = scanner.nextLine();
+        String word2 = scanner.nextLine();
+
+        boolean ifAnagram = MapUtils.anagramCheck(word1, word2);
+        System.out.println(ifAnagram ? "yes" : "no");
+    }
+}
+
+class MapUtils {
+    static boolean anagramCheck(String word1, String word2){
+        Multiset<Character> first = new HashMultiset<>();
+        Multiset<Character> second = new HashMultiset<>();
+        for (int i = 0; i < word1.length(); i++){
+            first.add(word1.toLowerCase(Locale.US).charAt(i));
+        }
+        for (int i = 0; i < word2.length(); i++){
+            second.add(word2.toLowerCase(Locale.US).charAt(i));
+        }
+
+        return first.compare(second);
+    }
+}
+
+class HashMultiset<E> implements Multiset<E> {
+
+    private Map<E, Integer> map = new HashMap<>();
+
+    @Override
+    public void add(E elem) {
+        if (map.containsKey(elem)){
+            map.replace(elem, getMultiplicity(elem) + 1);
+        } else {
+            map.putIfAbsent(elem, 1);
+        }
+    }
+
+    @Override
+    public boolean compare(Multiset<E> other) {
+        if (this.size() == other.size()){
+            for (E elem : this.toSet()){
+                if (this.getMultiplicity(elem) != other.getMultiplicity(elem)){
+                    return false;
+                }
+            }
+            return true;
+        }
+        return false;
+    }
+
+        @Override
+    public int getMultiplicity(E elem) {
+        return map.getOrDefault(elem, 0);
+    }
+
+        @Override
+    public int size() {
+        int size = 0;
+        for (E elem : toSet()){
+            size += getMultiplicity(elem);
+        }
+        return size;
+    }
+
+    @Override
+    public Set<E> toSet() {
+        return map.keySet();
+    }
+}
+
+interface Multiset<E> {
+
+    /**
+     * Add an element to the multiset.
+     * It increases the multiplicity of the element by 1.
+     */
+    void add(E elem);
+
+    /**
+     * Compares if @param other equals (this) multiset.
+     * If there is the same number of same elements - they are equal.
+     * @return - boolean value true if equal, otherwise false.
+     */
+    boolean compare(Multiset<E> other);
+
+    /**
+     * Returns multiplicity of the given element.
+     * If the set doesn't contain it, the multiplicity is 0
+     */
+    int getMultiplicity(E elem);
+
+    /**
+     * The size of the multiset, including repeated elements
+     */
+    int size();
+
+    /**
+     * The set of unique elements (without repeating)
+     */
+    Set<E> toSet();
+}
 ```
 ***
 
@@ -602,7 +706,7 @@ _Now you are a kidnapper of ice cream, you need to write a note to get some mone
 
 _In this problem, you get two lines: one - available words you have in a newspaper, another second - your note. Print if you can write a note from available words("**You get money**") or you will be busted("**You are busted**")._
 
-_**Remeber**:  note case-sensitive_
+_**Remember**:  note case-sensitive_
 ```java
 
 ```
