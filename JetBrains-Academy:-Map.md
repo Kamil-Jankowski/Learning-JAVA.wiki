@@ -708,7 +708,103 @@ _In this problem, you get two lines: one - available words you have in a newspap
 
 _**Remember**:  note case-sensitive_
 ```java
+import java.util.*;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String line1 = scanner.nextLine();
+        String line2 = scanner.nextLine();
+
+        MapUtils.createSentence(line1, line2);
+    }
+}
+
+class MapUtils {
+    /**
+     * Prints "You get money" when you can build a
+     * @param sent
+     * or "You are busted" if you can't, depending on available words provided in
+     * @param dict
+     */
+    static void createSentence(String dict, String sent){
+        Multiset<String> dictionary = new HashMultiset<>();
+        Multiset<String> sentence = new HashMultiset<>();
+        List<String> dictionaryList = Arrays.asList(dict.split(" "));
+        List<String> sentenceList = Arrays.asList(sent.split(" "));
+
+        for (String word : dictionaryList) {
+            dictionary.add(word);
+        }
+        for (String word : sentenceList) {
+            sentence.add(word);
+        }
+
+        System.out.println(dictionary.containsAll(sentence) ? "You get money" : "You are busted");
+
+    }
+}
+
+class HashMultiset<E> implements Multiset<E> {
+
+    private Map<E, Integer> map = new HashMap<>();
+
+    @Override
+    public void add(E elem) {
+        if (map.containsKey(elem)){
+            map.replace(elem, getMultiplicity(elem) + 1);
+        } else {
+            map.putIfAbsent(elem, 1);
+        }
+    }
+
+    @Override
+    public int getMultiplicity(E elem) {
+        return map.getOrDefault(elem, 0);
+    }
+
+    @Override
+    public boolean containsAll(Multiset<E> other) {
+        for(E elem : other.toSet()){
+            if (other.getMultiplicity(elem) > this.getMultiplicity(elem)){
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override
+    public Set<E> toSet() {
+        return map.keySet();
+    }
+}
+
+interface Multiset<E> {
+
+    /**
+     * Add an element to the multiset.
+     * It increases the multiplicity of the element by 1.
+     */
+    void add(E elem);
+
+    /**
+     * Returns multiplicity of the given element.
+     * If the set doesn't contain it, the multiplicity is 0
+     */
+    int getMultiplicity(E elem);
+
+    /**
+     * Check if (this) multiset contains all elements from
+     * @param other multiset,
+     * i.e. the this multiplicity >= other multiplicity
+     */
+    boolean containsAll(Multiset<E> other);
+
+    /**
+     * The set of unique elements (without repeating)
+     */
+    Set<E> toSet();
+}
 ```
 ***
 
