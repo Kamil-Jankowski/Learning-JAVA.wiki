@@ -816,6 +816,115 @@ _For example: for two words "case" and "seal" you'll need to remove characters "
 
 _Remember: these "words" are case-insensitive._
 ```java
+import java.util.*;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String word1 = scanner.nextLine();
+        String word2 = scanner.nextLine();
+
+        MapUtils.comparatorSherlock(word1, word2);
+    }
+}
+
+class MapUtils {
+    /**
+     * Converts provided
+     * @param word
+     * to a case-insensitive
+     * @return multiset of Characters.
+     */
+    private static Multiset<Character> convertToMultiset(String word){
+        Multiset<Character> multiset = new HashMultiset<>();
+        for (int i = 0; i < word.length(); i++){
+            multiset.add(word.toLowerCase(Locale.US).charAt(i));
+        }
+        return multiset;
+    }
+
+    /**
+     * Compares provided
+     * @param word1
+     * @param word2
+     * and
+     * @return number of different characters (or they frequencies).
+     */
+    static void comparatorSherlock(String word1, String word2){
+        Multiset<Character> first = convertToMultiset(word1);
+        Multiset<Character> second = convertToMultiset(word2);
+
+        System.out.println(first.countDifference(second));
+    }
+}
+
+class HashMultiset<E> implements Multiset<E> {
+
+    private Map<E, Integer> map = new HashMap<>();
+
+    @Override
+    public void add(E elem) {
+        if (map.containsKey(elem)){
+            map.replace(elem, getMultiplicity(elem) + 1);
+        } else {
+            map.putIfAbsent(elem, 1);
+        }
+    }
+
+    @Override
+    public int countDifference(Multiset<E> other) {
+        int counter = 0;
+        for (E elem : this.toSet()) {
+            if (this.getMultiplicity(elem) > other.getMultiplicity(elem)) {
+                counter += this.getMultiplicity(elem) - other.getMultiplicity(elem);
+            }
+        }
+        for (E elem : other.toSet()) {
+            if (other.getMultiplicity(elem) > this.getMultiplicity(elem)) {
+                counter += other.getMultiplicity(elem) - this.getMultiplicity(elem);
+            }
+        }
+
+        return counter;
+    }
+
+    @Override
+    public int getMultiplicity(E elem) {
+        return map.getOrDefault(elem, 0);
+    }
+
+    @Override
+    public Set<E> toSet() {
+        return map.keySet();
+    }
+}
+
+interface Multiset<E> {
+
+    /**
+     * Add an element to the multiset.
+     * It increases the multiplicity of the element by 1.
+     */
+    void add(E elem);
+
+    /**
+     * Counts number of elements to be deleted from both
+     * @param other and (this) multiset.
+     * @return - number of elements to delete from both (this) and
+     * @param other multiset, so they would be equal.
+     */
+    int countDifference(Multiset<E> other);
+
+    /**
+     * Returns multiplicity of the given element.
+     * If the set doesn't contain it, the multiplicity is 0
+     */
+    int getMultiplicity(E elem);
+
+    /**
+     * The set of unique elements (without repeating)
+     */
+    Set<E> toSet();
+}
 ```
 ***
