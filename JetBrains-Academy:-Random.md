@@ -53,7 +53,11 @@ public class Main {
 
 **Generate random numbers:**
 
+_You are given three numbers: `a`, `b` and `n`._
 
+_Your task is to output the sum of the first `n` random numbers in a range from `a` to `b` inclusively. The seed of the generator should be set as `a + b`._
+
+_The input contains numbers in a single line in the following order: `n`, `a`, `b`._
 ```java
 
 ```
