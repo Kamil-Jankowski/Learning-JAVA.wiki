@@ -51,7 +51,7 @@ public class Main {
 ```
 ***
 
-**Task:**
+**Generate random numbers:**
 
 
 ```java
@@ -59,15 +59,7 @@ public class Main {
 ```
 ***
 
-**Task:**
-
-
-```java
-
-```
-***
-
-**Task:**
+**Gaussian random numbers:**
 
 
 ```java
