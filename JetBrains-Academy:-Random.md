@@ -1,5 +1,36 @@
 ## JetBrains Academy: Random
 
+
+**Generate random numbers:**
+
+_You are given three numbers: `a`, `b` and `n`._
+
+_Your task is to output the sum of the first `n` random numbers in a range from `a` to `b` inclusively. The seed of the generator should be set as `a + b`._
+
+_The input contains numbers in a single line in the following order: `n`, `a`, `b`._
+```java
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int n = scanner.nextInt();
+        int a = scanner.nextInt();
+        int b = scanner.nextInt();
+        int seed = a + b;
+        int sum = 0;
+        Random random = new Random(seed);
+
+        for (int i = 0; i < n; i++) {
+            sum += random.nextInt(b - a + 1) + a;
+        }
+
+        System.out.println(sum);
+    }
+}
+```
+***
+
 **Find the seed:**
 
 _Your job is to find the seed between **A** and **B** (both inclusively) that produces **N** pseudorandom numbers from **0** (inclusive) to **K** (exclusive). It should also have the maximum of these **N** numbers to be the minimum among all maximums of other seeds in this range._
@@ -51,21 +82,13 @@ public class Main {
 ```
 ***
 
-**Generate random numbers:**
-
-_You are given three numbers: `a`, `b` and `n`._
-
-_Your task is to output the sum of the first `n` random numbers in a range from `a` to `b` inclusively. The seed of the generator should be set as `a + b`._
-
-_The input contains numbers in a single line in the following order: `n`, `a`, `b`._
-```java
-
-```
-***
-
 **Gaussian random numbers:**
 
+_Find the first seed that is greater or equal to **K** where each of **N** Gaussian numbers is lesser than or equal **M**._
 
+_The input contains numbers **K, N, M** in a single line._
+
+_You should output the seed._
 ```java
 
 ```
