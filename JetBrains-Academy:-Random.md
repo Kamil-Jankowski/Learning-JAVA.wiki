@@ -90,6 +90,33 @@ _The input contains numbers **K, N, M** in a single line._
 
 _You should output the seed._
 ```java
+import java.util.*;
 
+public class Main {
+    public static void main(String[] args) {
+        final Scanner scanner = new Scanner(System.in);
+        int k = scanner.nextInt();
+        int n = scanner.nextInt();
+        double m = scanner.nextDouble();
+
+        int seed = k-1;
+        boolean seedFound = false;
+
+        while (!seedFound){
+            seed++;
+            Random random = new Random(seed);
+            for (int i = 0; i < n; i++) {
+                if (random.nextGaussian() <= m){
+                    seedFound = true;
+                } else {
+                    seedFound = false;
+                    break;
+                }
+            }
+        }
+
+        System.out.println(seed);
+    }
+}
 ```
 ***
