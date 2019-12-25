@@ -127,10 +127,23 @@ class Main {
 ```
 ***
 
-**Task:**
+**Creating list:**
 
-
+_Create ArrayList by name `list` in any way known to you and fill it with the following four numbers `2, 0, 1, 7`._
 ```java
+import java.util.*;
 
+public class Main {
+
+    public static void main(String[] args) {
+        List<Integer> list = new ArrayList<>(4);
+        list.add(2);
+        list.add(0);
+        list.add(1);
+        list.add(7);
+
+        System.out.println(list);
+    }
+}
 ```
 ***
