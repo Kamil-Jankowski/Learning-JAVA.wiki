@@ -35,9 +35,9 @@ public class Main {
 
 **Multiple swaps:**
 
-`Write a program to sequentially swap elements by their indexes in a given list. Indexes of the elements start with 0 and always less than the size of the list.`
+_Write a program to sequentially swap elements by their indexes in a given list. Indexes of the elements start with 0 and always less than the size of the list._
 
-`Try to use standard methods for processing collections.`
+_Try to use standard methods for processing collections._
 
 Input data format:<br>
 _The first line contains elements of the list. The second line contains the number of swaps. Then follows the lines with descriptions of the swaps. Each line contains two numbers - indexes of swapped elements._
