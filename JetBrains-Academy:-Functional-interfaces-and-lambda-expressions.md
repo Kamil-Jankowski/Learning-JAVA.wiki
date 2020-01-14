@@ -2,9 +2,13 @@
 
 **Max of two integers:**
 
+_Write a lambda expression that accepts two integers arguments and returns max of them._
 
+_Try not to use the Math library._
+
+Solution format: _Submit your lambda expression in **any valid format with ; on the end**._
 ```java
-
+(x, y) -> x > y ? x : y;
 ```
 ***
 
@@ -39,9 +43,30 @@ Solution format: _Submit your lambda expression in **any valid format with ; on 
 
 **Getting distinct strings:**
 
+_Write a lambda expression that accepts **a list of strings** and returns **new list of distinct strings** (without repeating). The order of elements in the result list may be any (elements will be sorted by the testing system)._
 
+_If the input list doesn't contain any strings then the result list should be empty._
+
+Hints: _it is possible to use sets, maps, lists and so on for helping._
+
+Solution format: _Submit your lambda expression in **any valid format with ; on the end**._
 ```java
-
+listOfStrings -> {
+    List<String> newListOfDistinctStrings = new ArrayList<>();
+    for (String word : listOfStrings){
+        if (!newListOfDistinctStrings.contains(word)){
+            newListOfDistinctStrings.add(word);
+        }
+    }
+    return newListOfDistinctStrings;
+};
+```
+or:
+```java
+listOfStrings -> {
+    Set<String> distinctSet = new HashSet<>(listOfStrings);
+    return new ArrayList<>(distinctSet);
+};
 ```
 ***
 
