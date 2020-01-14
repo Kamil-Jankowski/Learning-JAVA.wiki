@@ -68,6 +68,10 @@ listOfStrings -> {
     return new ArrayList<>(distinctSet);
 };
 ```
+or:
+```java
+listOfStrings -> new ArrayList<>(new HashSet<>(listOfStrings));
+```
 ***
 
 **Closures - 1:**
@@ -82,7 +86,11 @@ x -> a * Math.pow(x, 2) + b * x + c;
 
 **Closures - 2:**
 
+_Using closure write a lambda expression that adds **prefix** (before) and **suffix** (after) to its single string argument; prefix and suffix are final variables and will be available in the context during testing._
 
+_All whitespaces on the both ends of the argument must be removed. Do not trim prefix, suffix and the result string._
+
+Solution format: _Submit your lambda expression in **any valid format with ; on the end**._
 ```java
 
 ```
@@ -90,7 +98,11 @@ x -> a * Math.pow(x, 2) + b * x + c;
 
 **A lambda expression with seven arguments:**
 
+_Write a lambda expression that accepts **seven (!) string arguments** and returns a string in uppercase concatenated from all of them (in the order of arguments)._
 
+Note: _The correct solution may not work in your local environment because you don't have a suitable functional interface. The testing system has the interface and can test your solution._
+
+Solution format: _Submit your lambda expression in **any valid format with ; on the end**._
 ```java
 
 ```
@@ -98,7 +110,13 @@ x -> a * Math.pow(x, 2) + b * x + c;
 
 **Ternary predicate:**
 
+_You need to write your own functional interface **(TernaryIntPredicate)** and use it with a lambda expression. The interface must have a single non-static (and non-default) method `test` with **three int arguments** that **returns boolean value**._
 
+_Besides, you need to write a lambda expression with three int arguments using your `TernaryIntPredicate`._
+
+_The lambda expression has to return **true** if all passed values are different otherwise **false**. The name of the instance is `allValuesAreDifferentPredicate`. It should be a **static field**._
+
+Important. _Use the provided template for your solution. Do not change it!_
 ```java
 
 ```
