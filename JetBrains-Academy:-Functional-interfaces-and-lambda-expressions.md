@@ -18,15 +18,24 @@ _Using closure write a lambda expression that calculates **a*x<sup>2</sup> + b*x
 
 Solution format: _Submit your lambda expression in **any valid format with ; on the end**._
 ```java
-
+x -> a * Math.pow(x, 2) + b * x + c;
 ```
 ***
 
-**Task:**
+**Production of all numbers in the range:**
 
+_Write a lambda expression that accepts two long arguments as a range borders and calculates (returns) product of all numbers in this range (inclusively). It's guaranteed that **0 <= left border <= right border**.<br>
+If **left border == right border** then **the result is any border**._
 
+Solution format: _Submit your lambda expression in **any valid format with ; on the end**._
 ```java
-
+(leftBorder, rightBorder) -> {
+    long result = 1;
+    for (int i = 0; i <= rightBorder-leftBorder; i++){
+        result = result * (leftBorder+i);
+    }
+    return result;
+};
 ```
 ***
 
