@@ -92,7 +92,7 @@ _All whitespaces on the both ends of the argument must be removed. Do not trim p
 
 Solution format: _Submit your lambda expression in **any valid format with ; on the end**._
 ```java
-
+argument -> prefix + argument.trim() + suffix;
 ```
 ***
 
@@ -100,11 +100,13 @@ Solution format: _Submit your lambda expression in **any valid format with ; on 
 
 _Write a lambda expression that accepts **seven (!) string arguments** and returns a string in uppercase concatenated from all of them (in the order of arguments)._
 
-Note: _The correct solution may not work in your local environment because you don't have a suitable functional interface. The testing system has the interface and can test your solution._
-
 Solution format: _Submit your lambda expression in **any valid format with ; on the end**._
 ```java
+// with Locale defined:
+(a, b, c, d, e, f, g) -> (a+b+c+d+e+f+g).toUpperCase(java.util.Locale.UK);
 
+//without Locale defined:
+(a, b, c, d, e, f, g) -> (a+b+c+d+e+f+g).toUpperCase();
 ```
 ***
 
@@ -118,6 +120,11 @@ _The lambda expression has to return **true** if all passed values are different
 
 Important. _Use the provided template for your solution. Do not change it!_
 ```java
+@FunctionalInterface
+public interface TernaryIntPredicate {
+    Boolean test(Integer num1, Integer num2, Integer num3);
+}
 
+public static final TernaryIntPredicate allValuesAreDifferentPredicate = (a, b, c) -> !a.equals(b) && !b.equals(c) && !a.equals(c);
 ```
 ***
