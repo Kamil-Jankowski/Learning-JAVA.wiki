@@ -18,6 +18,86 @@ Functions::fun
 ```
 ***
 
+**Writing a method reference - 2:**
+
+_Given the following class with few methods:_
+```
+class Customer {
+    
+    String firstName;
+    String lastName;
+    
+    public Customer(String firstName, String lastName) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+    }
+ 
+    public String getFirstName() {
+        return firstName;
+    }
+ 
+    public String getLastName() {
+        return lastName;
+    }
+}
+```
+_Here is one instance of the class:_
+```
+Customer customer = new Customer("Paul", "Morris");
+```
+_How to write a method reference to the method `getFirstName` using the instance?_
+```java
+customer::getFirstName
+```
+***
+
+**Writing a method reference - 3:**
+
+_Given the following class containing getters and setters:_
+```
+class Article {
+    
+    String name;
+    String text;
+    String[] authors;
+    
+    public String[] getAuthors() {
+        return authors;
+    }
+    
+    // other getters and setters
+}
+```
+_How to write a method reference to the method `getAuthors` without an instance?_
+```java
+Article::getAuthors
+```
+***
+
+**Writing a method reference - 4:**
+
+
+```java
+
+```
+***
+
+**Writing a method reference - 5:**
+
+
+```java
+
+```
+***
+
+**Writing a method reference - 6:**
+
+
+```java
+
+```
+***
+
 **Ascending and descending sorting:**
 
 _It is always nice to have one function that can sort array both ascending and descending. This function is implemented below and based on bubble sorting algorithm. The function takes 2 parameters - array and comparison function._
@@ -93,13 +173,5 @@ public class Main {
         Arrays.stream(array).forEach(e -> System.out.print(e + " "));
     }
 }
-```
-***
-
-**Task:**
-
-
-```java
-
 ```
 ***
