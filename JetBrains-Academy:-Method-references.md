@@ -76,25 +76,55 @@ Article::getAuthors
 
 **Writing a method reference - 4:**
 
-
+_Given the following class containing getters and setters:_
+```
+class Journal {
+    
+    String title;
+    String publisher;
+    
+    public Journal() { }
+    
+    // getters and setters
+}
+```
+_How to write a method reference to the constructor of the class `Journal`?_
 ```java
-
+Journal::new
 ```
 ***
 
 **Writing a method reference - 5:**
 
-
+_There is a standard class `Math`._
+```
+class Math {
+    
+    /**
+     * Converts an angle measured in degrees to an approximately
+     * equivalent angle measured in radians.  The conversion from
+     * degrees to radians is generally inexact.
+     */
+    public static double toRadians(double angdeg) {
+        return angdeg / 180.0 * PI;
+    }
+    
+    // other methods
+}
+```
+_How to write a method reference to the method `toRadians`?_
 ```java
-
+Math::toRadians
 ```
 ***
 
 **Writing a method reference - 6:**
 
+_The standard class `Integer`. has a static method named `parseInt` with a single argument._
 
+_Write a method reference to this method without ; at the end. Do not add whitespaces to your result._
 ```java
-
+Integer::parseInt
 ```
 ***
 
