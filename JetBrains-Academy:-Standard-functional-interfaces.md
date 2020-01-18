@@ -42,7 +42,14 @@ _In the example above, the resulting function returns the length of a string if 
 
 Note: _it can be collapsed into a single line, but for clarity, additional variables are used._
 ```java
+public static <T, U> Function<T, U> ternaryOperator(
+        Predicate<? super T> condition,
+        Function<? super T, ? extends U> ifTrue,
+        Function<? super T, ? extends U> ifFalse) {
 
+    return x -> condition.test(x) ? (U) ifTrue.apply(x) : (U) ifFalse.apply(x);
+
+}
 ```
 ***
 
