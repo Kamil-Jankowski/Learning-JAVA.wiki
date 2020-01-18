@@ -12,15 +12,16 @@ _Write code for filtering the **accounts** list in two ways:_
 2. _get **all non-locked** accounts **with too much money** (balance >= 100 000 000) and save it to the variable `accountsWithTooMuchMoney`_
 _The class `Account`, the list `accounts (List<Account>)` and the method `filter(...)` will be available during testing._
 
-Important: _Use the given code template for your solution. Do not change it!_
-
 Example of use the filter method: _The code below gets only even number from the list._
 ```
-List<Integer> numbers = ...List<Integer> evenNumbers = filter(numbers, number -> number % 2 == 0);
+List<Integer> numbers = ...
+List<Integer> evenNumbers = filter(numbers, number -> number % 2 == 0);
 ```
-PS: _it's often called behaviour parametrization because behaviour of the method filter is dependent of the given predicate._
+PS: _it's often called **behaviour parametrization** because behaviour of the method `filter` is dependent of the given predicate._
 ```java
+List<Account> nonEmptyAccounts = filter(accounts, acc -> acc.getBalance() > 0);
 
+List<Account> accountsWithTooMuchMoney = filter(accounts, acc -> !acc.isLocked() && acc.getBalance() >= 100000000);
 ```
 ***
 
