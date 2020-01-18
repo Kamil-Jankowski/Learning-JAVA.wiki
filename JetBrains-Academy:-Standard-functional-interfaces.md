@@ -53,9 +53,29 @@ public static <T, U> Function<T, U> ternaryOperator(
 ```
 ***
 
-**Task:**
+**An infinite numbers supplier:**
 
+_Create a supplier that return integer values from 0 to infinity._
 
+_After first `get()` invocation supplier must return 0. After second - 1, next - 2, 3 etc._
+```
+Supplier<Integer> sup = getInfiniteRange();
+for(int i = 0; i < 5; i++) {
+    System.out.print(sup.get() + " ");
+}
+```
+_So this code should print "0 1 2 3 4 "._
+
+_Also it should be possible to use separate suppliers simultaneously._
+```
+Supplier<Integer> sup1 = getInfiniteRange();
+Supplier<Integer> sup2 = getInfiniteRange();
+ 
+for(int i = 0; i < 5; i++) {
+    System.out.print(sup1.get() + " " + sup2.get() + " ");
+}
+```
+_For example, this code should print "0 0 1 1 2 2 3 3 4 4 "._
 ```java
 
 ```
