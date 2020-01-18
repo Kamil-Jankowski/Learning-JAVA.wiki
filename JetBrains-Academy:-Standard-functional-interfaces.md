@@ -25,9 +25,22 @@ List<Account> accountsWithTooMuchMoney = filter(accounts, acc -> !acc.isLocked()
 ```
 ***
 
-**Task:**
+**Ternary operator:**
 
+_Let's combine function to build more complex functions using standard functional interfaces._
 
+_Given the predicate `condition` and two functions `ifTrue` and `ifFalse`. Implement a method `ternaryOperator` which builds a new function returning the result of invoking `ifTrue`, if the predicate is true and otherwise - the result of invoking `ifFalse`._
+
+_Here is an example:_
+```
+Predicate<Object> condition = Objects::isNull;
+Function<Object, Integer> ifTrue = obj -> 0;
+Function<CharSequence, Integer> ifFalse = CharSequence::length;
+Function<String, Integer> safeStringLength = ternaryOperator(condition, ifTrue, ifFalse);
+```
+_In the example above, the resulting function returns the length of a string if the reference to the string is not null, otherwise, it returns 0._
+
+Note: _it can be collapsed into a single line, but for clarity, additional variables are used._
 ```java
 
 ```
