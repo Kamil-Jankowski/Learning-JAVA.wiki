@@ -84,6 +84,9 @@ class FunctionUtils {
     public static Supplier<Integer> getInfiniteRange() {
         Integer[] numbers = {0};
         return () -> numbers[0]++;
+
+        // or:
+        // return IntStream.iterate(0, i -> i + 1).iterator()::next;
     }
 }
 ```
