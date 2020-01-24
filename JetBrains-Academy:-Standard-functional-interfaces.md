@@ -77,6 +77,14 @@ for(int i = 0; i < 5; i++) {
 ```
 _For example, this code should print "0 0 1 1 2 2 3 3 4 4 "._
 ```java
-// TBD
+import java.util.function.*;
+
+class FunctionUtils {
+
+    public static Supplier<Integer> getInfiniteRange() {
+        Integer[] numbers = {0};
+        return () -> numbers[0]++;
+    }
+}
 ```
 ***
