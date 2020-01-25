@@ -1,6 +1,5 @@
 ## JetBrains Academy: Filtering elements
 
-
 **Bad words detecting:**
 
 _You need to implement a method that returns a prepared stream for detecting bad words. The method has two parameters:_
