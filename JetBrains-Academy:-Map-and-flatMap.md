@@ -22,9 +22,12 @@ public class Main {
 ```
 ***
 
-**Task:**
+**Maximum of the absolute values:**
 
+_For a given array, output the maximum of absolute values in the array._
+_Try not to use the for loop, but use Stream API._
 
+_Use `.getAsInt()` to convert from `OptionalInt` (returned by `.max()` ) to int._
 ```java
 
 ```
