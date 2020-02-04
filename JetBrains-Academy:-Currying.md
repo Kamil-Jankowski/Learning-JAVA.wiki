@@ -1,10 +1,10 @@
 ## JetBrains Academy: Currying
 
-**Task:**
+**Curried function - 1:**
 
-
+_Write a curried form of the function **f(x, y, z) = x + y * y + z * z * z** using lambda expressions in Java 8 style. The result and x, y, z must be integer numbers._
 ```java
-
+x -> y -> z -> x + y * y + z * z * z;
 ```
 ***
 
