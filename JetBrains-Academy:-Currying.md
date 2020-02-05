@@ -19,25 +19,6 @@ x -> y -> z -> u -> x.toLowerCase() + z.toUpperCase() + y.toLowerCase() + u.toUp
 ```
 ***
 
-**Reducer operator:**
-
-_Write three operators:_
-
-1. _**A reduce operator** that accepts an initial value (seed) and a combiner function and then returns a new function that combines all values in the given integer range (inclusively) into one integer value (it's a simple form of reduction)._
-2. _In terms of **the reduce operator** define **a sum operator** for summing integer values in the given range._
-3. _In terms of **the reduce operator** define **a product operator** for multiplying integer values in the given range._
-
-_Try not to use Stream API. Write the reducer yourself._
-
-_To simplify the problem all functions are declared, you need to **finish their realization**._
-_Look carefully at definition of each operator._
-
-_During testing all three operators will be tested. **The left boundary <= the right boundary.**_
-```java
-
-```
-***
-
 **Multifunctional mapper:**
 
 _Write three functions:_
@@ -54,5 +35,45 @@ _**Also there is an example:** identity operation that is defined in terms of **
 _During testing all operators will be tested (including identity)._
 ```java
 
+```
+***
+
+**Reducer operator:**
+
+_Write three operators:_
+
+1. _**A reduce operator** that accepts an initial value (seed) and a combiner function and then returns a new function that combines all values in the given integer range (inclusively) into one integer value (it's a simple form of reduction)._
+2. _In terms of **the reduce operator** define **a sum operator** for summing integer values in the given range._
+3. _In terms of **the reduce operator** define **a product operator** for multiplying integer values in the given range._
+
+_Try not to use Stream API. Write the reducer yourself._
+
+_To simplify the problem all functions are declared, you need to **finish their realization**._
+_Look carefully at definition of each operator._
+
+_During testing all three operators will be tested. **The left boundary <= the right boundary.**_
+```java
+/**
+ * The operator combines all values in the given range into one value
+ * using combiner and initial value (seed)
+ */
+public static final BiFunction<Integer, IntBinaryOperator, IntBinaryOperator> reduceIntOperator = (seed, f) -> (left, right) -> {
+    int result = seed;
+    while (left <= right){
+        result = f.applyAsInt(result, left);
+        left++;
+    }
+    return result;
+};
+
+/**
+ * The operator calculates the sum in the given range (inclusively)
+ */
+public static final IntBinaryOperator sumOperator = reduceIntOperator.apply(0, (x, y) -> x + y);
+
+/**
+ * The operator calculates the product in the given range (inclusively)
+ */
+public static final IntBinaryOperator productOperator = reduceIntOperator.apply(1, (x, y) -> x * y);
 ```
 ***
