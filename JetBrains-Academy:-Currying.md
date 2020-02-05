@@ -69,7 +69,7 @@ public static final BiFunction<Integer, IntBinaryOperator, IntBinaryOperator> re
 /**
  * The operator calculates the sum in the given range (inclusively)
  */
-public static final IntBinaryOperator sumOperator = reduceIntOperator.apply(0, (x, y) -> x + y);
+public static final IntBinaryOperator sumOperator = reduceIntOperator.apply(0, (x, y) -> x + y); // or: "Integer::sum"
 
 /**
  * The operator calculates the product in the given range (inclusively)
