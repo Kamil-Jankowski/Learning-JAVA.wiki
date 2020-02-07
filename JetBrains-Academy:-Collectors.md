@@ -25,13 +25,19 @@ _The class have getters for all fields with the corresponding names (getCreated(
 
 _Write a collector that calculates how many times was each url clicked by users. The collector will be applied to a stream of log entries for creating a map: **url -> click count**._
 ```java
-
+groupingBy(LogEntry::getUrl, counting())
 ```
 ***
 
-**Task:**
+**The total sum of transaction by each account:**
 
+_You have two classes:_
 
+* _**Account**: number: String, balance: Long_
+* _**Transaction**: uuid: String, sum: Long, account: Account_
+
+_Both classes have getters for all fields with the corresponding names (getNumber(), getSum(), getAccount() and so on)._
+_Write a collector that calculates **the total sum of transactions (long type, not integer) by each account (i.e. by account number)**. The collector will be applied to **a stream of transactions**._
 ```java
 
 ```
