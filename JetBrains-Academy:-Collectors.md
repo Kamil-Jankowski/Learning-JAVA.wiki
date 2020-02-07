@@ -39,13 +39,13 @@ _You have two classes:_
 _Both classes have getters for all fields with the corresponding names (getNumber(), getSum(), getAccount() and so on)._
 _Write a collector that calculates **the total sum of transactions (long type, not integer) by each account (i.e. by account number)**. The collector will be applied to **a stream of transactions**._
 ```java
-
+groupingBy(transaction -> transaction.getAccount().getNumber(), summingLong(Transaction::getSum))
 ```
 ***
 
-**Task:**
+**The product of squares:**
 
-
+_Write a collector that evaluates the product of squares of integer numbers in a `Stream<Integer>`._
 ```java
 
 ```
