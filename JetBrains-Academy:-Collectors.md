@@ -4,7 +4,7 @@
 
 _Write a collector that evaluates the product of squares of integer numbers in a `Stream<Integer>`._
 ```java
-reducing(1, (productOfSquares, number) -> productOfSquares * number * number)
+(...).collect(reducing(1, (productOfSquares, number) -> productOfSquares * number * number));
 ```
 ***
 
@@ -14,10 +14,10 @@ _Write a collector that partitions all words in a stream into two groups: **pali
 
 _Let's remind, a palindrome is a word or phrase which reads the same backward or forward, such as noon or level. In our case, a palindrome is always a word._
 ```java
-partitioningBy(word -> {
-    String reverse = new StringBuilder(word).reverse().toString();
-    return word.equals(reverse);
-})
+(...).collect(partitioningBy(word -> {
+                                       String reverse = new StringBuilder(word).reverse().toString();
+                                       return word.equals(reverse);
+}));
 ```
 ***
 
@@ -31,7 +31,7 @@ _You have two classes:_
 _Both classes have getters for all fields with the corresponding names (getNumber(), getSum(), getAccount() and so on)._
 _Write a collector that calculates **the total sum of transactions (long type, not integer) by each account (i.e. by account number)**. The collector will be applied to **a stream of transactions**._
 ```java
-groupingBy(transaction -> transaction.getAccount().getNumber(), summingLong(Transaction::getSum))
+(...).collect(groupingBy(transaction -> transaction.getAccount().getNumber(), summingLong(Transaction::getSum)));
 ```
 ***
 
@@ -47,6 +47,6 @@ _The class have getters for all fields with the corresponding names (getCreated(
 
 _Write a collector that calculates how many times was each url clicked by users. The collector will be applied to a stream of log entries for creating a map: **url -> click count**._
 ```java
-groupingBy(LogEntry::getUrl, counting())
+(...).collect(groupingBy(LogEntry::getUrl, counting()));
 ```
 ***
