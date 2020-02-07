@@ -1,5 +1,13 @@
 ## JetBrains Academy: Collectors
 
+**The product of squares:**
+
+_Write a collector that evaluates the product of squares of integer numbers in a `Stream<Integer>`._
+```java
+reducing(1, (productOfSquares, number) -> productOfSquares * number * number)
+```
+***
+
 **Palindrome or not:**
 
 _Write a collector that partitions all words in a stream into two groups: **palindromes (true)** and **usual words (false)**. The collector should return **Map<Boolean, List<String>>**. All input words will be in the same case (lower)._
@@ -10,22 +18,6 @@ partitioningBy(word -> {
     String reverse = new StringBuilder(word).reverse().toString();
     return word.equals(reverse);
 })
-```
-***
-
-**Counting clicks:**
-
-_There is a `LogEntry` class for monitoring user activity on your site. The class has three fields:_
-
-* _**created: Date** - the date of creating log entry_
-* _**login: String** - a user login_
-* _**url: String** - a url that the user clicked_
-
-_The class have getters for all fields with the corresponding names (getCreated(), getLogin(), getUrl())._
-
-_Write a collector that calculates how many times was each url clicked by users. The collector will be applied to a stream of log entries for creating a map: **url -> click count**._
-```java
-groupingBy(LogEntry::getUrl, counting())
 ```
 ***
 
@@ -43,10 +35,18 @@ groupingBy(transaction -> transaction.getAccount().getNumber(), summingLong(Tran
 ```
 ***
 
-**The product of squares:**
+**Counting clicks:**
 
-_Write a collector that evaluates the product of squares of integer numbers in a `Stream<Integer>`._
+_There is a `LogEntry` class for monitoring user activity on your site. The class has three fields:_
+
+* _**created: Date** - the date of creating log entry_
+* _**login: String** - a user login_
+* _**url: String** - a url that the user clicked_
+
+_The class have getters for all fields with the corresponding names (getCreated(), getLogin(), getUrl())._
+
+_Write a collector that calculates how many times was each url clicked by users. The collector will be applied to a stream of log entries for creating a map: **url -> click count**._
 ```java
-
+groupingBy(LogEntry::getUrl, counting())
 ```
 ***
