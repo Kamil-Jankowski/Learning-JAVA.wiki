@@ -8,7 +8,27 @@ _To do this, you need to implement the `calcAverageSalary` method which takes a 
 
 _It is guaranteed that the company has at least one employee._
 ```java
+import java.util.*;
+import java.util.stream.Collectors;
 
+class CalculateAverageSalary {
+
+    private static double calcAverageSalary(Collection<Integer> salaries) {
+        return salaries.stream().mapToInt(x -> x).average().orElse(0.0);
+    }
+
+    /* Please do not modify the code below */
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        List<Integer> salaries = Arrays.stream(scanner.nextLine().split("\\s+"))
+                .mapToInt(Integer::parseInt)
+                .boxed()
+                .collect(Collectors.toList());
+
+        System.out.println(calcAverageSalary(salaries));
+    }
+}
 ```
 ***
 
