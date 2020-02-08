@@ -7,7 +7,7 @@ _Write a collector that evaluates the product of squares of integer numbers in a
 List<Integer> numbers = ...
 long val = 
     numbers.stream()
-           .collect(reducing(1, (productOfSquares, number) -> productOfSquares * number * number));
+      .collect(reducing(1, (productOfSquares, number) -> productOfSquares * number * number));
 ```
 ***
 
