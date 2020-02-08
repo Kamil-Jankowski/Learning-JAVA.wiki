@@ -14,6 +14,7 @@ import java.util.stream.Collectors;
 class CalculateAverageSalary {
 
     private static double calcAverageSalary(Collection<Integer> salaries) {
+        // implement the method
         return salaries.stream().mapToInt(x -> x).average().orElse(0.0);
     }
 
