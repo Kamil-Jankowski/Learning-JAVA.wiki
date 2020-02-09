@@ -38,6 +38,7 @@ public static <T> void findMinMax(
 
     // your implementation here
     List<T> fromStream = stream.collect(Collectors.toList());
+
     if (fromStream.isEmpty()) {
         minMaxConsumer.accept(null, null);
     } else {
