@@ -47,11 +47,44 @@ public static long calcSumOfCanceledTransOnNonEmptyAccounts(List<Account> accoun
 ```
 ***
 
-**Task:**
+**The ten most frequent words:**
 
+_Write a program that reads a text (in the UTF-8) from the standard input. The program must count the frequency of words in the text and print the 10 most frequent words._
 
+_A word is a sequence of characters consisting only of digits and letters. For example, the string "Functions bring happiness!" has three words: "Functions", "brings", "happiness"._
+
+_The counting words should be case-insensitive, i.e. "Functions", "functions" and "FUNCTIONS" are the same word. Output words in the lower case._
+
+_If the text has less than 10 unique words, output as many as there are._
+
+_If some words in the text have the same frequency, order them lexicographically as well. For details, see here (https://en.wikipedia.org/wiki/Lexicographical_order)._
 ```java
+TBD
 
+import java.util.*;
+import java.util.stream.Collectors;
+
+public class Main {
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        final Map<String, Long> words = Arrays.stream(scanner.nextLine().split("\\s+"))
+                                   .map(String::toLowerCase)
+                                   .map(word -> word.replaceAll("\\W+$", ""))
+                                   .collect(Collectors.groupingBy(word -> word, Collectors.counting()));
+
+        final Map<String, Integer> sortedByCount = words.entrySet()
+                .stream()
+                .sorted((Map.Entry.<String, Long>comparingByValue().reversed()))
+                .sorted()
+                .limit(10)
+                .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue, (e1, e2) -> e1, LinkedHashMap::new));
+
+        sortedByCount.forEach((key, value) -> System.out.println(key));
+    }
+
+}
 ```
 ***
 
