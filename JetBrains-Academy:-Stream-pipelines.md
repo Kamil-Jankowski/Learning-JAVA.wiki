@@ -31,16 +31,15 @@ _Both classes have getters for all fields with the corresponding names (getState
 
 _Write a method using Stream API that calculates **the total sum of canceled transactions** for all non-empty accounts (**balance > 0**). Perhaps, flatMap method can help you to implement it._
 ```java
-TBD
-
 /**
  * Calculates the general sum of canceled transactions for all non empty accounts in the list
  */
+ 
 public static long calcSumOfCanceledTransOnNonEmptyAccounts(List<Account> accounts) {
     return accounts.stream()
                    .filter(account -> account.getBalance() > 0)
                    .flatMap(account -> account.getTransactions().stream())
-                   .filter(transaction -> transaction.getState().equals("CANCELED"))
+                   .filter(transaction -> transaction.getState().equals(State.CANCELED))
                    .map(transaction -> transaction.getSum())
                    .mapToLong(x -> x)
                    .sum();
