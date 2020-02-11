@@ -15,7 +15,7 @@ TBD
 public static IntPredicate disjunctAll(List<IntPredicate> predicates) {
     return predicates.stream()
                      .map(x -> x)
-                     .reduce(initialValue -> true, IntPredicate::or);
+                     .reduce(initialValue -> false, IntPredicate::or);
 }
 ```
 ***
