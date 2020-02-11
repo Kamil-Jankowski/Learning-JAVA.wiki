@@ -59,9 +59,13 @@ class ParallelFilteringStream {
 ```
 ***
 
-**Task:**
+**Inverting streams:**
 
+_There is a new challenge. Someone has not correctly chosen the types of streams in a program (parallel and sequential)._
 
+_You need to implement a method that inverses the state of every stream from the given list (parallel → sequential and vice versa)._
+
+_The method should return a new list of streams which are inverted._
 ```java
 
 ```
