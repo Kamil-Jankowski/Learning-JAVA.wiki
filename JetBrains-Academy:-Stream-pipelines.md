@@ -88,9 +88,11 @@ public class Main {
 ```
 ***
 
-**Task:**
+**Using streams many times:**
 
+_Sometimes after mapping and filtering a stream, you need to use it more than one time. For example, find the maximum and count all the elements of a resulted sequence._
 
+_You need to implement a method that solves this problem. The method should save the stream and create a supplier, that can return this stream over and over again._
 ```java
 
 ```
