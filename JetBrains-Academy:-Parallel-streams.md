@@ -6,18 +6,15 @@ _You need to create a prepared parallel `LongStream` for filtering prime numbers
 
 _The static method `NumberUtils.isPrime(someLong)` is already available for you. It returns `true` if the passed value is prime and `false` otherwise._
 ```java
-TBD
-
 import java.util.Scanner;
 import java.util.stream.*;
 
 class ParallelFilteringStream {
 
     public static LongStream createPrimesFilteringStream(long start, long end) {
-        // write your code here
         return LongStream.rangeClosed(start, end)
                          .parallel()
-                         .filter(num -> num % 2 == 0 || num % 3 == 0 || num % 5 == 0);
+                         .filter(NumberUtils::isPrime);
     }
 
     /* Please do not modify the code below */
