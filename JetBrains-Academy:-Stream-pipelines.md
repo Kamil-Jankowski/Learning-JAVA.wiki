@@ -83,31 +83,26 @@ _If the text has less than 10 unique words, output as many as there are._
 
 _If some words in the text have the same frequency, order them lexicographically as well. For details, see here (https://en.wikipedia.org/wiki/Lexicographical_order)._
 ```java
-TBD
-
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.util.Arrays;
 import java.util.stream.Collectors;
-
+ 
 public class Main {
-
+ 
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-
-        final Map<String, Long> words = Arrays.stream(scanner.nextLine().split("\\s+"))
-                                   .map(String::toLowerCase)
-                                   .map(word -> word.replaceAll("\\W+$", ""))
-                                   .collect(Collectors.groupingBy(word -> word, Collectors.counting()));
-
-        final Map<String, Integer> sortedByCount = words.entrySet()
+        new BufferedReader(new InputStreamReader(System.in))
+                .lines()
+                .flatMap(line -> Arrays.stream(line.split("[\\p{Punct}\\s]+")))
+                .collect(Collectors.toMap(w -> w.toLowerCase(), w -> 1, Integer::sum))
+                .entrySet()
                 .stream()
-                .sorted((Map.Entry.<String, Long>comparingByValue().reversed()))
-                .sorted()
+                .sorted((x, y) -> y.getValue() == x.getValue()
+                        ? x.getKey().compareTo(y.getKey())
+                        : (y.getValue() - x.getValue()))
                 .limit(10)
-                .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue, (e1, e2) -> e1, LinkedHashMap::new));
-
-        sortedByCount.forEach((key, value) -> System.out.println(key));
+                .forEach(x -> System.out.println(x.getKey()));
     }
-
 }
 ```
 ***
