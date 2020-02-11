@@ -20,6 +20,30 @@ public static long sumOfOddNumbersInRange(long start, long end) {
 ```
 ***
 
+**The general number of employees:**
+
+_You have two classes: **Employee** (name: String, salary: Long) and **Department** (name: String, code: String, employees: List<Employee>). Both classes have getters for all fields with the corresponding names (getName(), getSalary(), getEmployees() and so on)._
+
+_Write a method using Stream API that calculates **the general number of employees** with **salary >= threshold** for all departments whose code starts with string "**111-**" (without ""). Perhaps, flatMap method can help you to implement it._
+```java
+/**
+ * Calculates the number of employees with salary >= threshold (only for 111- departments)
+ *
+ * @param departments are list of departments
+ * @param threshold is lower edge of salary
+ *
+ * @return the number of employees
+ */
+public static long calcNumberOfEmployees(List<Department> departments, long threshold) {
+    return departments.stream()
+                      .filter(department -> department.getCode().startsWith("111-"))
+                      .flatMap(departament -> departament.getEmployees().stream())
+                      .filter(employee -> employee.getSalary() >= threshold)
+                      .count();
+}
+```
+***
+
 **The total sum of canceled transactions:**
 
 _You have two classes:_
