@@ -94,6 +94,15 @@ _Sometimes after mapping and filtering a stream, you need to use it more than on
 
 _You need to implement a method that solves this problem. The method should save the stream and create a supplier, that can return this stream over and over again._
 ```java
+import java.util.function.*;
+import java.util.stream.*;
 
+class FunctionUtils {
+
+    public static <T> Supplier<Stream<T>> saveStream(Stream<T> stream) {
+        List<T> list = stream.collect(Collectors.toList());
+        return () -> list.stream();
+    }
+}
 ```
 ***
