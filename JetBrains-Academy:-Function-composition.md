@@ -80,22 +80,75 @@ _So, if you have a request data as shown in stage 0, the algorithm should to gen
 
 _Note, each stage is already implemented for you in a specific **RequestHandler**._
 ```java
+TBD
 
-```
-***
+/**
+ * It represents a handler and has two methods: one for handling requests and other for combining handlers
+ */
+@FunctionalInterface
+interface RequestHandler {
 
-**Task:**
+    // !!! write a method handle that accept request and returns new request here
+    // it allows to use lambda expressions for creating handlers below
+    abstract Request handle(Request request);
+        
+    // write a default method for combining this and other handler single one
+    // the order of execution may be any but you need to consider it when composing handlers
+    // the method may has any name
+    default RequestHandler chain(RequestHandler handler){
+        return this.andThen(handler);
+    }
+}
 
+/**
+ * Accepts a request and returns new request with data wrapped in the tag <transaction>...</transaction>
+ */
+final static RequestHandler wrapInTransactionTag =
+        (req) -> new Request(String.format("<transaction>%s</transaction>", req.getData()));
 
-```java
+/**
+ * Accepts a request and returns a new request with calculated digest inside the tag <digest>...</digest>
+ */
+final static RequestHandler createDigest =
+        (req) -> {
+            String digest = "";
+            try {
+                final MessageDigest md5 = MessageDigest.getInstance("MD5");
+                final byte[] digestBytes = md5.digest(req.getData().getBytes("UTF-8"));
+                digest = new String(Base64.getEncoder().encode(digestBytes));
+            } catch (Exception ignored) { }
+            return new Request(req.getData() + String.format("<digest>%s</digest>", digest));
+        };
 
-```
-***
+/**
+ * Accepts a request and returns a new request with data wrapped in the tag <request>...</request>
+ */
+final static RequestHandler wrapInRequestTag =
+        (req) -> new Request(String.format("<request>%s</request>", req.getData()));
 
-**Task:**
+/**
+ * It should represents a chain of responsibility combined from another handlers.
+ * The format: commonRequestHandler = handler1.setSuccessor(handler2.setSuccessor(...))
+ * The combining method setSuccessor may has another name
+ */
+ 
+    // write the combining of existing handlers here
+final static RequestHandler commonRequestHandler = wrapInTransactionTag.chain(createDigest.chain(wrapInRequestTag));
 
+/**
+ * Immutable class for representing requests.
+ * If you need to change the request data then create new request.
+ */
+static class Request {
+    private final String data;
 
-```java
+    public Request(String requestData) {
+        this.data = requestData;
+    }
 
+    public String getData() {
+        return data;
+    }
+}
 ```
 ***
