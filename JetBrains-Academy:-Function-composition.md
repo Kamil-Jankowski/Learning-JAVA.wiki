@@ -80,8 +80,6 @@ _So, if you have a request data as shown in stage 0, the algorithm should to gen
 
 _Note, each stage is already implemented for you in a specific **RequestHandler**._
 ```java
-TBD
-
 /**
  * It represents a handler and has two methods: one for handling requests and other for combining handlers
  */
@@ -95,8 +93,8 @@ interface RequestHandler {
     // write a default method for combining this and other handler single one
     // the order of execution may be any but you need to consider it when composing handlers
     // the method may has any name
-    default RequestHandler chain(RequestHandler handler){
-        return this.andThen(handler);
+    default RequestHandler chain(RequestHandler after) {
+        return (Request req) -> after.handle(this.handle(req));
     }
 }
 
