@@ -86,13 +86,15 @@ _Note, each stage is already implemented for you in a specific **RequestHandler*
 @FunctionalInterface
 interface RequestHandler {
 
-    // !!! write a method handle that accept request and returns new request here
+    // write a method handle that accept request and returns new request here
     // it allows to use lambda expressions for creating handlers below
+
     abstract Request handle(Request request);
         
     // write a default method for combining this and other handler single one
     // the order of execution may be any but you need to consider it when composing handlers
     // the method may has any name
+
     default RequestHandler chain(RequestHandler after) {
         return (Request req) -> after.handle(this.handle(req));
     }
@@ -131,6 +133,7 @@ final static RequestHandler wrapInRequestTag =
  */
  
     // write the combining of existing handlers here
+
 final static RequestHandler commonRequestHandler = wrapInTransactionTag.chain(createDigest.chain(wrapInRequestTag));
 
 /**
