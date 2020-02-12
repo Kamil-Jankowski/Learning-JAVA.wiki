@@ -48,35 +48,37 @@ _Typically, the value of `data` looks like shown below (in a human-readable form
   <digest>CZVMYTgc3iiOdJjFP+6dhQ==</digest>
 </request>
 ```
-_You should to write the chain of responsibility pattern in functional style for stage-by-stage request creating._
+_You should to write **the chain of responsibility pattern in functional style** for stage-by-stage request creating._
 
 _For this:_
-1. _write a functional interface RequestHandler with a single abstract method handle and a default method; the first is needed for using lambda expressions and should accept a Request and returns new Request with changed data, the second is for combining several handlers into the one._
-2. _create a commonRequestHandler combined from three existing handlers: wrapInTransactionTag, createDigest and wrapInRequestTag._
+1. _write a functional interface `RequestHandler` with a single abstract method `handle()` and a default method; the first is needed for using lambda expressions and should accept a Request and returns new Request with changed data, the second is for combining several handlers into the one._
+2. _create a `commonRequestHandler` combined from three existing handlers: `wrapInTransactionTag`, `createDigest` and `wrapInRequestTag`._
 
-_Important. Use the provided template for your solution. Do not change it and read comments in the code. The template is long enough, scroll it to the bottom. All comments where your code is expected start with !!!_
-
-_In the next step, you can read how the requests should be created. Keep in mind, all handlers with logic are already implemented and available for you. You need to write only a suitable functional interface and compose all existing handlers as functions into one commonRequestHandler to follow the described algorithm._
+_In the next step, you can read how the requests should be created. Keep in mind, all handlers with logic are already implemented and available for you. You need to write only a suitable functional interface and compose all existing handlers as functions into one `commonRequestHandler` to follow the described algorithm._
 
 The algorithm for creating a XML request:
 
-﻿0) Initial request data looks like shown below (it contains only business data).
-
+_﻿0) Initial request data looks like shown below (it contains only business data)._
+```
 <type>payment</type><sum>100000</sum><order_id>e94dc619-6172-4ffe-aae8-63112c551570</order><desc>We'd like to buy an elephant</desc>
-1) First, a tag <transaction>...</transaction> is added as border of the data (data is wrapped in the tag). The result:
-
+```
+_1) First, a tag <transaction>...</transaction> is added as border of the data (data is wrapped in the tag). The result:_
+```
 <transaction><type>payment</type><sum>100000</sum><order_id>e94dc619-6172-4ffe-aae8-63112c551570</order><desc>We'd like to buy an elephant</desc></transaction>
-2) Then, a digest (MD5) is calculated for entire data created on the previous stage and added as a new tag. The result:
-
+```
+_2) Then, a digest (MD5) is calculated for entire data created on the previous stage and added as a new tag. The result:_
+```
 <transaction><type>payment</type><sum>100000</sum><order_id>e94dc619-6172-4ffe-aae8-63112c551570</order><desc>We'd like to buy an elephant</desc></transaction><digest>CZVMYTgc3iiOdJjFP+6dhQ==</digest>
-3) After that, the data is wrapped in a tag <request>...</request> as shown below. The request is completed.
-
+```
+_3) After that, the data is wrapped in a tag <request>...</request> as shown below. The request is completed._
+```
 <request><transaction><type>payment</type><sum>100000</sum><order_id>e94dc619-6172-4ffe-aae8-
 63112c551570</order><desc>We'd like to buy an elephant</desc></transaction>
 <digest>CZVMYTgc3iiOdJjFP+6dhQ==</digest></request>
-So, if you have a request data as shown in stage 0, the algorithm should to generate the result as shown in stage 3.
+```
+_So, if you have a request data as shown in stage 0, the algorithm should to generate the result as shown in stage 3._
 
-Note, each stage is already implemented for you in a specific RequestHandler.
+_Note, each stage is already implemented for you in a specific **RequestHandler**._
 ```java
 
 ```
