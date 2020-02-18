@@ -69,7 +69,18 @@ _There is Packer class available, but it is designed with business rule violatio
 * _Arbitrary stuff like Strings or Objects can't be repacked without compile-time errors or warnings_
 * _Repacking actually happens_
 ```java
+/**
+    This packer has too much freedom and could repackage stuff in wrong direction.
+    Fix method types in signature and add implementation. 
+*/
 
+class Packer {
+
+	public void repackage(Box<? super Bakery> to, Box<? extends Bakery> from) {
+		to.put(from.get());
+	}
+
+}
 ```
 ***
 
