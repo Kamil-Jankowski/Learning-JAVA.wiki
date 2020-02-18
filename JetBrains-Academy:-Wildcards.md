@@ -33,9 +33,9 @@ _There is Packer class available, but it is designed with business rule violatio
 
 class Packer {
 
-	public void repackage(Box<? super Bakery> to, Box<? extends Bakery> from) {
-		to.put(from.get());
-	}
+    public void repackage(Box<? super Bakery> to, Box<? extends Bakery> from) {
+	to.put(from.get());
+    }
 
 }
 ```
@@ -64,9 +64,10 @@ class ListMultiplicator {
         @param list list to multiply
         @param n times to multiply, should be zero or greater
     */
-	public static void multiply(List<?> list, int n) {
+
+    public static void multiply(List<?> list, int n) {
         multiplyHelper(list, n);
-	}
+    }
     
     private static <T> void multiplyHelper(List<T> list, int n) {
         final List<T> temp = list;
