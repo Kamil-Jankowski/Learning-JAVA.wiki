@@ -43,7 +43,7 @@ class ListMultiplicator {
 ```
 ***
 
-**Task:**
+**Packing backeries:**
 
 _You are working in a Pie company. The business going well and bakeries are selling abroad. Sometimes due to custom rules and trade regulations, it is necessary to package bakeries into the box with a more basic name like Bakery or Food. Full class hierarchy follows:_
 ```
