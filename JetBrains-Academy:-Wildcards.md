@@ -45,7 +45,29 @@ class ListMultiplicator {
 
 **Task:**
 
+_You are working in a Pie company. The business going well and bakeries are selling abroad. Sometimes due to custom rules and trade regulations, it is necessary to package bakeries into the box with a more basic name like Bakery or Food. Full class hierarchy follows:_
+```
+class Food {}
+ 
+class Bakery extends Food {}
+ 
+class Cake extends Bakery {}
+ 
+class Pie extends Bakery {}
+ 
+class Tart extends Bakery {}
+ 
+interface Box<T> {
+    public void put(T item);
+    public T get();
+}
+```
+_There is Packer class available, but it is designed with business rule violation and lacks implementation. Correct the Packer code to ensure that:_
 
+* _Any kind of Bakery could be repacked to the Box with more basic type (e.g. from box with Pie to box with Food)_
+* _Basic stuff like food can't be repacked into narrowly typed Box'es (e.g. with Cakes)_
+* _Arbitrary stuff like Strings or Objects can't be repacked without compile-time errors or warnings_
+* _Repacking actually happens_
 ```java
 
 ```
