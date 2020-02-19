@@ -54,9 +54,39 @@ class ReflexiveBaker {
 ```
 ***
 
-**Task:**
+**Quality control system:**
 
+_You are asked to create quality control system in a company that produces and packs Bakery, the snippet of main classes follows:_
+```
+// These and its sublasses should pass quality check
+class Bakery {}
+ 
+class Cake extends Bakery {}
+ 
+// And this and other stuff should not
+class Paper {}
+ 
+// These boxes are used to pack stuff
+interface Box<T> {
+    void put(T item);
+    T get();
+}
+ 
+// Class you need to work on
+class QualityControl {
+  
+  public static boolean check(List<Box<? extends Bakery>> boxes) {
+      // Add implementation here
+  }
+  
+}
+```
+_Implement check method in a way it would:_
 
+* _Return true if all objects in all boxes belong to class Bakery or its subclasses or list contains no boxes_
+* _Return false otherwise, including cases when Box is empty or List contains something that is not Box at all_
+
+_The method shouldn't throw any exceptions._
 ```java
 
 ```
