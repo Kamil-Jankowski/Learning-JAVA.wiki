@@ -92,17 +92,33 @@ _The method shouldn't throw any exceptions._
 ```
 ***
 
-**Task:**
+**Getting the type of comparator:**
 
-
-```java
-
+_You need to implement method getComparatorType(Class) in ComparatorInspector class. The method should examine provided class and return Type object that corresponds to the type parameter that parameterizes Comparable interface the class implements. Consider the example:_
 ```
-***
+class MyInt implements Comparable<Integer> {
+    // Implementation omitted 
+}
+ 
+// Method to implement
+Type type = ComparatorInspector.getComparatorType(MyInt.class);
+ 
+System.out.println(type.getTypeName());
+// prints: java.lang.Integer since MyInt implements Comparable with Integer parameter type
+```
+_The method should:_
 
-**Task:**
+* _Return type parameter for Comparable interface class implements_
+* _Return null if Comparable interface does not have type parameter_
+* _Should not produce compile-time warnings_
 
+_Additional requirements:﻿_
 
+* _Compile-time error should arise if class not implementing Comparable is provided as input value_
+* _No 'rawtype' warnings should remain or be suppressed_
+* _Method getComparatorType should be generic_
+
+_You are free to correct method's type signature if needed._
 ```java
 
 ```
