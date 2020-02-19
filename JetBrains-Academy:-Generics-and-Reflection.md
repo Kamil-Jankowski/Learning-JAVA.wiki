@@ -31,7 +31,26 @@ _The task is to redesign method signature types if needed and to add implementat
 
 _It's guaranteed that all subclasses of Bakery will have a public parameterless constructor._
 ```java
+/**
+ * Class to implement
+ */
+ 
+class ReflexiveBaker {
 
+    /**
+     * Create bakery of the provided class.
+     * 
+     * @param order class of bakery to create
+     * @return bakery object
+     */
+    public <T extends Bakery> T bake(Class<T> order) {
+        try {
+            return order.getDeclaredConstructor().newInstance();
+        } catch (NoSuchMethodException | InstantiationException | IllegalAccessException | InvocationTargetException e) {
+            throw new AssertionError("Class could not be instantiated.", e);
+        }
+    }
+}
 ```
 ***
 
