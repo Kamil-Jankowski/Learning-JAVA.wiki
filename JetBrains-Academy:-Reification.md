@@ -56,11 +56,11 @@ class Multiplicator {
     public static <T extends Copy<T>> Folder<T>[] multiply(Folder<T> folder, int arraySize) {
 		
 	List<Folder<T>> multipliedList = new ArrayList<>();
+
 	for (int i = 0; i < arraySize; i++) {
 	    Folder<T> newFolder = new Folder<>();
             T document = folder.get().copy();
-            newFolder.put(document);
-			
+            newFolder.put(document);	
 	    multipliedList.add(newFolder);
 	}
 		
@@ -79,6 +79,7 @@ class Multiplicator {
     public static <T extends Copy<T>> Folder<T>[] multiply(Folder<T> folder, int arraySize) {
 		
 	Folder<T>[] multipliedFolders = new Folder[arraySize];
+
 	for (int i = 0; i < arraySize; i++) {
 	    Folder<T> newFolder = new Folder<>();
             newFolder.put(folder.get().copy());
