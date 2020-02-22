@@ -68,28 +68,25 @@ class Multiplicator {
     }
 }
 ```
-***
-
-**Task:**
-
-
+or
 ```java
+/**
+ * Class to work with
+ */
+ 
+class Multiplicator {
 
-```
-***
-
-**Task:**
-
-
-```java
-
-```
-***
-
-**Task:**
-
-
-```java
-
+    public static <T extends Copy<T>> Folder<T>[] multiply(Folder<T> folder, int arraySize) {
+		
+	Folder<T>[] multipliedFolders = new Folder[arraySize];
+	for (int i = 0; i < arraySize; i++) {
+	    Folder<T> newFolder = new Folder<>();
+            newFolder.put(folder.get().copy());
+	    multipliedFolders[i] = newFolder;
+	}
+	
+	return multipliedFolders;
+    }
+}
 ```
 ***
