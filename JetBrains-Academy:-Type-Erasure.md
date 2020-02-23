@@ -38,7 +38,7 @@ _You need to add implementation to Violator.defraud() method that will do the fo
 * _Put Paper object in at least one Box in the list_
 * _The resulting list should pass NaiveQualityControl check_
 
-_You shouldn't change method signature or change code of any other classes, just add implementaiton to defraud method._
+_You shouldn't change method signature or change code of any other classes, just add implementation to defraud method._
 ```java
 /**
  * Class to work with
