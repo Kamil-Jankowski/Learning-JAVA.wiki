@@ -31,9 +31,10 @@ class NaiveQualityControl {
   
 }
 ```
+
 _You need to add implementation to Violator.defraud() method that will do the following:_
 
-﻿* _Create List of Boxes<? extends Bakery> according to method signature_
+* _﻿Create List of Boxes<? extends Bakery> according to method signature_
 * _Put Paper object in at least one Box in the list_
 * _The resulting list should pass NaiveQualityControl check_
 
