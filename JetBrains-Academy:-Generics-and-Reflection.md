@@ -105,6 +105,7 @@ class QualityControl {
         }
 	return true;
     }
+
 }
 ```
 ***
