@@ -39,30 +39,19 @@ _You need to add implementation to Violator.defraud() method that will do the fo
 
 _You shouldn't change method signature or change code of any other classes, just add implementaiton to defraud method._
 ```java
+/**
+ * Class to work with
+ */
+ 
+class Violator {
 
-```
-***
-
-**Task:**
-
-
-```java
-
-```
-***
-
-**Task:**
-
-
-```java
-
-```
-***
-
-**Task:**
-
-
-```java
-
+    public static List<Box<? extends Bakery>> defraud() {
+	List defraudBoxes = new ArrayList();
+	Box box = new Box();
+	box.put(new Paper());
+	defraudBoxes.add(box);
+	return defraudBoxes;
+    }
+}
 ```
 ***
