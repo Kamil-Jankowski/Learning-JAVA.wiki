@@ -138,6 +138,32 @@ _Additional requirements:﻿_
 
 _You are free to correct method's type signature if needed._
 ```java
+/**
+ * Class to work with
+ */
+ 
+class ComparatorInspector {
 
+    /**
+     * Return Type variable that corresponds to the type parameterizing Comparator.   
+     * 
+     * @param clazz {@link Class} object, should be non null
+     * @return {@link Type} object or null if Comparable does not have type parameter
+     */
+    public static <T> Type getComparatorType(Class<? extends Comparable<T>> clazz) {
+	Type[] genericInterfaces = clazz.getGenericInterfaces();
+        Type[] genericTypes = new Type[0];
+        for (Type genericInterface : genericInterfaces) {
+	    if (genericInterface instanceof ParameterizedType) {
+                String genInterface = ((ParameterizedType) genericInterface).getRawType().getTypeName();
+                if ("java.lang.Comparable".equals(genInterface)) {
+		    genericTypes = ((ParameterizedType) genericInterface).getActualTypeArguments();
+                }                
+            }
+        }
+        return genericTypes[0];
+    }
+
+}
 ```
 ***
