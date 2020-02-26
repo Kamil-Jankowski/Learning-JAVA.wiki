@@ -40,9 +40,26 @@ class Main {
 
 **Celsius to Fahrenheit:**
 
+_Write a program that reads a temperature in Celsius (°C) and shows its equivalent in Fahrenheit temperature (°F)._
 
+_Use the following formula:_
+```
+F = C * 1.8 + 32
+```
+_Where C is a temperature in Celsius, F - is a temperature in Fahrenheit._
 ```java
+import java.util.Scanner;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        double celsius = scanner.nextDouble();
+        
+        double fahrnheit = celsius * 1.8 + 32;
+        
+        System.out.println(fahrnheit);
+    }
+}
 ```
 ***
 
@@ -67,9 +84,28 @@ class Main {
 
 **Find X:**
 
+_Write a program that reads three double values **a**, **b**, **c**, and then solving the simplest equation:_
+```
+a * x + b = c
+```
+_The program should output the value of **x**._
 
+_It's guaranteed, **a** is not 0._
 ```java
+import java.util.Scanner;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        double a = scanner.nextDouble();
+        double b = scanner.nextDouble();
+        double c = scanner.nextDouble();
+        
+        double x = c / a - b;
+        
+        System.out.println(x);
+    }
+}
 ```
 ***
 
