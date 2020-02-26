@@ -101,7 +101,7 @@ class Main {
         double b = scanner.nextDouble();
         double c = scanner.nextDouble();
         
-        double x = c / a - b;
+        double x = c / a - b / a;
         
         System.out.println(x);
     }
