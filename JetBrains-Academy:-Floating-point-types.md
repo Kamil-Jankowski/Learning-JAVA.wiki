@@ -19,6 +19,33 @@ class Main {
 ```
 ***
 
+**Evaluate an expression - 1:**
+
+_Write a program which reads a double value xx and evaluates the result of **x<sup>3</sup> + x<sup>2</sup> + x + 1**_
+```java
+import java.util.Scanner;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        double x = scanner.nextDouble();
+        
+        double result = Math.pow(x, 3) + Math.pow(x, 2) + x + 1;
+        
+        System.out.println(result); 
+    }
+}
+```
+***
+
+**Celsius to Fahrenheit:**
+
+
+```java
+
+```
+***
+
 **Difference between two doubles:**
 
 _Write a program that read two double values and prints the difference between the second and the first one._
@@ -35,6 +62,22 @@ class Main {
         System.out.println(difference);
     }
 }
+```
+***
+
+**Find X:**
+
+
+```java
+
+```
+***
+
+**Evaluate an expression - 2:**
+
+
+```java
+
 ```
 ***
 
@@ -61,66 +104,7 @@ class Main {
 ```
 ***
 
-**Evaluate an expression - 1:**
-
-_Write a program which reads a double value xx and evaluates the result of **x<sup>3</sup> + x<sup>2</sup> + x + 1**_
-```java
-import java.util.Scanner;
-
-class Main {
-    public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        double x = scanner.nextDouble();
-        
-        double result = Math.pow(x, 3) + Math.pow(x, 2) + x + 1;
-        
-        System.out.println(result); 
-    }
-}
-```
-***
-
-**Task:**
-
-
-```java
-
-```
-***
-
-**Task:**
-
-
-```java
-
-```
-***
-
-**Task:**
-
-
-```java
-
-```
-***
-
-**Task:**
-
-
-```java
-
-```
-***
-
-**Task:**
-
-
-```java
-
-```
-***
-
-**Task:**
+**Liquid pressure:**
 
 
 ```java
