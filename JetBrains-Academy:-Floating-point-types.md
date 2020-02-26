@@ -181,6 +181,18 @@ _**ρ** is density of liquid,_
 
 _**h** is height of liquid column._
 ```java
+import java.util.Scanner;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        double liquidDensity = scanner.nextDouble();
+        double columnHeight = scanner.nextDouble();
+        double gravity = 9.8;
+        
+        double liquidPressure = liquidDensity * gravity * columnHeight;
+        System.out.println(liquidPressure);
+    }
+}
 ```
 ***
