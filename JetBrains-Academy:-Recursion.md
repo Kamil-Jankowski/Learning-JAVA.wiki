@@ -12,7 +12,7 @@ import java.util.Scanner;
 
 public class Main {
 
-    /* Fix this method */
+    /* Fixed method */
     public static void printReverseCharByChar(String s) {
         if (s.length() > 0) {
             int last = s.length() - 1;
