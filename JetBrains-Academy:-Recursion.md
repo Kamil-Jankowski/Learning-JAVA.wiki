@@ -158,9 +158,13 @@ public class Main {
 ```
 ***
 
-**Task:**
+**Number of decompositions:**
 
+_Read the integer **N (1 ≤ N ≤ 40)** from the standard input and list all the decompositions of NN into a sum of positive integers. The addends should go in non-ascending order within each decomposition._
 
+_Output all decompositions in the lexicographical order._
+
+_Please, use a recursive method to write your solution._
 ```java
 
 ```
