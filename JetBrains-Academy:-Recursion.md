@@ -166,6 +166,25 @@ _Output all decompositions in the lexicographical order._
 
 _Please, use a recursive method to write your solution._
 ```java
-
+import java.util.Scanner;
+ 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int toDecompose = scanner.nextInt();
+ 
+        decompose(toDecompose, toDecompose, "");
+    }
+ 
+    private static void decompose(int toDecompose, int max, String out) {
+        if (toDecompose == 0) {
+            System.out.println(out);
+        } else if (toDecompose > 0) {
+            for (int i = 1; i <= max; i++) {
+                decompose(toDecompose - i, i, out + i + " ");
+            }
+        }
+    }
+}
 ```
 ***
