@@ -45,6 +45,35 @@ class ConcatenateStringsProblem {
 ```
 or
 ```java
+import java.util.Arrays;
+import java.util.Scanner;
+import java.util.stream.Stream;
 
+class ConcatenateStringsProblem {
+
+    public static String concatenateStringsWithoutDigits(String[] strings) {
+        // write your code with StringBuilder here
+        StringBuilder concatenated = new StringBuilder();
+
+        Arrays.stream(strings).forEach(concatenated::append);
+
+        String[] characters = concatenated.toString().split("");
+
+        return Arrays.stream(characters)
+                     .filter(elem -> Character.isLetter(elem.charAt(0)))
+                     .reduce("", (partialString, element) -> partialString + element);
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String[] strings = Stream
+                .of(scanner.nextLine().split("\\s+"))
+                .toArray(String[]::new);
+
+        String result = concatenateStringsWithoutDigits(strings);
+
+        System.out.println(result);
+    }
+}
 ```
 ***
