@@ -242,13 +242,13 @@ public class Main {
 
     public static int[] searchIndexes(int[] first, int[] second) {
         // write your code here
-        int occurrence = -1;
-        
         for (int i = 0; i < first.length; i++) {
+            int occurrence = -1;
             int value = first[i];
-            for (int number : second) {
-                if (number == value) {
-                    occurrence = i;
+            
+            for (int j = 0; j < second.length; j++) {
+                if (second[j] == value) {
+                    occurrence = j;
                     break;
                 }
             }
