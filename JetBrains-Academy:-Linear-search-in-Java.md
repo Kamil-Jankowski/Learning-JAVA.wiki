@@ -1,5 +1,67 @@
 ## JetBrains Academy: Linear search in Java
 
+
+**Does the array contain the element?:**
+
+
+```java
+
+```
+***
+
+**The index of the last occurrence:**
+
+
+```java
+
+```
+***
+
+**The first occurrence in the subarray:**
+
+_Implement a method to search the index of the first occurrence of a given value in a range of indexes in a given array. The start index should be inclusive and the end index exclusive. If they are equal, suppose the element is not found._
+
+_If the value is not found, the method must return `-1`._
+
+_It's guaranteed that `startIndex <= endIndex` and the array are not empty._
+
+_In the test samples below, the first line represents an array of int's, the second line contains start and end indexes, and the third line has an element to search in the array._
+```java
+import java.util.Arrays;
+import java.util.Scanner;
+
+public class Main {
+
+    public static int searchInSubArray(int[] numbers, int startIndex, int endIndex, int value) {
+        // write your code here
+        int occurence = -1;
+        
+        for (int i = startIndex; i < endIndex; i++) {
+            if (numbers[i] == value) {
+                occurence = i;
+                break;
+            }
+        }
+        
+        return occurence;
+    }
+
+    /* Do not change code below */
+    public static void main(String[] args) {
+        final Scanner scanner = new Scanner(System.in);
+        final int[] numbers = Arrays.stream(scanner.nextLine().split("\\s+"))
+                .mapToInt(Integer::parseInt)
+                .toArray();
+        final String[] parts = scanner.nextLine().split("\\s+");
+        final int startIndex = Integer.parseInt(parts[0]);
+        final int endIndex = Integer.parseInt(parts[1]);
+        final int k = Integer.parseInt(scanner.nextLine());
+        System.out.println(searchInSubArray(numbers, startIndex, endIndex, k));
+    }
+}
+```
+***
+
 **The number of occurrences:**
 
 _Implement a method to count the number of occurrences of a value in an array of int's._
@@ -38,6 +100,22 @@ public class Main {
         System.out.println(count(numbers, k));
     }
 }
+```
+***
+
+**The index of the K occurrence:**
+
+
+```java
+
+```
+***
+
+**Search indexes of values in another array:**
+
+
+```java
+
 ```
 ***
 
@@ -85,21 +163,5 @@ public class Main {
         System.out.println(result);
     }
 }
-```
-***
-
-**Task:**
-
-
-```java
-
-```
-***
-
-**Task:**
-
-
-```java
-
 ```
 ***
