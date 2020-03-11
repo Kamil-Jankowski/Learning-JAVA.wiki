@@ -16,13 +16,47 @@ _The first line contains a number of elements in the array, the second one consi
 Output data format:<br>
 _The program should output **"true"** or **"false"**._
 ```java
+import java.util.*;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int leftBorder = 0;
+        int rightBorder = Integer.parseInt(scanner.nextLine());
+        
+        int[] array = Arrays.stream(scanner.nextLine().split("\\s+"))
+                            .mapToInt(Integer::parseInt)
+                            .toArray();
+                            
+        System.out.println(containsFixedPoint(array, leftBorder, rightBorder));
+    }
+    
+    public static boolean containsFixedPoint(int[] array, int leftBorder, int rightBorder) {
+        if (leftBorder > rightBorder) {
+            return false;
+        }
+
+        int mid = leftBorder + (rightBorder - leftBorder) / 2;
+
+        if (mid == array[mid]) {
+            return true;
+        } else if (mid < array[mid]) {
+            return containsFixedPoint(array, leftBorder, mid - 1);
+        } else {
+            return containsFixedPoint(array, mid + 1, rightBorder);
+        }
+    }
+}
 ```
 ***
 
-**Task:**
+**Search in a descending ordered array:**
 
+_Given a method that implements the binary search algorithm. It searches in ascending sorted arrays._
 
+_You should  modify the method:_
+* _it should search in descending sorted arrays instead of ascending ones;_
+* _it should return the first index of the target element from the beginning of the array, i.e. the leftmost index._
 ```java
 
 ```
