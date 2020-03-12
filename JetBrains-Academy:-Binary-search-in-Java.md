@@ -103,9 +103,13 @@ public class Main {
 ```
 ***
 
-**Task:**
+**Find array elements in another array:**
 
+_The first line contains integer **1 ≤ n ≤ 10<sup>5</sup>**. The second one contains of an array **A[1…n]** of **n** various natural numbers, not exceeding **10<sup>9</sup>**, in ascending order._
 
+_The third line contains integer **1 ≤ k ≤ 10<sup>5</sup>**. The fourth one consists of **k** natural numbers **b<sub>1</sub>, ... , b<sub>k</sub>** , not exceeding **10<sup>9</sup>**._
+
+_For each **i** from **1** to **k** it is necessary to output index **1 ≤ j ≤ n**, for which **A[j]=b<sub>i</sub>**, or **−1**, if there is no such **j**._
 ```java
 
 ```
