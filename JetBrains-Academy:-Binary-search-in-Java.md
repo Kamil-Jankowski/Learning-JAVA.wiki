@@ -111,7 +111,62 @@ _The third line contains integer **1 ≤ k ≤ 10<sup>5</sup>**. The fourth one 
 
 _For each **i** from **1** to **k** it is necessary to output index **1 ≤ j ≤ n**, for which **A[j]=b<sub>i</sub>**, or **−1**, if there is no such **j**._
 ```java
+import java.util.*;
 
+class Main {
+  public static void main(String[] args) {
+    Scanner scanner = new Scanner(System.in);
+    
+    int arrayLength = Integer.parseInt(scanner.nextLine());
+    int[] sortedArray = Arrays.stream(scanner.nextLine().split("\\s+"))
+                              .mapToInt(Integer::parseInt)
+                              .toArray();
+                              
+    int amountOfNumbers = Integer.parseInt(scanner.nextLine());
+    int[] numbers = Arrays.stream(scanner.nextLine().split("\\s+"))
+                          .mapToInt(Integer::parseInt)
+                          .toArray();
+    
+    final String result = Arrays.toString(findIndexesInTheArray(sortedArray, numbers))
+                                .replace(", ", " ")
+                                .replace("[", "")
+                                .replace("]", "");
+    System.out.println(result);
+  }
+  
+  public static int[] findIndexesInTheArray(int[] array, int[]numbers) {
+    int[] occurrences = new int[numbers.length];
+
+    for (int i = 0; i < numbers.length; i++) {
+      int value = numbers[i];
+
+      occurrences[i] = binarySearchShifted(value, array);
+    }
+
+    return occurrences;
+  }
+  
+  public static int binarySearchShifted(int elem, int[] array) {
+    int shift = 1;
+    int left = 0;
+    int right = array.length - 1;
+
+    while (left <= right) {
+      int mid = left + (right - left) / 2;
+
+      if (elem == array[mid]) {
+        return mid + shift;
+      } else if (elem < array[mid]) {
+        right = mid - 1;
+      } else {
+        left = mid + 1;
+      }
+      
+    }
+    return -1;
+  }
+  
+}
 ```
 ***
 
