@@ -128,9 +128,13 @@ class Main {
 ```
 ***
 
-**Task:**
+**Count comparisons:**
 
+_Count how many comparisons you need to do to determine the index of the element, or to determine that this element is not in the array._
 
+_You need to use the jump search algorithm described in the theory._
+
+_The first line contains the length of an input array, the second one consists of array elements, the last one has the target value._
 ```java
 
 ```
