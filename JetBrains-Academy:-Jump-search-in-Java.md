@@ -64,6 +64,8 @@ public class Main {
 
 _Write a program that reads an ascending sorted array of integers and a single value. The program should find the first suitable block for this value according to the values of block borders._
 
+We consider only a possibility to have the element according to its value and the values of block borders. We do not check the block actually contain the element.
+
 _Your algorithm should use principles of the **jump search**._
 
 _As a block size use the optimal value. The last block can have the smaller size._
