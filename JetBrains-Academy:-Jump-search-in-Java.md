@@ -76,7 +76,55 @@ _The first line contains the length of an input array, the second one consists o
 Output data format:<br>
 _The program must output the left and the right indexes of the found block separated by space. If no any block could contain the value, output the string "**-1**"._
 ```java
+import java.util.*;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        Integer.parseInt(scanner.nextLine()); // size of array
+        int[] array = Arrays.stream(scanner.nextLine().split("\\s+"))
+                            .mapToInt(Integer::parseInt)
+                            .toArray();
+        int value = Integer.parseInt(scanner.nextLine());
+        
+        System.out.println(findBlockBorders(array, value));
+    }
+    
+    public static String findBlockBorders(int[] array, int value) {
+        String blockBorders = "";
+        int leftBorder = 0;
+        int rightBorder = -1;
+
+        /* Calculating the jump length over array elements */
+        int jump = (int) Math.sqrt(array.length);
+
+        /* If array is empty, the element is not found */
+        if (array.length == 0) {
+            return "-1";
+        }
+
+        /* Finding a block where the element may be present */
+        while (rightBorder < array.length - 1) {
+
+            /* Calculating the right border of the following block */
+            rightBorder = Math.min(array.length - 1, rightBorder + jump);
+
+            if (array[rightBorder] >= value) {
+                blockBorders = leftBorder + " " + rightBorder;
+                break; // Found a block that may contain the target element
+            }
+
+            leftBorder = rightBorder + 1; // update the left border for the next block
+        }
+
+        /* If the last block is reached and it cannot contain the target value => not found */
+        if (rightBorder == array.length - 1 && value > array[rightBorder]) {
+            return "-1";
+        }
+
+        return blockBorders;
+    }
+}
 ```
 ***
 
