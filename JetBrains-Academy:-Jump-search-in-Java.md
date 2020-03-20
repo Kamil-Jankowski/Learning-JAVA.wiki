@@ -136,14 +136,72 @@ _You need to use the jump search algorithm described in the theory._
 
 _The first line contains the length of an input array, the second one consists of array elements, the last one has the target value._
 ```java
+import java.util.*;
 
-```
-***
+public class Main {
+    
+    static int count = 0;
+    
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        Integer.parseInt(scanner.nextLine());
+        int[] array = Arrays.stream(scanner.nextLine().split("\\s+"))
+                            .mapToInt(Integer::parseInt)
+                            .toArray();
+        int value = Integer.parseInt(scanner.nextLine());
+        
+        System.out.println(countComparisons(array, value));
+    }
+    
+    public static int countComparisons(int[] array, int value) {
+        count = 0;
 
-**Task:**
+        int currentRight = 0; // right border of the current block
+        int prevRight = 0; // right border of the previous block
 
+        /* Check the first element */
+        count++; // count comparison
+        if (array[currentRight] == value) {
+            return count;
+        }
 
-```java
+        /* Calculating the jump length over array elements */
+        int jumpLength = (int) Math.sqrt(array.length);
 
+        /* Finding a block where the element may be present */
+        while (currentRight < array.length - 1) {
+
+            /* Calculating the right border of the following block */
+            currentRight = Math.min(array.length - 1, currentRight + jumpLength);
+
+            if (array[currentRight] >= value) {
+                break; // Found a block that may contain the target element
+            }
+
+            prevRight = currentRight; // update the previous right block border
+            count++; // count comparison
+        }
+
+        /* If the last block is reached and it cannot contain the target value => not found */
+        if (currentRight == array.length - 1 && value > array[currentRight]) {
+            return count;
+        }
+
+        /* Doing linear search in the found block */
+        return backwardSearch(array, value, prevRight, currentRight);
+    }
+
+    public static int backwardSearch(int[] array, int target, int leftExcl, int rightIncl) {
+        for (int i = rightIncl; i > leftExcl; i--) {
+            count++; // count comparison
+            if (array[i] == target) {
+                break;
+            } else if (array[i] < target) {
+                break;
+            }
+        }
+        return count;
+    }
+}
 ```
 ***
