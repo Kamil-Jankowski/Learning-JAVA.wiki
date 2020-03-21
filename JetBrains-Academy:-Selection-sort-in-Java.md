@@ -70,9 +70,13 @@ public class Main {
 ```
 ***
 
-**Task:**
+**The number of operations:**
 
+_For different arrays, Selection sort performs a different number of operations. Write a program that for a collection of arrays finds the one for which Selection sort makes the maximum number of operations._
 
+Input: _the first line contains two numbers **n** and **m**. Each of the following **n** lines contains an array: **m** numbers separates by spaces._
+
+Output: _the number of an array for which Selection sort performs the maximum number of operations among all other arrays. Assume that each array needs to be sorted in ascending order. Here, an operation is either a changing of the current minimum or exchanging the current minimum with the current index. If there are several arrays requiring the maximum number of operations, print the number of the first one._
 ```java
 
 ```
