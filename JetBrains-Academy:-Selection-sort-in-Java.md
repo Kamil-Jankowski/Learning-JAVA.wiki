@@ -149,6 +149,56 @@ Input: _the first line contains a number **n** — the length of an input array.
 
 Output: _**k** largest elements of the input array in descending order._
 ```java
+import java.util.*;
+import java.util.stream.Collectors;
 
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        scanner.nextLine();
+        int[] array = Arrays.stream(scanner.nextLine().split("\\s+"))
+                            .mapToInt(Integer::parseInt)
+                            .toArray();
+        int k = Integer.parseInt(scanner.nextLine());
+        
+        String result = Arrays.stream(partialSorting(array, k))
+                              .mapToObj(Integer::toString)
+                              .collect(Collectors.joining(" "));
+        
+        System.out.println(result);
+    }
+    
+    public static int[] partialSorting(int[] array, int k) {
+        int count = 0;
+        int[] newArray = new int[k];
+        
+        if (array.length == 0) {
+            return array;
+        }
+
+        for (int i = 0; i < array.length; i++) {
+            if (k > count) {
+                int indexOfMaximum = i; // the index of the found max
+
+                /* Iterating over the unsorted subarray to find the max */
+                for (int j = i + 1; j < array.length; j++) {
+                    if (array[j] > array[indexOfMaximum]) {
+                        indexOfMaximum = j;
+                    }
+                }
+
+                /* Exchanging the found min and the current element */
+                int currentMax = array[indexOfMaximum];
+                array[indexOfMaximum] = array[i];
+                array[i] = currentMax;
+                newArray[i] = array[i];
+            }
+
+            /* Counting each iteration */
+            count++;
+        }
+        return newArray;
+    }
+}
 ```
 ***
