@@ -1,4 +1,4 @@
-## JetBrains Academy: NEW (TBD)
+## JetBrains Academy: NEW
 
 **Task:**
 
