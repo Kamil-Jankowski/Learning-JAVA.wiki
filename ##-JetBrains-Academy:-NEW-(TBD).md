@@ -1,4 +1,4 @@
-## JetBrains Academy: Insertion sort in Java
+## JetBrains Academy: NEW (TBD)
 
 **Task:**
 
