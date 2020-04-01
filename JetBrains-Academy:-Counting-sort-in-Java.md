@@ -83,7 +83,51 @@ _The first line contains the number of characters. The second one consists of ch
 Output data format:<br>
 _Output the characters in ascending order separated by space._
 ```java
+import java.util.*;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        scanner.nextLine();
+        int[] array = scanner.nextLine().chars().toArray();
+
+        Arrays.stream(countingSort(array))
+                .forEach(value -> System.out.print((char) value + " "));
+        
+    }
+    
+    public static int[] countingSort(int[] elements) {
+        int maxValue = Integer.MIN_VALUE;
+
+        for (int elem : elements) {
+            if (elem > maxValue) {
+                maxValue = elem;
+            }
+        }
+        
+        int k = maxValue + 1; // the length of the array containing counts
+        int[] counts = new int[k]; // it stores zeros with indexes from 0 to k-1
+
+        /* in this loop we count distinct elements in the input array */
+        for (int elem : elements) {
+            counts[elem]++;
+        }
+
+        int pos = 0; // a position in the elements array
+
+        /* in this loop we modify the input array to make it sorted */
+        for (int num = 0; num < k; num++) { // get the next element
+            int count = counts[num]; // get the count of the element
+            while (count > 0) {
+                elements[pos] = num; // write it in the elements array
+                pos++;
+                count--;
+            }
+        }
+
+        return elements;
+    }
+}
 ```
 ***
 
