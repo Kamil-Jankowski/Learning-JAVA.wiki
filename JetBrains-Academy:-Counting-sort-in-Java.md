@@ -69,9 +69,19 @@ public class Main {
 ```
 ***
 
-**Task:**
+**Sorting characters:**
 
+_Write a program that sorts a given sequence of characters in the ascending order._
 
+_A sequence may include only the following characters: 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j'._
+
+_It's recommended to use the **counting sort** algorithm. Other algorithms may get "**Time limit exceeds**" error._
+
+Input data format:<br>
+_The first line contains the number of characters. The second one consists of characters._
+
+Output data format:<br>
+_Output the characters in ascending order separated by space._
 ```java
 
 ```
