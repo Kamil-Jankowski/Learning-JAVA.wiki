@@ -18,6 +18,46 @@ public static int findMax(int[] numbers) {
 ```
 ***
 
+**Find the min in an array:**
+
+_Implement a method to find the min in an array of ints. The input arrays always contain at least one number._
+```java
+public static int findMin(int[] numbers) {
+    int min = numbers[0];
+        
+    for (int i = 1; i < numbers.length; i++) {
+        if (numbers[i] < min) {
+            min = numbers[i];
+        }
+    }
+        
+    return min;
+}
+```
+***
+
+**Find the index of the first min in an array:**
+
+_Implement a method to find the index of the first min in an array of ints. If the input array is empty, the method should return `-1`._
+```java
+public static int findIndexOfMin(int[] numbers) {
+    if (numbers.length == 0) {
+        return -1;
+    }
+        
+    int minIndex = 0;
+        
+    for (int i = 1; i < numbers.length; i++) {
+        if (numbers[i] < numbers[minIndex]) {
+            minIndex = i;
+        }
+    }
+        
+    return minIndex;
+}
+```
+***
+
 **Find the index of K min in an array:**
 
 _Implement a method that finds the index of the **K-th** element equal to the **minimum** in an array of ints. If no such element can be found, return `-1`. The input array can be empty, `K > 0`._
