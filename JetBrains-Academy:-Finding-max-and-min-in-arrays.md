@@ -54,11 +54,35 @@ public static int findIndexOfKMin(int[] numbers, int k) {
 ```
 ***
 
-**Task:**
+**Find the second largest element in an array:**
 
+_Implement a method to find the second largest number in an array of ints._
 
+_If the input array is empty or contains only a single number, the method must return `Integer.MIN_VALUE`._
+
+_If the input array contains multiple largest elements, consider them as the same value._
 ```java
-
+public static int findSecondLargestNumber(int[] numbers) {
+    if (numbers.length <= 1) {
+        return Integer.MIN_VALUE;
+    }
+        
+    int max = numbers[0];
+    int max2 = Integer.MIN_VALUE;
+        
+    for (int i = 1; i < numbers.length; i++) {
+        if (numbers[i] > max) {
+            max2 = max;
+            max = numbers[i];
+        } else if (numbers[i] == max) {
+            continue;
+        } else if (numbers[i] > max2) {
+            max2 = numbers[i];
+        }
+    }
+    
+    return max2;
+}
 ```
 ***
 
