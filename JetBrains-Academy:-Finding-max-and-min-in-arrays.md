@@ -58,6 +58,28 @@ public static int findIndexOfMin(int[] numbers) {
 ```
 ***
 
+**Find index of the last max in an array:**
+
+_Implement a method to find the index of the last max in an array of ints. If the input array is empty, the method should return `-1`._
+```java
+public static int findIndexOfLastMax(int[] numbers) {
+    if (numbers.length == 0) {
+        return -1;
+    }
+       
+    int lastMaxIndex = 0;
+        
+    for (int i = 1; i < numbers.length; i++) {
+        if (numbers[i] >= numbers[lastMaxIndex]) {
+            lastMaxIndex = i;
+        }
+    }
+        
+    return lastMaxIndex;
+}
+```
+***
+
 **Find the index of K min in an array:**
 
 _Implement a method that finds the index of the **K-th** element equal to the **minimum** in an array of ints. If no such element can be found, return `-1`. The input array can be empty, `K > 0`._
@@ -123,13 +145,5 @@ public static int findSecondLargestNumber(int[] numbers) {
     
     return max2;
 }
-```
-***
-
-**Task:**
-
-
-```java
-
 ```
 ***
