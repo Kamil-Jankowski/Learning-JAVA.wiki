@@ -33,9 +33,21 @@ public class Main {
 ```
 ***
 
-**Task:**
+**Merge all sequences:**
 
+_Write a program that reads several descending sorted sequences of ints and merges them into one sequence. The merged sequence should be also sorted in the same order. Note, a sequence can have identical elements._
 
+Input data format:<br>
+_The first line contains the integer number of sequences **N**._
+
+_The followed **N** lines have two parts: the number of elements **M<sub>k</sub>** in a k-sequence and its elements._
+
+Output data format:<br>
+_All elements of the merged sequence. The elements should be separated by spaces._
+
+Constraints:<br>
+_**1 ≤ N ≤ 100<br>**_
+_**1 ≤ M<sub>k</sub> ≤ 50000**_
 ```java
 
 ```
