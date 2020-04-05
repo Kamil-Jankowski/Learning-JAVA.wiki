@@ -133,9 +133,17 @@ class Main {
 ```
 ***
 
-**Task:**
+**The number of inversions:**
 
+_The first line contains number **1 ≤ n ≤ 10<sup>5</sup>**, second one — array **A[1…n]**, containing natural numbers not greater than **10<sup>9</sup>**. You need to calculate the number of pairs of indexes **1 ≤ i < j ≤ n**, for which **A[i] > A[j]**._
 
+_Such pair of elements is called the inversion. The number of inversion in the array is in some way its measure of random nature: for example, there are no inversions at all in an array arranged in a non-decreasing order, and in an array, arranged in descending order, every two elements form an inversion._
+
+_The result should be long, because an array can contain a lot of inversions._
+
+_For example, the sequence **2, 4, 1, 3, 5** has three inversions: **(2, 1)**, **(4, 1)**, **(4, 3)**._
+
+_Modify merge sort and solve the problem using it._
 ```java
 
 ```
