@@ -180,14 +180,10 @@ class Main {
         }
 
         /* insert all the remaining elements of the first array in the array */
-        for (; i < array1.length; i++, k++) {
-            merged[k] = array1[i];
-        }
+        System.arraycopy(array1, i, merged, k, array1.length - i);
 
         /* insert all the remaining elements of the second array in the array */
-        for (; j < array2.length; j++, k++) {
-            merged[k] = array2[j];
-        }
+        System.arraycopy(array2, j, merged, k, array2.length - j);
 
         return merged;
     }
