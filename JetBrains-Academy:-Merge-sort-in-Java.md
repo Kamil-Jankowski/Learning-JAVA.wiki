@@ -131,6 +131,68 @@ class Main {
     }
 }
 ```
+or
+```java
+import java.util.*;
+import java.util.stream.Collectors;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int[] sorted = new int[0];
+        final int numberOfArrays = Integer.parseInt(scanner.nextLine());
+
+        for (int i = 0; i < numberOfArrays; i++) {
+            final int elements = Integer.parseInt(scanner.next());
+            int[] array = new int[elements];
+
+            for (int j = 0; j < elements; j++) {
+                array[j] = Integer.parseInt(scanner.next());
+            }
+
+            sorted = mergeArrays(sorted, array);
+        }
+
+        String result = Arrays.stream(sorted)
+                              .mapToObj(Integer::toString)
+                              .collect(Collectors.joining(" "));
+        
+        System.out.println(result);
+    }
+    
+    public static int[] mergeArrays(int[] array1, int[] array2) {
+        int[] merged = new int[array1.length + array2.length];
+        int i = 0;  // index of first array
+        int j = 0;  // index of second array
+        int k = 0;  // index of merged array
+
+        /* get the next greater element from one of two subarrays
+       and then insert it in the array until one of the subarrays is empty */
+        while (i < array1.length && j < array2.length) {
+            if (array1[i] >= array2[j]) {
+                merged[k] = array1[i];
+                i++;
+            } else {
+                merged[k] = array2[j];
+                j++;
+            }
+            k++;
+        }
+
+        /* insert all the remaining elements of the first array in the array */
+        for (; i < array1.length; i++, k++) {
+            merged[k] = array1[i];
+        }
+
+        /* insert all the remaining elements of the second array in the array */
+        for (; j < array2.length; j++, k++) {
+            merged[k] = array2[j];
+        }
+
+        return merged;
+    }
+}
+```
 ***
 
 **The number of inversions:**
