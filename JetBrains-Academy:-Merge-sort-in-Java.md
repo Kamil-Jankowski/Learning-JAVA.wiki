@@ -103,8 +103,8 @@ class Main {
 
         int[] temp = new int[right - left]; // temporary array for merging
 
-    /* get the next lesser element from one of two subarrays
-       and then insert it in the array until one of the subarrays is empty */
+        /* get the next lesser element from one of two subarrays
+        and then insert it in the array until one of the subarrays is empty */
         while (i < middle && j < right) {
             if (array[i] >= array[j]) {
                 temp[k] = array[i];
@@ -167,7 +167,7 @@ class Main {
         int k = 0;  // index of merged array
 
         /* get the next greater element from one of two subarrays
-       and then insert it in the array until one of the subarrays is empty */
+        and then insert it in the array until one of the subarrays is empty */
         while (i < array1.length && j < array2.length) {
             if (array1[i] >= array2[j]) {
                 merged[k] = array1[i];
