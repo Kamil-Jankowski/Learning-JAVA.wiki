@@ -47,7 +47,7 @@ public class Main {
         }
 
         int editDistance = editDistanceWithScoringMatrix(input, vocabulary);
-        System.out.println(String.format("%d\ncorrectWord", editDistance));
+        System.out.println(String.format("%d\n%s", editDistance, correctWord));
     }
 
 
