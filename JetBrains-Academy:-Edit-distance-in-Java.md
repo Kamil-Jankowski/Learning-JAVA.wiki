@@ -124,7 +124,7 @@ public class Main {
 
 **Efficient memory consumption:**
 
-_It was mentioned that the algorithm for calculation of edit distance can be implemented more efficiently in term of memory consumption. Write a program that for two strings **s** and **t**, calculates **d<sub>E</sub>(s,t)** using **O(min(∣s∣,∣t∣))** memory._
+_It was mentioned that the algorithm for calculation of edit distance can be implemented more efficiently in term of memory consumption. Write a program that for two strings_ **s** _and_ **t**_, calculates_ **d<sub>E</sub>(s,t)** _using_ **O(min(∣s∣,∣t∣))** _memory._
 ```java
 
 ```
