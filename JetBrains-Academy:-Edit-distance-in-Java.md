@@ -29,7 +29,93 @@ n 5 6 7 1 0 1
 m 5 6 7 2 1 0
 ```
 ```java
+import java.util.*;
 
+public class Main {
+
+    private static final Map<Character, Integer> LETTERS_TO_INDEXES_MAP = createSortingKeys();
+    private static final int[][] SCORING_MATRIX = createScoringMatrix();
+    public static String correctWord = "";
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String input = scanner.nextLine();
+        int size = Integer.parseInt(scanner.nextLine());
+        String[] vocabulary = new String[size];
+        for (int i = 0; i < size; i++) {
+            vocabulary[i] = scanner.nextLine();
+        }
+
+        int editDistance = editDistanceWithScoringMatrix(input, vocabulary);
+        System.out.println(String.format("%d\ncorrectWord", editDistance));
+    }
+
+
+    private static int editDistanceWithScoringMatrix(String word, String[] database) {
+        int minDistance = Integer.MAX_VALUE;
+
+        for (String databaseElement : database) {
+            if (editDistance(word, databaseElement, SCORING_MATRIX) < minDistance) {
+                minDistance = editDistance(word, databaseElement, SCORING_MATRIX);
+                correctWord = databaseElement;
+            }
+
+        }
+        return minDistance;
+    }
+    
+    private static int editDistance(String s, String t, int[][] scoringMatrix) {
+        int rows = s.length() + 1;
+        int columns = t.length() + 1;
+        int[][] distance = new int[rows][columns];
+
+        for (int i = 0; i < s.length() + 1; i++) {      // fill in the rows for column 0
+            distance[i][0] = i;
+        }
+
+        for (int j = 0; j < t.length() + 1; j++) {      // fill in the columns for row 0
+            distance[0][j] = j;
+        }
+
+        for (int i = 1; i < s.length() + 1; i++) {
+            for (int j = 1; j < t.length() + 1; j++) {
+                int insertionCost = distance[i][j - 1] + 1;
+                int deletionCost = distance[i - 1][j] + 1;
+                int substitutionCost = distance[i - 1][j - 1] + matchScoringMatrix(s.charAt(i - 1), t.charAt(j - 1), scoringMatrix);
+                distance[i][j] = Math.min(Math.min(insertionCost, deletionCost), substitutionCost);
+            }
+        }
+
+        return distance[s.length()][t.length()];
+    }
+
+    private static int[][] createScoringMatrix() {
+        return new int[][] {{0, 1, 2, 5, 6, 7},
+                            {1, 0, 1, 5, 6, 7},
+                            {2, 1, 0, 5, 6, 7},
+                            {5, 6, 7, 0, 1, 2},
+                            {5, 6, 7, 1, 0, 1},
+                            {5, 6, 7, 2, 1, 0}};
+    }
+
+    private static int matchScoringMatrix(char a, char b, int[][] scoring) {
+        int indexOfThe1stLetterInScoringMatrix = LETTERS_TO_INDEXES_MAP.get(a);
+        int indexOfThe2ndLetterInScoringMatrix = LETTERS_TO_INDEXES_MAP.get(b);
+
+        return scoring[indexOfThe1stLetterInScoringMatrix][indexOfThe2ndLetterInScoringMatrix];
+    }
+
+    private static Map<Character, Integer> createSortingKeys() {
+        Map<Character, Integer> map = new HashMap<>();
+        map.put('a', 0);
+        map.put('s', 1);
+        map.put('d', 2);
+        map.put('b', 3);
+        map.put('n', 4);
+        map.put('m', 5);
+        return map;
+    }
+}
 ```
 ***
 
