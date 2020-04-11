@@ -81,7 +81,10 @@ public class Main {
             for (int j = 1; j < t.length() + 1; j++) {
                 int insertionCost = distance[i][j - 1] + 1;
                 int deletionCost = distance[i - 1][j] + 1;
-                int substitutionCost = distance[i - 1][j - 1] + matchScoringMatrix(s.charAt(i - 1), t.charAt(j - 1), scoringMatrix);
+                char a = s.charAt(i - 1);
+                char b = t.charAt(j - 1);
+                int substitutionCost = distance[i - 1][j - 1] + matchScoringMatrix(a, b, scoringMatrix);
+
                 distance[i][j] = Math.min(Math.min(insertionCost, deletionCost), substitutionCost);
             }
         }
