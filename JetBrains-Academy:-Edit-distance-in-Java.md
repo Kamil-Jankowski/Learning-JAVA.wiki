@@ -167,11 +167,51 @@ public class Main {
 ```
 ***
 
-**Task:**
+**Edit distance with insertions and deletions:**
 
+_Assume we are only allowed to use two operations to transform one string into the other: an insertion and a deletion. Write a program that calculates edit distance according to this limitation._
 
+Input: _two strings **s** and **t**._
+
+Output: _the minimum number of insertions and deletions required to transform **s** into **t**._
 ```java
+import java.util.*;
 
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String word1 = scanner.nextLine();
+        String word2 = scanner.nextLine();
+        
+        System.out.println(editDistance(word1, word2));    
+    }
+    
+    private static int match(char a, char b, int insertionCost, int deletionCost, int temp) {
+        return (a == b) ? temp : (Math.min(insertionCost, deletionCost)) + 1;
+    }
+    
+    public static int insertDeleteOnly(String s, String t) {
+        int[] row = new int[t.length() + 1];
+
+        for (int j = 0; j < t.length() + 1; j++) {      // fill in the row 0
+            row[j] = j;
+        }
+
+        for (int i = 1; i < s.length() + 1; i++) {
+            int temp = row[0];
+            row[0] = i;
+            for (int j = 1; j < row.length; j++) {
+                int insCost = row[j - 1] + 1;
+                int delCost = row[j] + 1;
+                int subCost = match(s.charAt(i - 1), t.charAt(j - 1), insCost, delCost, temp);
+                int minCost = Math.min(Math.min(insCost, delCost), subCost);
+                temp = row[j];
+                row[j] = minCost;
+            }
+        }
+        return row[t.length()];
+    }
+}
 ```
 ***
 
