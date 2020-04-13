@@ -126,7 +126,44 @@ public class Main {
 
 _It was mentioned that the algorithm for calculation of edit distance can be implemented more efficiently in term of memory consumption. Write a program that for two strings_ **s** _and_ **t**_, calculates_ **d<sub>E</sub>(s,t)** _using_ **O(min(∣s∣,∣t∣))** _memory._
 ```java
+import java.util.*;
 
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String word1 = scanner.nextLine();
+        String word2 = scanner.nextLine();
+        
+        System.out.println(editDistanceEfficiently(word1, word2));
+    }
+    
+    public static int match(char a, char b) {
+        return (a == b) ? 0 : 1;
+    }
+    
+    public static int editDistanceEfficiently(String s, String t) {
+        int[] row = new int[t.length() + 1];
+
+        for (int j = 0; j < t.length() + 1; j++) {      // fill in the row 0
+            row[j] = j;
+        }
+
+        for (int i = 1; i < s.length() + 1; i++) {
+            int temp = row[0];
+            for (int j = 1; j < row.length; j++) {
+                int insCost = row[j - 1] + 1;
+                int delCost = row[j] + 1;
+                int subCost = temp + match(s.charAt(i - 1), t.charAt(j - 1));
+                int minCost = Math.min(Math.min(insCost, delCost), subCost);
+                temp = row[j];
+                row[j] = minCost;
+            }
+            row[0] = i;
+        }
+
+        return row[t.length()];
+    }
+}
 ```
 ***
 
