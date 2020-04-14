@@ -183,7 +183,7 @@ public class Main {
         String word1 = scanner.nextLine();
         String word2 = scanner.nextLine();
         
-        System.out.println(editDistance(word1, word2));    
+        System.out.println(insertDeleteOnly(word1, word2));    
     }
     
     private static int match(char a, char b, int insertionCost, int deletionCost, int temp) {
@@ -213,12 +213,46 @@ public class Main {
     }
 }
 ```
-***
-
-**Task:**
-
-
+or
 ```java
+import java.util.*;
 
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String word1 = scanner.nextLine();
+        String word2 = scanner.nextLine();
+        
+        System.out.println(insertDeleteOnly(word1, word2));    
+    }
+    
+    public static int match(char a, char b) {
+        return (a == b) ? 0 : 2;    // returns 2, because it requires two operations: deletion + insertion
+    }
+    
+    public static int insertDeleteOnly(String s, String t) {
+        int[] row = new int[t.length() + 1];
+
+        for (int j = 0; j < t.length() + 1; j++) {      // fill in the row 0
+            row[j] = j;
+        }
+
+        for (int i = 1; i < s.length() + 1; i++) {
+            int temp = row[0];
+            row[0] = i;
+            for (int j = 1; j < row.length; j++) {
+                int insCost = row[j - 1] + 1;
+                int delCost = row[j] + 1;
+                int subCost = temp + match(s.charAt(i - 1), t.charAt(j - 1));
+                int minCost = Math.min(Math.min(insCost, delCost), subCost);
+                temp = row[j];
+                row[j] = minCost;
+            }
+
+        }
+
+        return row[t.length()];
+    }
+}
 ```
 ***
