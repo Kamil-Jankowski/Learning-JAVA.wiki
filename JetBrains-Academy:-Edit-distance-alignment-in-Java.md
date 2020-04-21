@@ -26,14 +26,14 @@ _In general case, a scoring function is a way to assign different costs to the e
 
 _Your task here is to write a program that finds an optimal alignment between two strings according to some scoring function._
 
-Input: _two strings **s** and **t**:_ ∣s∣,∣t∣ ≤ 100.
+Input: _two strings **s** and **t**:_ **∣s∣,∣t∣ ≤ 100**.
 
 Output: _the first line should contain the minimal cost of the edit operations transforming ss into tt. The following lines should contain an alignment between the strings._
 
-Use the following costs for the edit operations:
+_Use the following costs for the edit operations:_
 
-insertion/deletion: 2
-substitution: 3 (for equal symbols use 0)
+* _insertion/deletion: 2_
+* _substitution: 3 (for equal symbols use 0)_
 ```java
 import java.util.*;
 
