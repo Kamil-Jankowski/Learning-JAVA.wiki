@@ -121,9 +121,16 @@ class Alignment {
 ```
 ***
 
-**Task:**
+**An approximate matching:**
 
+_Sometimes when finding a substring in a string, we don't need to get an exact matching. In some cases, it is enough to find an approximate one. Your task here is to write a program that finds a substring in a string that is the most similar to another given string._
 
+Input: _two strings **s** and **t**:_ **0 < ∣s∣ ≤ ∣t∣ ≤ 1000**.
+
+Output: _the first line should contain a number **k**, such that **k** is the minimal cost of edit operations transforming **s** into a substring of **t** among all the substrings of **t**. The following lines should contain an alignment of **s** with the corresponding substring. If there are several possible alignments (substrings), print any of them. Use the following costs for the edit operations:_
+
+* _insertion/deletion: 3_
+* _substitution: 5 (for equal symbols use 0)_
 ```java
 
 ```
