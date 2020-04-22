@@ -228,11 +228,3 @@ class Approximation {
 }
 ```
 ***
-
-**Task:**
-
-
-```java
-
-```
-***
