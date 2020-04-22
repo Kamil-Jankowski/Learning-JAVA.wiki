@@ -132,7 +132,100 @@ Output: _the first line should contain a number **k**, such that **k** is the mi
 * _insertion/deletion: 3_
 * _substitution: 5 (for equal symbols use 0)_
 ```java
+import java.util.*;
 
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String s = scanner.nextLine();
+        String t = scanner.nextLine();
+        
+        Approximation approximation = Approximation.editDistanceAlignmentApprox(s, t);
+        
+        System.out.println(approximation.minDistance);
+        System.out.println(approximation.source);
+        System.out.println(approximation.target);
+    }
+}
+
+class Approximation {
+    public int minDistance;
+    public String source;
+    public String target;
+    public static int insOrDelCost = 3;
+    public static int substitutionCost = 5;
+
+    public Approximation(int editDistance, String source, String target) {
+        this.minDistance = editDistance;
+        this.source = source;
+        this.target = target;
+    }
+
+    public static int match(char a, char b) {
+        return (a == b) ? 0 : substitutionCost;
+    }
+
+    public static Approximation editDistanceAlignmentApprox(String s, String t) {
+        int[][] d = new int[s.length() + 1][t.length() + 1];
+        int minDistance = Integer.MAX_VALUE;
+        int minIndex = -1;
+
+        for (int i = 0; i < s.length() + 1; i++) {
+            d[i][0] = i * insOrDelCost;
+        }
+
+        for (int j = 0; j < t.length() + 1; j++) {
+            d[0][j] = 0;
+        }
+
+        for (int i = 1; i < s.length() + 1; i++) {
+            for (int j = 1; j < t.length() + 1; j++) {
+                int insCost = d[i][j - 1] + insOrDelCost;
+                int delCost = d[i - 1][j] + insOrDelCost;
+                int subCost = d[i - 1][j - 1] + match(s.charAt(i - 1), t.charAt(j - 1));
+                d[i][j] = Math.min(Math.min(insCost, delCost), subCost);
+            }
+        }
+
+        for (int i = 0; i < t.length() + 1; i++) {
+            if (d[s.length()][i] < minDistance) {
+                minDistance = d[s.length()][i];
+                minIndex = i;
+            }
+        }
+
+        return reconstructAlignment(d, s, t, minIndex);
+    }
+
+    private static Approximation reconstructAlignment(int[][] d, String s, String t, int minIndex) {
+        StringBuilder ssBuilder = new StringBuilder();
+        StringBuilder ttBuilder = new StringBuilder();
+        int i = s.length();
+        int j = minIndex;
+
+        while (i > 0) {
+            if (i > 0 && j > 0 && d[i][j] == d[i - 1][j - 1] + match(s.charAt(i - 1), t.charAt(j - 1))) {
+                ssBuilder.append(s.charAt(i - 1));
+                ttBuilder.append(t.charAt(j - 1));
+                i -= 1;
+                j -= 1;
+            } else if (j > 0 && d[i][j] == d[i][j - 1] + insOrDelCost) {
+                ssBuilder.append("-");
+                ttBuilder.append(t.charAt(j - 1));
+                j -= 1;
+            } else if (i > 0 && d[i][j] == d[i - 1][j] + insOrDelCost) {
+                ssBuilder.append(s.charAt(i - 1));
+                ttBuilder.append("-");
+                i -= 1;
+            }
+        }
+
+        String ss = ssBuilder.reverse().toString();
+        String tt = ttBuilder.reverse().toString();
+
+        return new Approximation(d[s.length()][minIndex], ss, tt);
+    }
+}
 ```
 ***
 
