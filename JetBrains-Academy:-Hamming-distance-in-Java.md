@@ -74,9 +74,15 @@ class Hamming {
 ```
 ***
 
-**Task:**
+**Finding a substring minimizing distance:**
 
+_Given two strings, a pattern and a text. Write a program that finds a substring which has the minimum Hamming distance with the pattern._
 
+Input:<br>
+_Two strings, a pattern and a text, each is on a separate line. The length of the text is guaranteed to be no less than the length of the pattern._
+
+Output:<br>
+_Two numbers: the first is the index of an occurrence of the pattern, the second is the Hamming distance between the pattern and a substring which starts from the found index. If there are several substrings with the minimum Hamming distance with the pattern, print the index of the first one._
 ```java
 
 ```
