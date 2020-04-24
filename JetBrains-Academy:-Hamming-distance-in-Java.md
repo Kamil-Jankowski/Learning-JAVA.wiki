@@ -152,14 +152,61 @@ _An integer **k>1** and a collection of **k** strings of equal length, each is o
 Output:<br>
 _A representative of a given collection of strings. If there are several representatives, print the one that has the least index (assuming that the first string has an index 1, the second string has an index 2 and so on)._
 ```java
+import java.util.*;
 
-```
-***
+public class Main {
+    public static void main(String[] args) {        
+        Scanner scanner = new Scanner(System.in);
+        int k = Integer.parseInt(scanner.nextLine());
+        String[] array = new String[k];
+        for (int i = 0; i < k; i++) {
+            array[i] = scanner.nextLine();
+        }
+        
+        Hamming hamming = Hamming.representative(array);
+        System.out.println(array[hamming.index]);
+    }
+}
 
-**Task:**
+class Hamming {
+    public int index = -1;
+    public int distance;
 
+    public Hamming(int index, int distance) {
+        this.index = index;
+        this.distance = distance;
+    }
 
-```java
+    public static int hammingDistance(String s, String t) {
+        int hammingDist = 0;
 
+        for (int i = 0; i < s.length(); i++) {
+            if (s.charAt(i) != t.charAt(i)) {
+                hammingDist += 1;
+            }
+        }
+
+        return hammingDist;
+    }
+
+    public static Hamming representative(String[] array) {
+        int index = -1;
+        int sumOfMinD = Integer.MAX_VALUE;
+
+        for (int i = 0; i < array.length; i++) {
+            int sum = 0;
+            for (String s : array) {
+                int hammingDistance = hammingDistance(array[i], s);
+                sum += hammingDistance;
+            }
+            if (sum < sumOfMinD) {
+                sumOfMinD = sum;
+                index = i;
+            }
+        }
+
+        return new Hamming(index, sumOfMinD);
+    }
+}
 ```
 ***
