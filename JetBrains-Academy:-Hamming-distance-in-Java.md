@@ -142,9 +142,15 @@ class Hamming {
 ```
 ***
 
-**Task:**
+**Finding a representative of strings:**
 
+_Consider a collection of strings of equal length. Let's call a string a representative if it has the minimum sum of Hamming distances with all other strings from the collection. Write a program that finds a representative for a collection of strings of equal length._
 
+Input:<br>
+_An integer **k>1** and a collection of **k** strings of equal length, each is on a separate line._
+
+Output:<br>
+_A representative of a given collection of strings. If there are several representatives, print the one that has the least index (assuming that the first string has an index 1, the second string has an index 2 and so on)._
 ```java
 
 ```
