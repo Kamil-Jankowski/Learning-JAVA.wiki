@@ -84,7 +84,61 @@ _Two strings, a pattern and a text, each is on a separate line. The length of th
 Output:<br>
 _Two numbers: the first is the index of an occurrence of the pattern, the second is the Hamming distance between the pattern and a substring which starts from the found index. If there are several substrings with the minimum Hamming distance with the pattern, print the index of the first one._
 ```java
+import java.util.*;
 
+public class Main {
+    public static void main(String[] args) {        
+        Scanner scanner = new Scanner(System.in);
+        String pattern = scanner.nextLine();
+        String text = scanner.nextLine();
+        
+        Hamming hamming = Hamming.substringHamming(pattern, text);
+        System.out.println(hamming.toString());
+    }
+}
+
+class Hamming {
+    public int index = -1;
+    public int distance;
+
+    public Hamming(int index, int distance) {
+        this.index = index;
+        this.distance = distance;
+    }
+
+    public static int hammingDistance(String s, String t) {
+        int hammingDist = 0;
+
+        for (int i = 0; i < s.length(); i++) {
+            if (s.charAt(i) != t.charAt(i)) {
+                hammingDist += 1;
+            }
+        }
+
+        return hammingDist;
+    }
+
+    public static Hamming substringHamming(String s, String t) {
+        int index = -1;
+        int minD = Integer.MAX_VALUE;
+        int l = s.length();
+
+        for (int i = 0; i <= t.length() - l; i++) {
+            int d = hammingDistance(s, t.substring(i, i + l));
+            if (d < minD) {
+                minD = d;
+                index = i;
+            }
+        }
+
+        return new Hamming(index, minD);
+    }
+
+    @Override
+    public String toString() {
+        return String.format("%d %d", index, distance);
+    }
+}
 ```
 ***
 
