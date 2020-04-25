@@ -117,17 +117,17 @@ class Substring {
 ```
 ***
 
-**Task:**
+**Non-overlapping occurrences:**
 
+_Let **i** and **j** are starting and ending indexes of a substring **s** in some string, **i′** and **j′** are starting and ending indexes of a substring **s′** in the same string. **s** and **s′** are called non-overlapping if **i≤j<i′≤j′**._
 
-```java
+_Given two strings, a pattern and a text. Write a program that finds all non-overlapping occurrences of the pattern in the text._
 
-```
-***
+Input: _two strings, a pattern and a text, each is on a separate line._
 
-**Task:**
+Output: _the first line should contain the number of non-overlapping occurrences of the pattern in the text. The second line should contain all indexes of such occurrences separated by space. For two overlapping substrings, consider as occurrence the one that has the least starting index. If there are no occurrences output only one line with 0._
 
-
+NB: _the empty string is a substring for any string (see the second test case)._
 ```java
 
 ```
