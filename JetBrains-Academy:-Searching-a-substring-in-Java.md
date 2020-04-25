@@ -129,6 +129,65 @@ Output: _the first line should contain the number of non-overlapping occurrences
 
 NB: _the empty string is a substring for any string (see the second test case)._
 ```java
+import java.util.*;
 
+public class Main {    
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String pattern = scanner.nextLine();
+        String text = scanner.nextLine();
+        Substring occurrences = Substring.findNonOverlappingOccurrences(pattern, text);
+        
+        System.out.println(occurrences.toString());
+    }
+}
+
+class Substring {
+    public String indexes;
+    public int count;
+
+    public Substring(int count, String indexes) {
+        this.count = count;
+        this.indexes = indexes;
+    }
+    
+    public static Substring findNonOverlappingOccurrences(String pattern, String text) {
+        int counter = 0;
+        StringBuilder indexesB = new StringBuilder();
+
+        if (text.length() < pattern.length()) {
+            return new Substring(counter, "");
+        }
+
+        if (pattern.length() == 0) {
+            return new Substring(1, "0");
+        }
+
+        for (int i = 0; i < text.length() - pattern.length() + 1; i++) {
+            boolean patternIsFound = true;
+
+            for (int j = 0; j < pattern.length(); j++) {
+                if (text.charAt(i + j) != pattern.charAt(j)) {
+                    patternIsFound = false;
+                    break;
+                }
+            }
+
+            if (patternIsFound) {
+                counter++;
+                indexesB.append(i).append(" ");
+                i += pattern.length() - 1;
+            }
+        }
+
+        String indexes = indexesB.toString().trim();
+        return new Substring(counter, indexes);
+    }
+
+    @Override
+    public String toString() {
+        return String.format("%d\n%s", count, indexes);
+    }
+}
 ```
 ***
