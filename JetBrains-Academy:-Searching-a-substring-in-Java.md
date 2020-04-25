@@ -45,9 +45,15 @@ class Substring {
 ```
 ***
 
-**Task:**
+**All occurrences:**
 
+_Given two strings, a pattern and a text. Write a program that counts the number of times the pattern occurs in the text and prints indexes of all occurrences._
 
+Input: _two strings, a pattern and a text, each is on a separate line._
+
+Output: _the first line should contain the number of times the pattern occurs in the text. The second line should contain all indexes of occurrences separated by space._
+
+Hint: _an empty string is a substring for any string. The second test sample shows the output format in case a pattern is an empty string._
 ```java
 
 ```
