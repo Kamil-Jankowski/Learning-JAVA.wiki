@@ -8,7 +8,7 @@ Input: _two strings, a pattern **p** and a text **t**._
 
 Output: _﻿the first line should contain the number of non-overlapping occurrences of the pattern in the text. The second line should contain the index of these occurrences separated by space._
 
-_For two overlapping substrings, consider as occurrence the one that has the least starting index. (it is supposed that a searching starts from the beginning of the text)._
+_For two overlapping substrings, consider as occurrence the one that has the least starting index (it is supposed that a searching starts from the beginning of the text)._
 ```java
 
 ```
