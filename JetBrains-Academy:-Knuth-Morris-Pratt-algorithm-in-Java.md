@@ -10,7 +10,65 @@ Output: _﻿the first line should contain the number of non-overlapping occurren
 
 _For two overlapping substrings, consider as occurrence the one that has the least starting index (it is supposed that a searching starts from the beginning of the text)._
 ```java
+import java.util.*;
 
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String pattern = scanner.nextLine();
+        String text = scanner.nextLine();
+        
+        List<Integer> kmpNonOverlap = KMP.kmpNonOverlapping(pattern, text);
+        System.out.println(kmpNonOverlap.size());
+        kmpNonOverlap.forEach(e -> System.out.print(e + " "));
+    }
+}
+
+class KMP {
+    public static int[] prefixFunction(String str) {
+        int[] prefixFunc = new int[str.length()];
+
+        for (int i = 1; i < str.length(); i++) {
+            int j = prefixFunc[i - 1];
+
+            while (j > 0 && str.charAt(i) != str.charAt(j)) {
+                j = prefixFunc[j - 1];
+            }
+
+            if (str.charAt(i) == str.charAt(j)) {
+                j += 1;
+            }
+
+            prefixFunc[i] = j;
+        }
+
+        return prefixFunc;
+    }
+    
+    public static List<Integer> kmpNonOverlapping(String pattern, String text) {
+        int[] prefixFunc = prefixFunction(pattern);
+        ArrayList<Integer> occurrences = new ArrayList<>();
+        int j = 0;
+
+        for (int i = 0; i < text.length(); i++) {
+
+            while (j > 0 && text.charAt(i) != pattern.charAt(j)) {
+                j = prefixFunc[j - 1];
+            }
+
+            if (text.charAt(i) == pattern.charAt(j)) {
+                j += 1;
+            }
+
+            if (j == pattern.length()) {
+                occurrences.add(i - j + 1);
+                j = prefixFunc[0];    // modified not to take into account any previous matches
+            }
+        }
+
+        return occurrences;
+    }
+}
 ```
 ***
 
