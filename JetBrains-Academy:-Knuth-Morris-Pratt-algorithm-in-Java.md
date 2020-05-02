@@ -159,11 +159,3 @@ Output: _the number of occurrences of the pattern in the text._
 
 ```
 ***
-
-**Task:**
-
-
-```java
-
-```
-***
