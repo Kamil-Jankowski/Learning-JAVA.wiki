@@ -148,9 +148,13 @@ class KMP {
 ```
 ***
 
-**Task:**
+**Finding substrings in a matrix:**
 
+_Given two matrices: a pattern pp and a text **t**. Write a program that counts the number of occurrences of **p** in **t**._
 
+Input: _the first line contains two numbers **x** and **y** — the number of rows and columns in a pattern. Each of the next **x** lines contains a string of length **y**. The following lines contain a text in the same format. It is guaranteed that the sizes of rows and columns both for the pattern and for the text are not equal to zero._
+
+Output: _the number of occurrences of the pattern in the text._
 ```java
 
 ```
