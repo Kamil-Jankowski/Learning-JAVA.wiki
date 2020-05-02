@@ -72,11 +72,79 @@ class KMP {
 ```
 ***
 
-**Task:**
+**Number of distinct substrings in a string:**
 
+_Given a string **s**. Write a program that counts the number of distinct substrings contained in **s**._
 
+NB: _Remember about the empty string._
+
+Hint: _Suppose we already know the number of distinct substrings for **s[(i+1):∣s∣]**. Now let's add a symbol **s[i]** to the beginning of this substring. Thus, we add **s[i:|s|]** new substrings. But how many of them did not appear before?_
 ```java
+import java.util.*;
 
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String text = scanner.nextLine();
+        int numberOfDistinctSubstrings = KMP.kmpDistinct(text);
+        System.out.println(numberOfDistinctSubstrings);
+    }
+}
+
+class KMP {
+    public static int[] prefixFunction(String str) {
+        int[] prefixFunc = new int[str.length()];
+
+        for (int i = 1; i < str.length(); i++) {
+            int j = prefixFunc[i - 1];
+
+            while (j > 0 && str.charAt(i) != str.charAt(j)) {
+                j = prefixFunc[j - 1];
+            }
+
+            if (str.charAt(i) == str.charAt(j)) {
+                j += 1;
+            }
+
+            prefixFunc[i] = j;
+        }
+
+        return prefixFunc;
+    }
+ 
+    public static int kmpDistinct(String text) {
+        int occurrences = 1;
+
+        if (text.length() >= 1) occurrences = 2;
+
+        for (int i = 1; i < text.length(); i++) {
+            String s = text.substring(0, i);
+            
+            String t = text.substring(0, i + 1);
+            StringBuilder st = new StringBuilder(t);
+            String reversed = st.reverse().toString();
+            
+            int[] prefixFunc = prefixFunction(reversed);
+            int maxP = maxPrefix(prefixFunc);
+            
+            int newDistinctSubstrings = s.length() + 1 - maxP;
+            
+            occurrences += newDistinctSubstrings;
+        }
+        return occurrences;
+    }
+
+    private static int maxPrefix(int[] prefixFunc) {
+        int max = Integer.MIN_VALUE;
+        
+        for (int number : prefixFunc) {
+            if (number > max) {
+                max = number;
+            }
+        }
+        return max;
+    }
+}
 ```
 ***
 
