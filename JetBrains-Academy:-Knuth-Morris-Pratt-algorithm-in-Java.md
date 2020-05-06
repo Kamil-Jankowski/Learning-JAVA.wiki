@@ -156,6 +156,6 @@ Input: _the first line contains two numbers **x** and **y** — the number of ro
 
 Output: _the number of occurrences of the pattern in the text._
 ```java
-
+TBD
 ```
 ***
