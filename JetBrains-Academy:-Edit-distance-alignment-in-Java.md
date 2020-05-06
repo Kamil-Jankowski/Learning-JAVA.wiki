@@ -1,21 +1,5 @@
 ## JetBrains Academy: Edit distance alignment in Java
 
-**Multiple sequence alignment:**
-
-_For now, we considered the algorithm that allows finding an alignment only for two strings. But the algorithm can be extended for finding an alignment for a bigger number of sequences. Your task here is to implement an algorithm that builds an optimal alignment for three strings._
-
-Input: _three strings **s**, **t** and_ **u**. (|s|, |t|, |u| ≤ 20)
-
-Output: _an optimal alignment for the strings. Use the following costs for the edit operations:_
-* _insertion/deletion: 2_
-* _substitution: 1 (for equal symbols use 0)_
-
-NB: _An alignment for three strings contains three symbols in each column. The cost of each column depends on how many different symbols are in a column. For example, if there are three different letters in a column, the cost of such a column is 3, since all of three possible pairs of letters cost 1. If there are two gap symbol and a letter in a column, the cost of such a column is 4, since each of the gap symbols with a letter costs 2, and the gaps symbols itself are considered to be equal._
-```java
-
-```
-***
-
 **Finding an alignment using a scoring function:**
 
 _When calculating the edit distance for two strings **s** and **t**, we try to find the minimum number of operations that transform **s** into **t**. The same problem can be considered in another way. We may assign a cost to each operation and say that we want to find the sequence of operations transforming **s** into **t** having the minimal cost._
@@ -226,5 +210,21 @@ class Approximation {
         return new Approximation(d[s.length()][minIndex], ss, tt);
     }
 }
+```
+***
+
+**Multiple sequence alignment:**
+
+_For now, we considered the algorithm that allows finding an alignment only for two strings. But the algorithm can be extended for finding an alignment for a bigger number of sequences. Your task here is to implement an algorithm that builds an optimal alignment for three strings._
+
+Input: _three strings **s**, **t** and_ **u**. (|s|, |t|, |u| ≤ 20)
+
+Output: _an optimal alignment for the strings. Use the following costs for the edit operations:_
+* _insertion/deletion: 2_
+* _substitution: 1 (for equal symbols use 0)_
+
+NB: _An alignment for three strings contains three symbols in each column. The cost of each column depends on how many different symbols are in a column. For example, if there are three different letters in a column, the cost of such a column is 3, since all of three possible pairs of letters cost 1. If there are two gap symbol and a letter in a column, the cost of such a column is 4, since each of the gap symbols with a letter costs 2, and the gaps symbols itself are considered to be equal._
+```java
+TBD
 ```
 ***
