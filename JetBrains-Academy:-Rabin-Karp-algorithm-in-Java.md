@@ -50,9 +50,15 @@ class RabinKarpClass {
 ```
 ***
 
-**Task:**
+**The number of equal substring pairs:**
 
+_Given a string **s** and a set of pairs, where each element represents the starting and the ending position of a substring of **s**. Write a program that counts the number of pairs of equal substrings._
 
+Input: _the first line contains a string **s**. The second line contains an integer **t**. Each of the following **t** lines contains 4 integers **i**, **j**, **k**, and **n** separated by space, such that **0 ≤ i < j ≤ ∣s∣**, **0 ≤ k < n ≤ ∣s∣**._
+
+Output: _the number of pairs, such that **s[i:j]** is equal to **s[k:n]**._
+
+_In this problem for a polynomial hash with constants **a = 53** and **m = 10<sup>9</sup> + 9**. It is guaranteed that if hash values for two substrings are equal, then the strings are equal as well._
 ```java
 
 ```
