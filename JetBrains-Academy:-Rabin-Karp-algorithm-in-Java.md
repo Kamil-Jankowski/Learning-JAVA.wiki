@@ -60,7 +60,63 @@ Output: _the number of pairs, such that **s[i:j]** is equal to **s[k:n]**._
 
 _In this problem for a polynomial hash with constants **a = 53** and **m = 10<sup>9</sup> + 9**. It is guaranteed that if hash values for two substrings are equal, then the strings are equal as well._
 ```java
+import java.io.*;
+import java.util.*;
 
+public class Main {
+
+    public static void main(String[] args) {
+        String text;
+        int lines;
+        int counter = 0;
+
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(System.in))) {
+            text = reader.readLine();
+            lines = Integer.parseInt(reader.readLine());
+
+            for (int i = 0; i < lines; i++) {
+                int[] line = Arrays.stream(reader.readLine().split("\\s+")).mapToInt(Integer::parseInt).toArray();
+
+                String substring_ij = text.substring(line[0], line[1]);
+                String substring_kn = text.substring(line[2], line[3]);
+                long hash_ij = hash(substring_ij);
+                long hash_kn = hash(substring_kn);
+
+                if (hash_ij == hash_kn) {
+                    counter ++;
+                }
+            }
+
+            System.out.println(counter);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}
+
+class RabinKarpClass {
+    public static long charToLong(char ch) {
+        return (long) (ch - 'A' + 1);            // ch - 65 + 1
+    }
+
+    public static long hash(String s) {
+        int a = 53;
+        long m = 1_000_000_000 + 9;
+
+        long hash = 0;
+        long pow = 1;
+
+        for (int i = 0; i < s.length(); i++) {
+            hash += charToLong(s.charAt(i)) * pow;
+            hash %= m;
+
+            if (i != s.length() - 1) {
+                pow = pow * a % m;
+            }
+        }
+        return hash;
+    }
+}
 ```
 ***
 
