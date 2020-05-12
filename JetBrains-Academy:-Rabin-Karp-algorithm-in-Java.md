@@ -120,9 +120,117 @@ class RabinKarpClass {
 ```
 ***
 
-**Task:**
+**A substring of the maximal length:**
 
+_Given a string **s**. Write a program that finds a substring of the maximal length that appears in **s** at least twice._
+```java
+import java.io.*;
 
+public class Main {
+    public static void main(String[] args) {
+        String text;
+
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(System.in))) {
+            text = reader.readLine();
+
+            int longestRepeatedSubstring = RabinKarpClass.longestRepeatedSubstring(text);
+
+            System.out.println(longestRepeatedSubstring);
+            
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}
+
+class RabinKarpClass {
+    
+    public static int longestRepeatedSubstring(String text) {
+        int length = text.length();
+        String[] suffixes = new String[length];
+
+        for (int i = 0; i < length; i++) {
+            suffixes[i] = text.substring(i);
+        }
+
+        MergeSort.sortString(suffixes, 0, length);
+
+        String lrs = "";
+
+        for (int i = 0; i < length - 1; i++) {
+            String common = longestCommonPrefix(suffixes[i], suffixes[i + 1]);
+            if (common.length() > lrs.length()) {
+                lrs = common;
+            }
+        }
+        return lrs.length();
+    }
+
+    public static String longestCommonPrefix(String s, String t) {
+        int n = Math.min(s.length(), t.length());
+        for (int i = 0; i < n; i++) {
+            if (s.charAt(i) != t.charAt(i)) {
+                return s.substring(0, i);
+            }
+        }
+        return s.substring(0, n);
+    }
+}
+
+class MergeSort {
+    
+    public static void sortString(String[] array, int leftIncl, int rightExcl) {
+        // the base case: if subarray contains <= 1 items, stop dividing because it's sorted
+        if (rightExcl <= leftIncl + 1) {
+            return;
+        }
+
+        /* divide: calculate the index of the middle element */
+        int middle = leftIncl + (rightExcl - leftIncl) / 2;
+
+        sortString(array, leftIncl, middle);  // conquer: sort the left subarray
+        sortString(array, middle, rightExcl); // conquer: sort the right subarray
+
+        /* combine: merge both sorted subarrays into sorted one */
+        combine(array, leftIncl, middle, rightExcl);
+    }
+
+    private static void combine(String[] array, int left, int middle, int right) {
+        int i = left;   // index for the left subarray
+        int j = middle; // index for the right subarray
+        int k = 0;      // index for the temp subarray
+
+        String[] temp = new String[right - left]; // temporary array for merging
+
+        /* get the next lesser element from one of two subarrays
+        and then insert it in the array until one of the subarrays is empty */
+        while (i < middle && j < right) {
+            if (array[i].compareTo(array[j]) > 0) {
+                temp[k] = array[j];
+                j++;
+            } else {
+                temp[k] = array[i];
+                i++;
+            }
+            k++;
+        }
+
+        /* insert all the remaining elements of the left subarray in the array */
+        for (;i < middle; i++, k++) {
+            temp[k] = array[i];
+        }
+
+        /* insert all the remaining elements of the right subarray in the array */
+        for (;j < right; j++, k++) {
+            temp[k] = array[j];
+        }
+
+        /* effective copying elements from temp to array */
+        System.arraycopy(temp, 0, array, left, temp.length);
+    }
+}
+```
+or
 ```java
 
 ```
