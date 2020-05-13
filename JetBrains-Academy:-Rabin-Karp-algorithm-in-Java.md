@@ -232,11 +232,121 @@ class MergeSort {
 ```
 or
 ```java
+import java.io.*;
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        String text;
+
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(System.in))) {
+            text = reader.readLine();
+
+            int longestRepeatedSubstring = RabinKarpClass.longestRepeatedSubstringHashed(text);
+
+            System.out.println(longestRepeatedSubstring);
+            
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}
+
+class RabinKarpClass {
+    
+    private static long charToLong(char ch) {
+        return (long)(ch - 'A' + 1);    // ch - 65 + 1
+    }
+    
+    private static long hash(String s) {
+        int a = 53;
+        long m = 1_000_000_000 + 9;
+
+        long hash = 0;
+        long pow = 1;
+
+        for (int i = 0; i < s.length(); i++) {
+            hash += charToLong(s.charAt(i)) * pow;
+            hash %= m;
+
+            if (i != s.length() - 1) {
+                pow = pow * a % m;
+            }
+        }
+        return hash;
+    }
+
+    private static long hash2(String s) {
+        int a = 97;
+        long m = 1_000_000_000 + 9;
+
+        long hash = 0;
+        long pow = 1;
+
+        for (int i = 0; i < s.length(); i++) {
+            hash += charToLong(s.charAt(i)) * pow;
+            hash %= m;
+
+            if (i != s.length() - 1) {
+                pow = pow * a % m;
+            }
+        }
+        return hash;
+    }
+    
+    static int longestRepeatedSubstringHashed(String text) {
+        int lrsLength = 0;
+        boolean matchFound = false;
+        // binary search of number from 1 to text.length() which will be the length of the longest substring
+        int left = 0;
+        int right = text.length() - 1;
+
+        while (left <= right) {
+            int mid = left + (right - left) / 2;
+            Map<Long, List<Long>> doubleHashed = new HashMap<>();
+            // hashing values of substrings of length currently being checked, placing them inside the HashMap,
+            for (int i = 0; i <= text.length() - mid; i++) {
+                String substring = text.substring(i, i + mid);
+                long key = hash(substring);
+                long value = hash2(substring);
+
+                if (doubleHashed.containsKey(key)){
+                    // if match is found ie. object is already in the Map save it to lrs and its length to lrsLength
+                    if (doubleHashed.get(key).contains(value)) {
+                        //match found
+                        lrsLength = mid;
+                        matchFound = true;
+                        break;
+                    } else {
+                        doubleHashed.get(key).add(value);
+                        matchFound = false;
+                    }
+                } else {
+                    List<Long> temp = new ArrayList<>();
+                    temp.add(value);
+                    doubleHashed.put(key, temp);
+                    matchFound = false;
+                }
+            }
+
+            if (matchFound) {
+                left = mid + 1;
+            } else {
+                right = mid - 1;
+            }
+        }
+
+        return lrsLength;
+    }
+}
+```
+or
+```java
 
 ```
 ***
 
-**Task:**
+**Calculating a substring hash:**
 
 
 ```java
