@@ -124,9 +124,9 @@ class RabinKarpClass {
 
 _Given a string **s** and an integer **k**. Write a program that checks whether there is a substring of length **k** that appears in **s** at least twice._
 
-Input: _the first line contains a string **s** such that **∣s∣ ≤ 6⋅10<sup>6</sup>**. The second line contains an integer **k ≤ 500**.
+Input: _the first line contains a string **s** such that **∣s∣ ≤ 6⋅10<sup>6</sup>**. The second line contains an integer **k ≤ 500**._
 
-Output: if **s** contains a substring of length **k** repeating at least twice, print this substring. Otherwise, output "does not contain".
+Output: _if **s** contains a substring of length **k** repeating at least twice, print this substring. Otherwise, output "does not contain"._
 ```java
 import java.io.*;
 import java.util.*;
