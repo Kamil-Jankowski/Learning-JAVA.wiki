@@ -120,6 +120,112 @@ class RabinKarpClass {
 ```
 ***
 
+**Repetitive Substring:**
+
+_Given a string **s** and an integer **k**. Write a program that checks whether there is a substring of length **k** that appears in **s** at least twice._
+
+Input: _the first line contains a string **s** such that **∣s∣ ≤ 6⋅10<sup>6</sup>**. The second line contains an integer **k ≤ 500**.
+
+Output: if **s** contains a substring of length **k** repeating at least twice, print this substring. Otherwise, output "does not contain".
+```java
+import java.io.*;
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+        String answer;
+        String text;
+        int k;
+
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(System.in))) {
+            text = reader.readLine();
+            k = Integer.parseInt(reader.readLine());
+            
+            answer = RabinKarpClass.repetitiveSubstring(text, k);
+            System.out.println(answer);
+            
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}
+
+class RabinKarpClass {
+    private static final int A = 53;
+    private static final int B = 97;
+    private static final long M = 1_000_000_000 + 9;
+    
+    private static long charToLong(char ch) {
+        return (long) (ch - 'A' + 1);    // ch - 65 + 1
+    }
+    
+    public static String repetitiveSubstring(String text, int length) {
+        final String defaultAnswer = "does not contain";
+        long currSubstrHashA = 0;
+        long currSubstrHashB = 0;
+        long powA = 1;
+        long powB = 1;
+        String repetitive = "";
+        boolean matchFound = false;
+        Map<Long, List<Long>> substrings = new HashMap<>();
+
+
+        // hash the first substring from text of length "length"
+        for (int i = 0; i < length; i++) {
+            char currentCharacter = text.charAt(text.length() - length + i);
+
+            // first hash
+            currSubstrHashA += charToLong(currentCharacter) * powA;
+            currSubstrHashA %= M;
+
+            if (i != length - 1) {
+                powA = powA * A % M;
+            }
+
+            // doubled hash
+            currSubstrHashB += charToLong(currentCharacter) * powB;
+            currSubstrHashB %= M;
+
+            if (i != length - 1) {
+                powB = powB * B % M;
+            }
+        }
+        substrings.put(currSubstrHashA, new ArrayList<>());
+        substrings.get(currSubstrHashA).add(currSubstrHashB);
+
+        for (int i = text.length(); i >= length; i--) {
+            if (i > length) {
+                // using rolling hash, compare and add next hashes to Map if no match
+                currSubstrHashA = (currSubstrHashA - charToLong(text.charAt(i - 1)) * powA % M + M) * A % M;
+                currSubstrHashA = (currSubstrHashA + charToLong(text.charAt(i - length - 1))) % M;
+
+                currSubstrHashB = (currSubstrHashB - charToLong(text.charAt(i - 1)) * powB % M + M) * B % M;
+                currSubstrHashB = (currSubstrHashB + charToLong(text.charAt(i - length - 1))) % M;
+
+                if (substrings.containsKey(currSubstrHashA)) {
+                    // when match is found, save substring into variable
+                    if (substrings.get(currSubstrHashA).contains(currSubstrHashB)) {
+                        matchFound = true;
+                        repetitive = text.substring(i - length - 1, i - 1);
+                        break;
+                    } else {
+                        matchFound = false;
+                        substrings.get(currSubstrHashA).add(currSubstrHashB);
+                    }
+                } else {
+                    matchFound = false;
+                    substrings.put(currSubstrHashA, new ArrayList<>());
+                    substrings.get(currSubstrHashA).add(currSubstrHashB);
+                }
+            }
+        }
+
+        return matchFound ? repetitive : defaultAnswer;
+    } 
+}
+```
+***
+
 **A substring of the maximal length:**
 
 _Given a string **s**. Write a program that finds a substring of the maximal length that appears in **s** at least twice._
