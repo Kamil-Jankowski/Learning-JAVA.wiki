@@ -388,11 +388,135 @@ or
 
 **Calculating a substring hash:**
 
+_The polynomial hash function has the following property: if we know hash values for all prefixes of some string, we can find a hash value for any substring of this string in O(1)O(1). In other words, if we precalculate hashes for prefixes of some string only once, we will get a fast way to compute a hash for arbitrary substrings of this string. Let's now learn the details of how the approach works._
 
+_Consider a string **s = s<sub>0</sub>s<sub>1</sub>...s<sub>n-1</sub>**. A polynomial hash for a substring **s[i : j]** can be calculated as follows:_
+
+h_P(s[i : j]) = \left(s_i \cdot a^0 + s_{i + 1} \cdot a^1 + ... + s_{j-1} \cdot a^{j - i - 1} \right) \ mod \ m.
+h 
+P
+​	
+ (s[i:j])=(s 
+i
+​	
+ ⋅a 
+0
+  +s 
+i+1
+​	
+ ⋅a 
+1
+ +...+s 
+j−1
+​	
+ ⋅a 
+j−i−1
+ ) mod m.
+If we multiply the expression by a^ia 
+i
+ , we will get the following:
+
+h_P(s[i : j]) \cdot a^{i} = \left(s_i \cdot a^i + s_{i + 1} \cdot a^{i+1} + ... + s_{j-1} \cdot a^{j - 1} \right) \ mod \ m = \left(\sum_{k=i}^{j-1} s_k \cdot a^{k} \right) \ mod \ m.
+h 
+P
+​	
+ (s[i:j])⋅a 
+i
+  =(s 
+i
+​	
+ ⋅a 
+i
+  +s 
+i+1
+​	
+ ⋅a 
+i+1
+  + ...+s 
+j−1
+​	
+ ⋅a 
+j−1
+ ) mod m=( 
+k=i
+∑
+j−1
+​	
+ s 
+k
+​	
+ ⋅a 
+k
+ ) mod m.
+
+_The last sum can be rewritten as a difference of two sums, each being a polynomial hash for a prefix of **s**:_
+
+h_P(s[i : j]) \cdot a^{i} = \left(\sum_{k=i}^{j-1} s_k \cdot a^{k} \right) \ mod \ m = \left(\left(\sum_{k=0}^{j-1} s_k \cdot a^{k} \right) - \left(\sum_{k=0}^{i-1} s_k \cdot a^{k} \right) \right) \ mod \ m.
+h 
+P
+​	
+ (s[i:j])⋅a 
+i
+ = ( 
+k=i
+∑
+j−1
+​	
+ s 
+k
+​	
+ ⋅a 
+k
+ ) mod m=(( 
+k=0
+∑
+j−1
+​	
+ s 
+k
+​	
+ ⋅a 
+k
+ )−( 
+k=0
+∑
+i−1
+​	
+ s 
+k
+​	
+ ⋅a 
+k
+ )) mod m.
+
+_Using the slice notation, the expression above can be written as follows:_
+
+h_P(s[i : j]) \cdot a^{i} = \left(h_P(s[0:j]) - h_P(s[0:i])\right) \ mod \ m.
+h 
+P
+​	
+ (s[i:j])⋅a 
+i
+ =(h 
+P
+​	
+ (s[0:j])−h 
+P
+​	
+ (s[0:i])) mod m.
+
+_This formula gives us an explicit way to calculate a hash value for any substring of **s** in **O(1)** given that hashes for all prefixes are precalculated._
+
+_In this task, you need to apply the described approach to calculate hash values for given substrings of some string. One thing to keep in mind here is that we got hash value multiplied by **a<sup>i</sup>**. Thus, to get the hash value itself, we need to perform a modulo division by **a<sup>i</sup>**. For the sake of simplicity, we will avoid this step here and ask you to calculate hash values with this additional multiplier._
+
+Input: _the first line contains a string **s**. The second one contains an integer **k**. Each of the following **k** lines contains a pair of indexes **i** and **j** separated by space, such that **0 ≤ i < j ≤ ∣s∣**._
+
+Output: _the first line should contain hash values for all prefixes of **s**. The second line should contain **k** integers, each equal to **h<sub>P</sub>(s[i : j]) ⋅ a<sup>i</sup>**  for the given in the input indexes **i** and **j**. Note that all hash values have to be non-negative._
+
+_In this problem, you are expected to use a polynomial hash with the following parameters: **a = 53** and **m = 10<sup>9</sup>+9**._
 ```java
 
 ```
-***
 ***
 
 **The number of equal substring pairs:**
