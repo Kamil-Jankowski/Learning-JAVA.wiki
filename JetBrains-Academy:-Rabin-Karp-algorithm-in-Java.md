@@ -392,118 +392,19 @@ _The polynomial hash function has the following property: if we know hash values
 
 _Consider a string **s = s<sub>0</sub>s<sub>1</sub>...s<sub>n-1</sub>**. A polynomial hash for a substring **s[i : j]** can be calculated as follows:_
 
-h_P(s[i : j]) = \left(s_i \cdot a^0 + s_{i + 1} \cdot a^1 + ... + s_{j-1} \cdot a^{j - i - 1} \right) \ mod \ m.
-h 
-P
-​	
- (s[i:j])=(s 
-i
-​	
- ⋅a 
-0
-  +s 
-i+1
-​	
- ⋅a 
-1
- +...+s 
-j−1
-​	
- ⋅a 
-j−i−1
- ) mod m.
-If we multiply the expression by a^ia 
-i
- , we will get the following:
+**h<sub>P</sub>(s[i : j]) = (s<sub>i</sub> ⋅ a<sup>0</sup> + s<sub>i+1</sub> ⋅ a<sup>1</sup> + ... + s<sub>j−1</sub> ⋅ a<sup>j−i−1</sup>) mod m**
 
-h_P(s[i : j]) \cdot a^{i} = \left(s_i \cdot a^i + s_{i + 1} \cdot a^{i+1} + ... + s_{j-1} \cdot a^{j - 1} \right) \ mod \ m = \left(\sum_{k=i}^{j-1} s_k \cdot a^{k} \right) \ mod \ m.
-h 
-P
-​	
- (s[i:j])⋅a 
-i
-  =(s 
-i
-​	
- ⋅a 
-i
-  +s 
-i+1
-​	
- ⋅a 
-i+1
-  + ...+s 
-j−1
-​	
- ⋅a 
-j−1
- ) mod m=( 
-k=i
-∑
-j−1
-​	
- s 
-k
-​	
- ⋅a 
-k
- ) mod m.
+_If we multiply the expression by **a<sup>i</sup>**, we will get the following:_
+
+**h<sub>P</sub>(s[i : j]) ⋅ a<sup>i</sup> = (s<sub>i</sub> ⋅ a<sup>i</sup> + s<sub>i+1</sub> ⋅ a<sup>i+1</sup> + ... + s<sub>j−1</sub> ⋅ a<sup>j−1</sup>) mod m = (∑<k=i, k=j-1> s<sub>k</sub> ⋅ a<sup>k</sup>) mod m**
 
 _The last sum can be rewritten as a difference of two sums, each being a polynomial hash for a prefix of **s**:_
 
-h_P(s[i : j]) \cdot a^{i} = \left(\sum_{k=i}^{j-1} s_k \cdot a^{k} \right) \ mod \ m = \left(\left(\sum_{k=0}^{j-1} s_k \cdot a^{k} \right) - \left(\sum_{k=0}^{i-1} s_k \cdot a^{k} \right) \right) \ mod \ m.
-h 
-P
-​	
- (s[i:j])⋅a 
-i
- = ( 
-k=i
-∑
-j−1
-​	
- s 
-k
-​	
- ⋅a 
-k
- ) mod m=(( 
-k=0
-∑
-j−1
-​	
- s 
-k
-​	
- ⋅a 
-k
- )−( 
-k=0
-∑
-i−1
-​	
- s 
-k
-​	
- ⋅a 
-k
- )) mod m.
+**h<sub>P</sub>(s[i : j]) ⋅ a<sup>i</sup> = (∑<k=i, k=j-1> s<sub>k</sub> ⋅ a<sup>k</sup>) mod m = ((∑<k=0, k=j-1> s<sub>k</sub> ⋅ a<sup>k</sup>) - (∑<k=0, k=i-1> s<sub>k</sub> ⋅ a<sup>k</sup>)) mod m**
 
 _Using the slice notation, the expression above can be written as follows:_
 
-h_P(s[i : j]) \cdot a^{i} = \left(h_P(s[0:j]) - h_P(s[0:i])\right) \ mod \ m.
-h 
-P
-​	
- (s[i:j])⋅a 
-i
- =(h 
-P
-​	
- (s[0:j])−h 
-P
-​	
- (s[0:i])) mod m.
+**h<sub>P</sub>(s[i : j]) ⋅ a<sup>i</sup> = h<sub>P</sub>(s[0 : j]) - h<sub>P</sub>(s[0 : i]) mod m**
 
 _This formula gives us an explicit way to calculate a hash value for any substring of **s** in **O(1)** given that hashes for all prefixes are precalculated._
 
