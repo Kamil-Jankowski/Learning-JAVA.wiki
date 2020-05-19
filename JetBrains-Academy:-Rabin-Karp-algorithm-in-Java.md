@@ -416,7 +416,78 @@ Output: _the first line should contain hash values for all prefixes of **s**. Th
 
 _In this problem, you are expected to use a polynomial hash with the following parameters: **a = 53** and **m = 10<sup>9</sup>+9**._
 ```java
+import java.io.*;
+import java.util.*;
+import java.util.stream.Collectors;
 
+public class Main {
+
+    public static void main(String[] args) {
+        String text;
+        int lines;
+
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(System.in))) {
+            text = reader.readLine();
+            lines = Integer.parseInt(reader.readLine());
+
+            List<Long> hashValues = RabinKarpClass.substringHash(text);
+            List<Long> substringHashes = new ArrayList<>();
+
+            for (int k = 0; k < lines; k++) {
+                int[] line = Arrays.stream(reader.readLine().split("\\s+")).mapToInt(Integer::parseInt).toArray();
+                int i = line[0];
+                int j = line[1];
+
+                long hash = RabinKarpClass.indexedSubstringHash(hashValues, i, j);
+                substringHashes.add(hash);
+            }
+
+            String hashes = hashValues.stream().map(String::valueOf).skip(1).collect(Collectors.joining(" "));
+            String substrings = substringHashes.stream().map(String::valueOf).collect(Collectors.joining(" "));
+            System.out.println(hashes);
+            System.out.println(substrings);
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+    }
+}
+
+class RabinKarpClass {
+    // parameters for calculating hash values
+    private static int a = 53;
+    private static long m = 1_000_000_000 + 9;
+    
+    private static long charToLong(char ch) {
+        return (long) (ch - 'A' + 1);    // ch - 65 + 1
+    }
+    
+    public static List<Long> substringHash(String s) {
+        List<Long> substringHashValues = new ArrayList<>();
+        substringHashValues.add(0L);    // empty string hash value
+
+        long substringHash = 0;
+        long pow = 1;
+
+        // 1. Calculating hash values for all prefixes of String s
+        for (int i = 0; i < s.length(); i++) {
+            substringHash += charToLong(s.charAt(i)) * pow;
+            substringHash %= m;
+
+            if (i != s.length() - 1) {
+                pow = pow * a % m;
+            }
+            substringHashValues.add(substringHash);
+        }
+
+        return substringHashValues;
+    }
+
+    public static long indexedSubstringHash(List<Long> hashValues, int i, int j) {
+        return (hashValues.get(j) - hashValues.get(i) + m) % m;
+    }
+}
 ```
 ***
 
