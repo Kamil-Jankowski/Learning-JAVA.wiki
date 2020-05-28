@@ -139,7 +139,7 @@ public class Main {
 
 _Let's sum up and put all the implementation details together. The task is to use the described hash table to implement a simple phone book._
 
-Input: _the first line contains an integer nn, the number of queries. Each of the next nn lines contains a query in one of the following formats:_
+Input: _the first line contains an integer **n**, the number of queries. Each of the next **n** lines contains a query in one of the following formats:_
 
 * _`put` id number — put an entry (id, number) to a table;_
 * _`get` id — get a phone number with a specified id;_
