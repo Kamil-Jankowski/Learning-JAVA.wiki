@@ -1,0 +1,160 @@
+## JetBrains Academy: Hash table in Java
+
+**Implementing the EntrySet method:**
+
+_The Java standard `Hashtable` class has a method called `entrySet` that allows users to iterate over the entries of a table. Your task here is to implement a simplified version of the method for the described hash table._
+
+Input: _the first line contains an integer **n** - the number of queries. Each of the next **n** lines contains two records separates by space: the first represents an integer key, the other corresponds to a string value._
+
+Output: _for each unique id, print all entries associated with the id. All ids can be printed in arbitrary order, entries should be printed in the same order as they were inserted into a table._
+```java
+import java.util.stream.Collectors;
+import java.util.*;
+import java.io.*;
+
+public class Main {
+    private static class TableEntry<T> {
+        private final int key;
+        private final T value;
+
+        public TableEntry(int key, T value) {
+            this.key = key;
+            this.value = value;
+        }
+
+        public int getKey() {
+            return key;
+        }
+
+        public T getValue() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return key + ": " + value;
+        }
+    }
+
+    private static class HashTable<T> {
+        private final int size;
+        private final TableEntry[] table;
+
+
+        public HashTable(int size) {
+            this.size = size;
+            table = new TableEntry[size];
+        }
+
+        private int findKey(int key) {
+            int hash = key % size;
+
+            while (!(table[hash] == null || table[hash].getKey() == key)) {
+                hash = (hash + 1) % size;
+
+                if (hash == key % size) {
+                    return -1;
+                }
+            }
+
+            return hash;
+        }
+
+        private int rehash(int key) {
+            return key % size;
+        }
+
+        public boolean put(int key, T value) {
+            int idx = rehash(key);
+
+            if (idx == -1) {
+                return false;
+            }
+
+            if (table[idx] != null && table[idx].getKey() == key) {
+                List<T> set = (List<T>) table[idx].getValue();
+                set.add(value);
+            } else {
+                List<T> valueSet = new ArrayList<>();
+                valueSet.add(value);
+                table[idx] = new TableEntry<>(key, valueSet);
+            }
+            return true;
+        }
+
+        public T get(int key) {
+            int idx = findKey(key);
+
+            if (idx == -1 || table[idx] == null) {
+                return null;
+            }
+
+            return (T) table[idx].getValue();
+        }
+
+        public Set<TableEntry<T>> entrySet() {
+            Set<TableEntry<T>> entries = new HashSet<>();
+            for (TableEntry<T> tableEntry : table) {
+                if (tableEntry != null) {
+                    entries.add(tableEntry);
+                }
+            }
+            return entries;
+        }
+    }
+
+    public static void main(String[] args) {
+        int lines;
+        int key;
+        String value;
+
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(System.in))) {
+            lines = Integer.parseInt(reader.readLine());
+            HashTable<String> table = new HashTable<>(lines);
+
+            for (int i = 0; i < lines; i++) {
+                String[] entry = reader.readLine().split("\\s+");
+                key = Integer.parseInt(entry[0]);
+                value = entry[1];
+                table.put(key, value);
+            }
+
+            for (TableEntry entry : table.entrySet()) {
+                int k = entry.getKey();
+                System.out.printf("%d: ", k);
+                List<String> entries = (List) entry.getValue();
+                String names = entries.stream().collect(Collectors.joining(" "));
+                System.out.println(names);
+            }
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}
+```
+***
+
+**Task:**
+
+
+```java
+
+```
+***
+
+**Task:**
+
+
+```java
+
+```
+***
+
+**Task:**
+
+
+```java
+
+```
+***
