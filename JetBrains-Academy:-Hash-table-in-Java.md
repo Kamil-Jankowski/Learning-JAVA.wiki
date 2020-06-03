@@ -308,7 +308,7 @@ public class Main {
 
 _Another limitation of the described hash table is that it does not support removing data. Your task here is to implement a remove method that removes an element with a specified key from a hash table._
 
-Input: _the first line contains two numbers **n** and mm separated by a space. Each of the next **n** lines contains an entry: an integer key and a string value. Each of the following **m** lines contains an integer key to remove._
+Input: _the first line contains two numbers **n** and **m** separated by a space. Each of the next **n** lines contains an entry: an integer key and a string value. Each of the following **m** lines contains an integer key to remove._
 
 Output: _A state of a hash table after **n** insertions and **m** removings. Assume that the initial size of a table is 5, the scaling factor is 2. Use the `toString` method to produce an output._
 ```java
