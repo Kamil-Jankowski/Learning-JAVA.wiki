@@ -352,10 +352,6 @@ public class Main {
             this.size = 0;
             table = new TableEntry[DEFAULT_INITIAL_CAPACITY];
         }
-        public HashTable(int size) {
-            this.size = size;
-            table = new TableEntry[size];
-        }
 
         public boolean put(int key, T value) {
             ensureCapacity();
