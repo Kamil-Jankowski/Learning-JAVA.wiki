@@ -1,21 +1,28 @@
 ## JetBrains Academy: Hash table in Java
 
-**Implementing the EntrySet method:**
+**Rehashing:**
 
-_The Java standard `Hashtable` class has a method called `entrySet` that allows users to iterate over the entries of a table. Your task here is to implement a simplified version of the method for the described hash table._
 
-Input: _the first line contains an integer **n** - the number of queries. Each of the next **n** lines contains two records separates by space: the first represents an integer key, the other corresponds to a string value._
-
-Output: _for each unique id, print all entries associated with the id. All ids can be printed in arbitrary order, entries should be printed in the same order as they were inserted into a table._
 ```java
-import java.util.stream.Collectors;
-import java.util.*;
+
+```
+***
+
+**Removing:**
+
+_Another limitation of the described hash table is that it does not support removing data. Your task here is to implement a remove method that removes an element with a specified key from a hash table._
+
+Input: _the first line contains two numbers **n** and **m** separated by a space. Each of the next **n** lines contains an entry: an integer key and a string value. Each of the following **m** lines contains an integer key to remove._
+
+Output: _A state of a hash table after **n** insertions and **m** removings. Assume that the initial size of a table is 5, the scaling factor is 2. Use the `toString` method to produce an output._
+```java
 import java.io.*;
 
 public class Main {
     private static class TableEntry<T> {
         private final int key;
         private final T value;
+        private boolean removed;
 
         public TableEntry(int key, T value) {
             this.key = key;
@@ -30,56 +37,48 @@ public class Main {
             return value;
         }
 
-        @Override
-        public String toString() {
-            return key + ": " + value;
+        public void remove() {
+            removed = true;   
+        }
+
+        public boolean isRemoved() {
+            return removed;   
         }
     }
 
     private static class HashTable<T> {
-        private final int size;
-        private final TableEntry[] table;
+        private static final int DEFAULT_INITIAL_CAPACITY = 5;
+        private static final int SCALING_FACTOR = 2;
+        private int size;
+        private TableEntry[] table;
 
-
-        public HashTable(int size) {
-            this.size = size;
-            table = new TableEntry[size];
-        }
-
-        private int findKey(int key) {
-            int hash = key % size;
-
-            while (!(table[hash] == null || table[hash].getKey() == key)) {
-                hash = (hash + 1) % size;
-
-                if (hash == key % size) {
-                    return -1;
-                }
-            }
-
-            return hash;
-        }
-
-        private int rehash(int key) {
-            return key % size;
+        public HashTable() {
+            this.size = 0;
+            table = new TableEntry[DEFAULT_INITIAL_CAPACITY];
         }
 
         public boolean put(int key, T value) {
-            int idx = rehash(key);
+            ensureCapacity();
+            int idx = findKey(key);
 
             if (idx == -1) {
                 return false;
             }
 
-            if (table[idx] != null && table[idx].getKey() == key) {
-                List<T> set = (List<T>) table[idx].getValue();
-                set.add(value);
-            } else {
-                List<T> valueSet = new ArrayList<>();
-                valueSet.add(value);
-                table[idx] = new TableEntry<>(key, valueSet);
-            }
+            table[idx] = new TableEntry(key, value);
+            size++;
             return true;
+        }
+        
+        private void ensureCapacity() {
+            if (table.length == size) {
+                TableEntry[] old = table;
+                table = new TableEntry[SCALING_FACTOR * size];
+                size = 0;
+                for (TableEntry entry : old) {
+                    this.put(entry.getKey(), (T) entry.getValue());
+                }
+            }
         }
 
         public T get(int key) {
@@ -92,41 +91,74 @@ public class Main {
             return (T) table[idx].getValue();
         }
 
-        public Set<TableEntry<T>> entrySet() {
-            Set<TableEntry<T>> entries = new HashSet<>();
-            for (TableEntry<T> tableEntry : table) {
-                if (tableEntry != null) {
-                    entries.add(tableEntry);
+        public void remove(int key) {
+            int idx = findKey(key);
+
+            if (idx != -1 && table[idx] != null) {
+                table[idx].remove();
+            }
+        }
+
+        private int findKey(int key) {
+            int hash = key % table.length;
+
+            while (!(table[hash] == null || table[hash].getKey() == key)) {
+                hash = (hash + 1) % table.length;
+
+                if (hash == key % table.length) {
+                    return -1;
                 }
             }
-            return entries;
+
+            return hash;
+        }
+
+        @Override
+        public String toString() {
+            StringBuilder tableStringBuilder = new StringBuilder();
+
+            for (int i = 0; i < table.length; i++) {
+                if (table[i] == null) {
+                    tableStringBuilder.append(i + ": null");
+                } else {
+                    tableStringBuilder.append(i + ": key=" + table[i].getKey()
+                                                + ", value=" + table[i].getValue()
+                                                + ", removed=" + table[i].isRemoved());
+                }
+
+                if (i < table.length - 1) {
+                    tableStringBuilder.append("\n");
+                }
+            }
+
+            return tableStringBuilder.toString();
         }
     }
 
     public static void main(String[] args) {
-        int lines;
-        int key;
-        String value;
-
+        HashTable<String> table = new HashTable<>();
+        String splitter = "\\s+";
+                
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(System.in))) {
-            lines = Integer.parseInt(reader.readLine());
-            HashTable<String> table = new HashTable<>(lines);
+            String[] parameters = reader.readLine().split(splitter);
+            int puttingLines = Integer.parseInt(parameters[0]);
+            int removingLines = Integer.parseInt(parameters[1]);
 
-            for (int i = 0; i < lines; i++) {
-                String[] entry = reader.readLine().split("\\s+");
-                key = Integer.parseInt(entry[0]);
-                value = entry[1];
-                table.put(key, value);
+            for (int i = 0; i < puttingLines; i++) {
+                String[] line = reader.readLine().split(splitter);
+                int key = Integer.parseInt(line[0]);
+                String name = line[1];
+                table.put(key, name);
             }
 
-            for (TableEntry entry : table.entrySet()) {
-                int k = entry.getKey();
-                System.out.printf("%d: ", k);
-                List<String> entries = (List) entry.getValue();
-                String names = entries.stream().collect(Collectors.joining(" "));
-                System.out.println(names);
+            for (int i = 0; i < removingLines; i++) {
+                String[] line = reader.readLine().split(splitter);
+                int key = Integer.parseInt(line[0]);
+                table.remove(key);
             }
-
+            
+            System.out.println(table.toString());
+            
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -304,21 +336,22 @@ public class Main {
 ```
 ***
 
-**Removing:**
+**Implementing the EntrySet method:**
 
-_Another limitation of the described hash table is that it does not support removing data. Your task here is to implement a remove method that removes an element with a specified key from a hash table._
+_The Java standard `Hashtable` class has a method called `entrySet` that allows users to iterate over the entries of a table. Your task here is to implement a simplified version of the method for the described hash table._
 
-Input: _the first line contains two numbers **n** and **m** separated by a space. Each of the next **n** lines contains an entry: an integer key and a string value. Each of the following **m** lines contains an integer key to remove._
+Input: _the first line contains an integer **n** - the number of queries. Each of the next **n** lines contains two records separates by space: the first represents an integer key, the other corresponds to a string value._
 
-Output: _A state of a hash table after **n** insertions and **m** removings. Assume that the initial size of a table is 5, the scaling factor is 2. Use the `toString` method to produce an output._
+Output: _for each unique id, print all entries associated with the id. All ids can be printed in arbitrary order, entries should be printed in the same order as they were inserted into a table._
 ```java
+import java.util.stream.Collectors;
+import java.util.*;
 import java.io.*;
 
 public class Main {
     private static class TableEntry<T> {
         private final int key;
         private final T value;
-        private boolean removed;
 
         public TableEntry(int key, T value) {
             this.key = key;
@@ -333,48 +366,56 @@ public class Main {
             return value;
         }
 
-        public void remove() {
-            removed = true;   
-        }
-
-        public boolean isRemoved() {
-            return removed;   
+        @Override
+        public String toString() {
+            return key + ": " + value;
         }
     }
 
     private static class HashTable<T> {
-        private static final int DEFAULT_INITIAL_CAPACITY = 5;
-        private static final int SCALING_FACTOR = 2;
-        private int size;
-        private TableEntry[] table;
+        private final int size;
+        private final TableEntry[] table;
 
-        public HashTable() {
-            this.size = 0;
-            table = new TableEntry[DEFAULT_INITIAL_CAPACITY];
+
+        public HashTable(int size) {
+            this.size = size;
+            table = new TableEntry[size];
+        }
+
+        private int findKey(int key) {
+            int hash = key % size;
+
+            while (!(table[hash] == null || table[hash].getKey() == key)) {
+                hash = (hash + 1) % size;
+
+                if (hash == key % size) {
+                    return -1;
+                }
+            }
+
+            return hash;
+        }
+
+        private int rehash(int key) {
+            return key % size;
         }
 
         public boolean put(int key, T value) {
-            ensureCapacity();
-            int idx = findKey(key);
+            int idx = rehash(key);
 
             if (idx == -1) {
                 return false;
             }
 
-            table[idx] = new TableEntry(key, value);
-            size++;
-            return true;
-        }
-        
-        private void ensureCapacity() {
-            if (table.length == size) {
-                TableEntry[] old = table;
-                table = new TableEntry[SCALING_FACTOR * size];
-                size = 0;
-                for (TableEntry entry : old) {
-                    this.put(entry.getKey(), (T) entry.getValue());
-                }
+            if (table[idx] != null && table[idx].getKey() == key) {
+                List<T> set = (List<T>) table[idx].getValue();
+                set.add(value);
+            } else {
+                List<T> valueSet = new ArrayList<>();
+                valueSet.add(value);
+                table[idx] = new TableEntry<>(key, valueSet);
             }
+            return true;
         }
 
         public T get(int key) {
@@ -387,86 +428,45 @@ public class Main {
             return (T) table[idx].getValue();
         }
 
-        public void remove(int key) {
-            int idx = findKey(key);
-
-            if (idx != -1 && table[idx] != null) {
-                table[idx].remove();
-            }
-        }
-
-        private int findKey(int key) {
-            int hash = key % table.length;
-
-            while (!(table[hash] == null || table[hash].getKey() == key)) {
-                hash = (hash + 1) % table.length;
-
-                if (hash == key % table.length) {
-                    return -1;
+        public Set<TableEntry<T>> entrySet() {
+            Set<TableEntry<T>> entries = new HashSet<>();
+            for (TableEntry<T> tableEntry : table) {
+                if (tableEntry != null) {
+                    entries.add(tableEntry);
                 }
             }
-
-            return hash;
-        }
-
-        @Override
-        public String toString() {
-            StringBuilder tableStringBuilder = new StringBuilder();
-
-            for (int i = 0; i < table.length; i++) {
-                if (table[i] == null) {
-                    tableStringBuilder.append(i + ": null");
-                } else {
-                    tableStringBuilder.append(i + ": key=" + table[i].getKey()
-                                                + ", value=" + table[i].getValue()
-                                                + ", removed=" + table[i].isRemoved());
-                }
-
-                if (i < table.length - 1) {
-                    tableStringBuilder.append("\n");
-                }
-            }
-
-            return tableStringBuilder.toString();
+            return entries;
         }
     }
 
     public static void main(String[] args) {
-        HashTable<String> table = new HashTable<>();
-        String splitter = "\\s+";
-                
+        int lines;
+        int key;
+        String value;
+
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(System.in))) {
-            String[] parameters = reader.readLine().split(splitter);
-            int puttingLines = Integer.parseInt(parameters[0]);
-            int removingLines = Integer.parseInt(parameters[1]);
+            lines = Integer.parseInt(reader.readLine());
+            HashTable<String> table = new HashTable<>(lines);
 
-            for (int i = 0; i < puttingLines; i++) {
-                String[] line = reader.readLine().split(splitter);
-                int key = Integer.parseInt(line[0]);
-                String name = line[1];
-                table.put(key, name);
+            for (int i = 0; i < lines; i++) {
+                String[] entry = reader.readLine().split("\\s+");
+                key = Integer.parseInt(entry[0]);
+                value = entry[1];
+                table.put(key, value);
             }
 
-            for (int i = 0; i < removingLines; i++) {
-                String[] line = reader.readLine().split(splitter);
-                int key = Integer.parseInt(line[0]);
-                table.remove(key);
+            for (TableEntry entry : table.entrySet()) {
+                int k = entry.getKey();
+                System.out.printf("%d: ", k);
+                List<String> entries = (List) entry.getValue();
+                String names = entries.stream().collect(Collectors.joining(" "));
+                System.out.println(names);
             }
-            
-            System.out.println(table.toString());
-            
+
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
 }
-```
-***
-
-**Task:**
-
-
-```java
-
 ```
 ***
