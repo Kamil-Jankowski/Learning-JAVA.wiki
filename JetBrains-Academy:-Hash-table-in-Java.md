@@ -312,7 +312,158 @@ Input: _the first line contains two numbers **n** and **m** separated by a space
 
 Output: _A state of a hash table after **n** insertions and **m** removings. Assume that the initial size of a table is 5, the scaling factor is 2. Use the `toString` method to produce an output._
 ```java
+import java.io.*;
 
+public class Main {
+    private static class TableEntry<T> {
+        private final int key;
+        private final T value;
+        private boolean removed;
+
+        public TableEntry(int key, T value) {
+            this.key = key;
+            this.value = value;
+        }
+
+        public int getKey() {
+            return key;
+        }
+
+        public T getValue() {
+            return value;
+        }
+
+        public void remove() {
+            removed = true;   
+        }
+
+        public boolean isRemoved() {
+            return removed;   
+        }
+    }
+
+    private static class HashTable<T> {
+        private static final int DEFAULT_INITIAL_CAPACITY = 5;
+        private static final int SCALING_FACTOR = 2;
+        private int size;
+        private TableEntry[] table;
+
+        public HashTable() {
+            this.size = 0;
+            table = new TableEntry[DEFAULT_INITIAL_CAPACITY];
+        }
+        public HashTable(int size) {
+            this.size = size;
+            table = new TableEntry[size];
+        }
+
+        public boolean put(int key, T value) {
+            ensureCapacity();
+            int idx = findKey(key);
+
+            if (idx == -1) {
+                return false;
+            }
+
+            table[idx] = new TableEntry(key, value);
+            size++;
+            return true;
+        }
+        
+        private void ensureCapacity() {
+            if (table.length == size) {
+                TableEntry[] old = table;
+                table = new TableEntry[SCALING_FACTOR * size];
+                size = 0;
+                for (TableEntry entry : old) {
+                    this.put(entry.getKey(), (T) entry.getValue());
+                }
+            }
+        }
+
+        public T get(int key) {
+            int idx = findKey(key);
+
+            if (idx == -1 || table[idx] == null) {
+                return null;
+            }
+
+            return (T) table[idx].getValue();
+        }
+
+        public void remove(int key) {
+            int idx = findKey(key);
+
+            if (idx != -1 && table[idx] != null) {
+                table[idx].remove();
+            }
+        }
+
+        private int findKey(int key) {
+            int hash = key % table.length;
+
+            while (!(table[hash] == null || table[hash].getKey() == key)) {
+                hash = (hash + 1) % table.length;
+
+                if (hash == key % table.length) {
+                    return -1;
+                }
+            }
+
+            return hash;
+        }
+
+        @Override
+        public String toString() {
+            StringBuilder tableStringBuilder = new StringBuilder();
+
+            for (int i = 0; i < table.length; i++) {
+                if (table[i] == null) {
+                    tableStringBuilder.append(i + ": null");
+                } else {
+                    tableStringBuilder.append(i + ": key=" + table[i].getKey()
+                                                + ", value=" + table[i].getValue()
+                                                + ", removed=" + table[i].isRemoved());
+                }
+
+                if (i < table.length - 1) {
+                    tableStringBuilder.append("\n");
+                }
+            }
+
+            return tableStringBuilder.toString();
+        }
+    }
+
+    public static void main(String[] args) {
+        HashTable<String> table = new HashTable<>();
+        String splitter = "\\s+";
+                
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(System.in))) {
+            String[] parameters = reader.readLine().split(splitter);
+            int puttingLines = Integer.parseInt(parameters[0]);
+            int removingLines = Integer.parseInt(parameters[1]);
+
+            for (int i = 0; i < puttingLines; i++) {
+                String[] line = reader.readLine().split(splitter);
+                int key = Integer.parseInt(line[0]);
+                String name = line[1];
+                table.put(key, name);
+            }
+
+            for (int i = 0; i < removingLines; i++) {
+                String[] line = reader.readLine().split(splitter);
+                int key = Integer.parseInt(line[0]);
+                table.remove(key);
+            }
+            
+            System.out.println(table.toString());
+            
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}
 ```
 ***
 
