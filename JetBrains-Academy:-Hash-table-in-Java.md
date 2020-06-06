@@ -2,9 +2,133 @@
 
 **Rehashing:**
 
+_One limitation of the described hash table is that it can store only a fixed number of entries. Your task here is to address the limitation and implement a `rehash` method. It should work as follows: when a current table is full, it allocates a new array of a larger size, iterates through the old array and puts each element to the new array. Then, the new array is used to insert new entries. Assume that the initial size of a table is 5 and the scaling factor is 2._
 
+Input: _the first line contains an integer **n**, the number of insertions. Each of the following lines contains an entry: an integer key and a string value._
+
+Output: _the state of the table after all insertions. Use the `toString` method to produce an output._
 ```java
+import java.io.*;
 
+public class Main {
+    private static class TableEntry<T> {
+        private final int key;
+        private final T value;
+
+        public TableEntry(int key, T value) {
+            this.key = key;
+            this.value = value;
+        }
+
+        public int getKey() {
+            return key;
+        }
+
+        public T getValue() {
+            return value;
+        }
+    }
+
+    private static class HashTable<T> {
+        private static final int DEFAULT_INITIAL_CAPACITY = 5;
+        private static final int SCALING_FACTOR = 2;
+        private int size;
+        private TableEntry[] table;
+
+        public HashTable() {
+            this.size = 0;
+            table = new TableEntry[DEFAULT_INITIAL_CAPACITY];
+        }
+
+        public boolean put(int key, T value) {
+            rehash();
+            int idx = findKey(key);
+
+            if (idx == -1) {
+                return false;
+            }
+
+            table[idx] = new TableEntry(key, value);
+            size++;
+            return true;
+        }
+
+        public T get(int key) {
+            int idx = findKey(key);
+
+            if (idx == -1 || table[idx] == null) {
+                return null;
+            }
+
+            return (T) table[idx].getValue();          
+        }
+
+        private int findKey(int key) {
+            int hash = key % table.length;
+
+            while (!(table[hash] == null || table[hash].getKey() == key)) {
+                hash = (hash + 1) % table.length;
+
+                if (hash == key % table.length) {
+                    return -1;
+                }
+            }
+
+            return hash;
+        }
+
+        private void rehash() {
+            if (table.length == size) {
+                TableEntry[] old = table;
+                table = new TableEntry[SCALING_FACTOR * size];
+                size = 0;
+                for (TableEntry entry : old) {
+                    this.put(entry.getKey(), (T) entry.getValue());
+                }
+            }
+        }
+
+        @Override
+        public String toString() {
+            StringBuilder tableStringBuilder = new StringBuilder();
+
+            for (int i = 0; i < table.length; i++) {
+                if (table[i] == null) {
+                    tableStringBuilder.append(i + ": null");
+                } else {
+                    tableStringBuilder.append(i + ": key=" + table[i].getKey()
+                                                + ", value=" + table[i].getValue());
+                }
+
+                if (i < table.length - 1) {
+                    tableStringBuilder.append("\n");
+                }
+            }
+
+            return tableStringBuilder.toString();
+        }
+    }
+
+    public static void main(String[] args) {
+        HashTable<String> table = new HashTable<>();
+                
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(System.in))) {
+            int puttingLines = Integer.parseInt(reader.readLine());
+            
+            for (int i = 0; i < puttingLines; i++) {
+                String[] line = reader.readLine().split("\\s+");
+                int key = Integer.parseInt(line[0]);
+                String name = line[1];
+                table.put(key, name);
+            }
+            
+            System.out.println(table.toString());
+            
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}
 ```
 ***
 
