@@ -1,32 +1,5 @@
 ## JetBrains Academy: Throwing exceptions
 
-**Throw an unchecked exception:**
-
-_Modify the given method._
-
-_It should throw an unchecked exception._
-```java
-public class Main {
-
-    public static void method() {
-        // write your code here
-        throw new RuntimeException();
-    }
-
-    /* Do not change code below */
-    public static void main(String[] args) {
-        try {
-            method();
-        } catch (RuntimeException e) {
-            System.out.println("RuntimeException");
-        } catch (Exception e) {
-            System.out.println("Exception");
-        }
-    }
-}
-```
-***
-
 **The root of a number:**
 
 _Implement the `sqrt` method that counts the square root of a given number. If the negative number is passed the method should throw the `java.lang.IllegalArgumentException` with the message `"Expected non-negative number, got ?"`, where `?` is the passed negative number._
@@ -51,6 +24,33 @@ public class Main {
             System.out.println(res);
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
+        }
+    }
+}
+```
+***
+
+**Throw an unchecked exception:**
+
+_Modify the given method._
+
+_It should throw an unchecked exception._
+```java
+public class Main {
+
+    public static void method() {
+        // write your code here
+        throw new RuntimeException();
+    }
+
+    /* Do not change code below */
+    public static void main(String[] args) {
+        try {
+            method();
+        } catch (RuntimeException e) {
+            System.out.println("RuntimeException");
+        } catch (Exception e) {
+            System.out.println("Exception");
         }
     }
 }
