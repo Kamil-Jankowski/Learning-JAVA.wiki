@@ -32,9 +32,7 @@ public class Main {
 
 **Throw an unchecked exception:**
 
-_Modify the given method._
-
-_It should throw an unchecked exception._
+_Modify the given method. It should throw an unchecked exception._
 ```java
 public class Main {
 
