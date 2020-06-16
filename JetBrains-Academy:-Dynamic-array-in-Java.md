@@ -286,9 +286,19 @@ class Main {
 ```
 ***
 
-**Task:**
+**Allocated memory:**
 
+_Assume that in addition to the scaling factor, there is a factor responsible for deallocating unnecessary memory after removing elements from the list. You will be given two factors: one for increasing and one for reducing the allocated memory. Following that will be queries for abstract addition and removal of clusters of elements._
 
+_Your task is to return the allocated memory for each 'count' query at that moment. Multiplication on a fraction is rounded up, division by a fraction is rounded down. The initially allocated memory is 2._
+
+Input: _In the first line there's a number of queries and both the scaling (**≥ 1.1**) and down-scaling (**≥ 1.1**) factors. Following that are queries of these types:_
+
+* add count;
+* remove count;
+* count.
+
+Output: _For every 'count' query, write down the amount of allocated memory at the moment._
 ```java
 
 ```
