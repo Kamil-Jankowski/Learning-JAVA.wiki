@@ -114,6 +114,26 @@ class Main {
 ```
 ***
 
+**Advanced list:**
+
+_There is a linear list. The following commands are given:_
+
+* _`add value` – add an element with value ‘value’ at the end of the list;_
+* _`remove idx` – remove the element with index ‘idx’;_
+* _`size` – return the number of elements in the array;_
+* _`isempty` – determine whether the list is empty or not. Print «true» or «false»;_
+* _`contains value` – determine if there is at least one element with value ‘value’ in the array. Print «true» or «false»;_
+* _`indexof value` – print the index of the first instance of an element with value ‘value’, '-1' otherwise;_
+* _`clear` – clear the array._
+
+Input: In the first line **N** is the total number of commands. **0 ≤ N ≤ 100**. In the following **N** are the aforementioned commands. **-1000 ≤ value ≤ 1000**. It is guaranteed that `remove` command will not be called for a non-existing index.
+
+Output: _For each command `size`, `isempty`, `contains` and `indexof` print the answer on a separate line._
+```java
+
+```
+***
+
 **Sorted list:**
 
 _There is a linear list. The following commands are given:_
@@ -299,14 +319,6 @@ Input: _In the first line there's a number of queries and both the scaling (**�
 * count.
 
 Output: _For every 'count' query, write down the amount of allocated memory at the moment._
-```java
-
-```
-***
-
-**Task:**
-
-
 ```java
 
 ```
