@@ -126,11 +126,198 @@ _There is a linear list. The following commands are given:_
 * _`indexof value` – print the index of the first instance of an element with value ‘value’, '-1' otherwise;_
 * _`clear` – clear the array._
 
-Input: In the first line **N** is the total number of commands. **0 ≤ N ≤ 100**. In the following **N** are the aforementioned commands. **-1000 ≤ value ≤ 1000**. It is guaranteed that `remove` command will not be called for a non-existing index.
+Input: _In the first line **N** is the total number of commands. **0 ≤ N ≤ 100**. In the following **N** are the aforementioned commands. **-1000 ≤ value ≤ 1000**. It is guaranteed that `remove` command will not be called for a non-existing index._
 
 Output: _For each command `size`, `isempty`, `contains` and `indexof` print the answer on a separate line._
 ```java
+import java.io.*;
+import java.util.*;
 
+class Main {
+    public static void main(String[] args) {
+        final int lines;
+        String commandLine;
+
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(System.in))) {
+            lines = Integer.parseInt(reader.readLine());
+            DynamicArray<Integer> array = new DynamicArray<>();
+
+            for (int i = 0; i < lines; i++) {
+                commandLine = reader.readLine();
+                InputUtils.run(commandLine, array);
+            }
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+    
+    private static class InputUtils {
+        /**
+        * Method analyzes input line provided by the user.
+        * 
+        * @param command - String provided by user
+        * @return enum for command
+        */
+        private static Command analyze(String command) {
+            if ("add".equals(command)) {
+                return Command.ADD;
+            } else if ("remove".equals(command)) {
+                return Command.REMOVE;
+            } else if ("size".equals(command)) {
+                return Command.SIZE;
+            } else if ("isempty".equals(command)) {
+                return Command.IS_EMPTY;
+            } else if ("contains".equals(command)) {
+                return Command.CONTAINS;
+            } else if ("indexof".equals(command)) {
+                return Command.INDEX_OF;
+            } else if ("clear".equals(command)) {
+                return Command.CLEAR;
+            } else {
+                throw new AssertionError("Unsupported operation: " + command +
+                    "\n Please provide following: add E/ remove / size / isempty / contains E/ indexof E/ clear");
+            }
+        }
+
+        /**
+        * Method calls the desired enum command on the array based on provided inputLine
+        * 
+        * @param inputLine - command line with possible parameters
+        * @param array - array that method refer to
+        * @param <T> - elements of the array
+        */
+        public static <T extends Comparable<T>> void run(String inputLine, DynamicArray<T> array) {
+            String[] entry = inputLine.split("\\s+");
+            String command = entry[0];
+            T value = (T) (entry.length > 1 ? entry[1] : "");
+
+            Command cmd = analyze(command);
+            cmd.apply(value, array);
+        }
+    }
+    
+    private enum Command {
+        ADD {
+            @Override
+            public <T extends Comparable<T>> void apply(T value, DynamicArray<T> array) {
+                array.add(value);
+            }
+        }, REMOVE {
+            @Override
+            public <T extends Comparable<T>> void apply(T value, DynamicArray<T> array) {
+                array.removeLast();
+            }
+        }, SIZE {
+            @Override
+            public <T extends Comparable<T>> void apply(T value, DynamicArray<T> array) {
+                System.out.println(array.getSize());
+            }
+        }, IS_EMPTY {
+            @Override
+            public <T extends Comparable<T>> void apply(T value, DynamicArray<T> array) {
+                System.out.println(array.isEmpty());
+            }
+        }, CONTAINS {
+            @Override
+            public <T extends Comparable<T>> void apply(T value, DynamicArray<T> array) {
+                System.out.println(array.contains(value));
+            }
+        }, INDEX_OF {
+            @Override
+            public <T extends Comparable<T>> void apply(T value, DynamicArray<T> array) {
+                System.out.println(array.indexOf(value));
+            }
+        }, CLEAR {
+            @Override
+            public <T extends Comparable<T>> void apply(T value, DynamicArray<T> array) {
+                array.clear();
+            }
+        };
+        
+        /**
+        * Method calls the provided command from parameter value on the array.
+        * 
+        * @param value - command to be executed
+        * @param array - array for the command to be executed on
+        * @param <T> - type of elements of the array
+        */
+        public abstract <T extends Comparable<T>> void apply(T value, DynamicArray<T> array);
+    }
+    
+    public static class DynamicArray<E extends Comparable<E>> {
+        private Object[] arr;
+        private int size;
+
+        private static final int DEFAULT_CAPACITY = 10;
+        private static final double SCALING_FACTOR = 1.5;
+
+        public DynamicArray() {
+            this.arr = new Object[DEFAULT_CAPACITY];
+            this.size = 0;
+        }
+
+        /** ADDITION methods **/
+        public void add(E value) {
+            ensureCapacity();
+            arr[size++] = value;
+        }
+    
+        private void ensureCapacity() {
+            if (arr.length == size) {
+                arr = Arrays.copyOf(arr, (int) (arr.length * SCALING_FACTOR));
+            }
+        }
+
+        /** REMOVAL methods **/
+        public void removeLast() {
+            arr[--size] = null;
+        }
+
+        public void clear() {
+            for (int i = 0; i < size; i++) {
+                arr[i] = null;
+            }
+            size = 0;
+        }
+
+        /** RETRIEVAL methods **/
+        public boolean isEmpty() {
+            return size == 0;
+        }
+
+        /**
+        *
+        * @return <<true>> if array contains given element, <<false>> otherwise
+        */
+        public boolean contains(E value) {
+            return indexOf(value) >= 0;
+        }
+
+        /**
+        * Method allows to find first index of element in unsorted array using linear search algorithm.
+        * 
+        * @param value
+        * @return value of the first appearance of element in the list or '-1' if there is no such element
+        */
+        public int indexOf(E value) {
+            for (int i = 0; i < size; i++) {
+                if (arr[i].equals(value)) {
+                    return i;
+                }
+            }
+            return -1;
+        }
+
+        /**
+        * 
+        * @return actual used size of the array
+        */
+        public int getSize() {
+            return size;
+        }
+    }
+}
 ```
 ***
 
