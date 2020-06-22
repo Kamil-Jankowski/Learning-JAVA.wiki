@@ -507,6 +507,128 @@ Input: _In the first line there's a number of queries and both the scaling (**â‰
 
 Output: _For every 'count' query, write down the amount of allocated memory at the moment._
 ```java
+import java.io.*;
 
+class Main {
+    public static void main(String[] args) {
+        final int lines;
+        double allocateFactor;
+        double deallocateFactor;
+        String[] parameters;
+        String commandLine;
+
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(System.in))) {
+            parameters = reader.readLine().split("\\s+");
+            lines = Integer.parseInt(parameters[0]);
+            allocateFactor = Double.parseDouble(parameters[1]);
+            deallocateFactor = Double.parseDouble(parameters[2]);
+
+            MemoryProcessor dynamicArrayMemory = new MemoryProcessor();
+            dynamicArrayMemory.setAllocateFactor(allocateFactor);
+            dynamicArrayMemory.setDeallocateFactor(deallocateFactor);
+
+            for (int i = 0; i < lines; i++) {
+                commandLine = reader.readLine();
+                InputUtils.run(commandLine, dynamicArrayMemory);
+            }
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    private static class InputUtils {
+        private static Command analyze(String command) {
+            if ("add".equals(command)) {
+                return Command.ADD;
+            } else if ("delete".equals(command)) {
+                return Command.DELETE;
+            } else if ("count".equals(command)) {
+                return Command.COUNT;
+            } else {
+                throw new AssertionError("Unsupported operation: " + command + ", provide: add / remove / count");
+            }
+        }
+
+        public static void run(String inputLine, MemoryProcessor array) {
+            String[] entry = inputLine.split("\\s+");
+            String command = entry[0];
+            int count = entry.length > 1 ? Integer.parseInt(entry[1]) : 1;
+
+            Command cmd = analyze(command);
+            cmd.apply(count, array);
+        }
+    }
+
+    private enum Command {
+        ADD {
+            @Override
+            public void apply(int count, MemoryProcessor array) {
+                array.add(count);
+            }
+        }, DELETE {
+            @Override
+            public void apply(int count, MemoryProcessor array) {
+                array.remove(count);
+            }
+        }, COUNT {
+            @Override
+            public void apply(int count, MemoryProcessor array) {
+                System.out.println(array.getCapacity());
+            }
+        };
+
+        public abstract void apply(int count, MemoryProcessor array);
+    }
+
+    public static class MemoryProcessor {
+        private static final int DEFAULT_CAPACITY = 2;
+        private double availableMemory;
+        private double size;
+        private double allocateFactor;
+        private double deallocateFactor;
+
+        public void setAllocateFactor(double allocateFactor) {
+            this.allocateFactor = allocateFactor;
+        }
+
+        public void setDeallocateFactor(double deallocateFactor) {
+            this.deallocateFactor = deallocateFactor;
+        }
+
+        public MemoryProcessor() {
+            size = 0.0;
+            availableMemory = DEFAULT_CAPACITY;
+        }
+
+        private void ensureCapacity() {
+            while (availableMemory <= size) {
+                availableMemory *= allocateFactor;
+            }
+            availableMemory = Math.floor(availableMemory);
+        }
+
+        private void decreaseCapacity() {
+            while (availableMemory / deallocateFactor > size) {
+                availableMemory /= deallocateFactor;
+            }
+            availableMemory = Math.floor(availableMemory);
+        }
+
+        public void add(int count) {
+            size += count;
+            ensureCapacity();
+        }
+
+        public void remove(int count) {
+            size -= count;
+            decreaseCapacity();
+        }
+
+        public int getCapacity() {
+            return (int) Math.floor(availableMemory);
+        }
+    }
+}
 ```
 ***
