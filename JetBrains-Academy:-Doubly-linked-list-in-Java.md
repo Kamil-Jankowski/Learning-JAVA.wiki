@@ -1,6 +1,6 @@
 ## JetBrains Academy: Doubly linked list in Java
 
-**Task:**
+**Simple doubly linked list:**
 
 
 ```java
