@@ -15,7 +15,554 @@ _It is guaranteed that removal operation is not called for an empty list._
 
 Output: _in the first line print the resulting list divided by spaces._
 ```java
+import java.util.NoSuchElementException;
+import java.io.*;
 
+class Main {
+    public static void main(String[] args) {
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(System.in))) {
+            DoublyLinkedList<Integer> list = new DoublyLinkedList<>();
+            int lines = Integer.parseInt(reader.readLine());
+
+            for (int i = 0; i < lines; i++) {
+                String[] line = reader.readLine().split("\\s+");
+                String command = line[0];
+                String parameter = line.length > 1 ? line[1] : "";
+
+                switch (command) {
+                    case "addFirst":
+                        list.addFirst(Integer.parseInt(parameter));
+                        break;
+                    case "addLast":
+                        list.addLast(Integer.parseInt(parameter));
+                        break;
+                    case "removeFirst":
+                        list.removeFirst();
+                        break;
+                    case "removeLast":
+                        list.removeLast();
+                        break;
+                    case "reverse":
+                        list.reverse();
+                        break;
+                    default:
+                        System.out.println("Wrong command provided. Provide:");
+                        System.out.println("addFirst x;\n" +
+                                            "addLast x;\n" +
+                                            "removeFirst;\n" +
+                                            "removeLast;\n" +
+                                            "reverse");
+                        break;
+                }
+            }
+            
+            System.out.println(list.toString());
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}
+
+class DoublyLinkedList<E> {
+
+    private Node<E> head;
+    private Node<E> tail;
+    private int size;
+
+    public DoublyLinkedList() {
+        size = 0;
+    }
+
+    public Node<E> getHead() {
+        return head;
+    }
+
+    public Node<E> getTail() {
+        return tail;
+    }
+
+    public int getSize() {
+        return size;
+    }
+
+    public boolean isEmpty() {
+        return size == 0;
+    }
+
+    /**
+     * Method adds element at the head of doubly linked list.
+     *
+     * @param elem - element to be added
+     */
+    public void addFirst(E elem) {
+
+        Node<E> tmp = new Node<>(elem, head, null);
+
+        if (head != null) {
+            head.prev = tmp;
+        }
+
+        head = tmp;
+
+        if (tail == null) {
+            tail = tmp;
+        }
+        size++;
+    }
+
+    /**
+     * Method adds element at the tail of doubly linked list.
+     *
+     * @param elem - element to be added
+     */
+    public void addLast(E elem) {
+
+        Node<E> tmp = new Node<>(elem, null, tail);
+
+        if (tail != null) {
+            tail.next = tmp;
+        }
+
+        tail = tmp;
+
+        if (head == null) {
+            head = tmp;
+        }
+        size++;
+    }
+
+    /**
+     * Method adds element before defined node.
+     *
+     * @param elem - element to be added
+     * @param curr - current node before which we want to insert 'elem'
+     */
+    public void add(E elem, Node<E> curr) {
+
+        if (curr == null) {
+            throw new NoSuchElementException();
+        }
+
+        Node<E> tmp = new Node<>(elem, curr, null);
+
+        if (curr.prev == null) {        // curr is the head
+            curr.prev = tmp;
+            tmp.next = curr;
+            head = tmp;
+        } else {                        // curr is not the head
+            curr.prev.next = tmp;
+            tmp.prev = curr.prev;
+            curr.prev = tmp;
+        }
+        size++;
+    }
+
+    /**
+     * Method removes first element of doubly linked list.
+     */
+    public void removeFirst() {
+        if (size == 0) {
+            throw new NoSuchElementException();
+        }
+        head = head.next;
+        if (head == null) {
+            tail = null;
+        } else {
+            head.prev = null;
+        }
+        size--;
+    }
+
+    /**
+     * Method removes last element of doubly linked list.
+     */
+    public void removeLast() {
+        if (size == 0) {
+            throw new NoSuchElementException();
+        }
+        tail = tail.prev;
+        if (tail == null) {
+            head = null;
+        } else {
+            tail.next = null;
+        }
+        size--;
+    }
+
+    /**
+     * Method removes indicated node.
+     *
+     * @param curr - node to be removed
+     */
+    public void remove(Node<E> curr) {
+        if (curr == null) {
+            throw new NoSuchElementException();
+        }
+        if (curr.prev == null) {
+            removeFirst();
+            return;
+        }
+        if (curr.next == null) {
+            removeLast();
+            return;
+        }
+        curr.prev.next = curr.next;
+        curr.next.prev = curr.prev;
+        size--;
+    }
+
+    @Override
+    public String toString() {
+
+        Node<E> tmp = head;
+        StringBuilder result = new StringBuilder();
+
+        while (tmp != null) {
+            result.append(tmp.value).append(" ");
+            tmp = tmp.next;
+        }
+
+        return result.toString();
+    }
+
+    /**
+     * Method reverse the order of doubly linked list.
+     * The list will be reversed after this call returns.
+     */
+    public void reverse() {
+        Node<E> node;
+        Node<E> oldHead = head;
+        Node<E> oldTail = tail;
+        Node<E> current = head;
+
+        /* swap next and prev for all nodes of doubly linked list */
+        while (current != null) {
+            node = current.prev;
+            current.prev = current.next;
+            current.next = node;
+            current = current.prev;
+        }
+
+        /* swap first and last nodes of doubly linked list */
+        head = oldTail;
+        tail = oldHead;
+    }
+
+
+    public static class Node<E> {
+
+        private E value;
+        private Node<E> next;
+        private Node<E> prev;
+
+        Node(E element, Node<E> next, Node<E> prev) {
+            this.value = element;
+            this.next = next;
+            this.prev = prev;
+        }
+
+        public Node<E> getNext() {
+            return next;
+        }
+
+        public Node<E> getPrev() {
+            return prev;
+        }
+    }
+}
+```
+or, without `switch-case`:
+```java
+import java.util.*;
+import java.io.*;
+
+class Main {
+    public static void main(String[] args) {
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(System.in))) {
+            DoublyLinkedList<Integer> list = new DoublyLinkedList<>();
+            int lines = Integer.parseInt(reader.readLine());
+
+            for (int i = 0; i < lines; i++) {
+                String[] line = reader.readLine().split("\\s+");
+                String command = line[0];
+                Integer value = line.length > 1 ? Integer.parseInt(line[1]) : null;
+
+                InputUtils.runFromString(command, value, list);
+            }
+            System.out.println(list.toString());
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}
+
+class InputUtils {
+
+    public static <E> void runFromString(String command, E parameter, DoublyLinkedList<E> list) {
+        Command cmd = Command.getCommandFor(command);
+        run(Objects.requireNonNull(cmd), list, parameter);
+    }
+
+    private static <E> void run(Command command, DoublyLinkedList<E> list, E parameter) {
+        command.apply(list, parameter);
+    }
+}
+
+enum Command {
+    ADD_FIRST("addFirst") {
+        @Override
+        public <E> void apply(DoublyLinkedList<E> list, E parameter) {
+            list.addFirst(parameter);
+        }
+    }, ADD_LAST("addLast") {
+        @Override
+        public <E> void apply(DoublyLinkedList<E> list, E parameter) {
+            list.addLast(parameter);
+        }
+    }, REMOVE_FIRST("removeFirst") {
+        @Override
+        public <E> void apply(DoublyLinkedList<E> list, E parameter) {
+            list.removeFirst();
+        }
+    }, REMOVE_LAST("removeLast") {
+        @Override
+        public <E> void apply(DoublyLinkedList<E> list, E parameter) {
+            list.removeLast();
+        }
+    }, REVERSE("reverse") {
+        @Override
+        public <E> void apply(DoublyLinkedList<E> list, E parameter) {
+            list.reverse();
+        }
+    };
+
+    private final String command;
+
+    Command(String command) {
+        this.command = command;
+    }
+
+    public static Command getCommandFor(String value) {
+        for (Command name : values()) {
+            if (name.command.equals(value)) {
+                return name;
+            }
+        }
+        throw new IllegalArgumentException("Wrong command provided: " + value + "\n" +
+                "Please use following: addFirst / addLast / removeFirst / removeLast / reverse");
+    }
+
+    public abstract <E> void apply(DoublyLinkedList<E> list, E parameter);
+}
+
+class DoublyLinkedList<E> {
+
+    private Node<E> head;
+    private Node<E> tail;
+    private int size;
+
+    public DoublyLinkedList() {
+        size = 0;
+    }
+
+    public Node<E> getHead() {
+        return head;
+    }
+
+    public Node<E> getTail() {
+        return tail;
+    }
+
+    public int getSize() {
+        return size;
+    }
+
+    public boolean isEmpty() {
+        return size == 0;
+    }
+
+    /**
+     * Method adds element at the head of doubly linked list.
+     *
+     * @param elem - element to be added
+     */
+    public void addFirst(E elem) {
+
+        Node<E> tmp = new Node<>(elem, head, null);
+
+        if (head != null) {
+            head.prev = tmp;
+        }
+
+        head = tmp;
+
+        if (tail == null) {
+            tail = tmp;
+        }
+        size++;
+    }
+
+    /**
+     * Method adds element at the tail of doubly linked list.
+     *
+     * @param elem - element to be added
+     */
+    public void addLast(E elem) {
+
+        Node<E> tmp = new Node<>(elem, null, tail);
+
+        if (tail != null) {
+            tail.next = tmp;
+        }
+
+        tail = tmp;
+
+        if (head == null) {
+            head = tmp;
+        }
+        size++;
+    }
+
+    /**
+     * Method adds element before defined node.
+     *
+     * @param elem - element to be added
+     * @param curr - current node before which we want to insert 'elem'
+     */
+    public void add(E elem, Node<E> curr) {
+
+        if (curr == null) {
+            throw new NoSuchElementException();
+        }
+
+        Node<E> tmp = new Node<>(elem, curr, null);
+
+        if (curr.prev == null) {        // curr is the head
+            curr.prev = tmp;
+            tmp.next = curr;
+            head = tmp;
+        } else {                        // curr is not the head
+            curr.prev.next = tmp;
+            tmp.prev = curr.prev;
+            curr.prev = tmp;
+        }
+        size++;
+    }
+
+    /**
+     * Method removes first element of doubly linked list.
+     */
+    public void removeFirst() {
+        if (size == 0) {
+            throw new NoSuchElementException();
+        }
+        head = head.next;
+        if (head == null) {
+            tail = null;
+        } else {
+            head.prev = null;
+        }
+        size--;
+    }
+
+    /**
+     * Method removes last element of doubly linked list.
+     */
+    public void removeLast() {
+        if (size == 0) {
+            throw new NoSuchElementException();
+        }
+        tail = tail.prev;
+        if (tail == null) {
+            head = null;
+        } else {
+            tail.next = null;
+        }
+        size--;
+    }
+
+    /**
+     * Method removes indicated node.
+     *
+     * @param curr - node to be removed
+     */
+    public void remove(Node<E> curr) {
+        if (curr == null) {
+            throw new NoSuchElementException();
+        }
+        if (curr.prev == null) {
+            removeFirst();
+            return;
+        }
+        if (curr.next == null) {
+            removeLast();
+            return;
+        }
+        curr.prev.next = curr.next;
+        curr.next.prev = curr.prev;
+        size--;
+    }
+
+    @Override
+    public String toString() {
+
+        Node<E> tmp = head;
+        StringBuilder result = new StringBuilder();
+
+        while (tmp != null) {
+            result.append(tmp.value).append(" ");
+            tmp = tmp.next;
+        }
+
+        return result.toString();
+    }
+
+    /**
+     * Method reverse the order of doubly linked list.
+     * The list will be reversed after this call returns.
+     */
+    public void reverse() {
+        Node<E> node;
+        Node<E> oldHead = head;
+        Node<E> oldTail = tail;
+        Node<E> current = head;
+
+        /* swap next and prev for all nodes of doubly linked list */
+        while (current != null) {
+            node = current.prev;
+            current.prev = current.next;
+            current.next = node;
+            current = current.prev;
+        }
+
+        /* swap first and last nodes of doubly linked list */
+        head = oldTail;
+        tail = oldHead;
+    }
+
+
+    public static class Node<E> {
+
+        private E value;
+        private Node<E> next;
+        private Node<E> prev;
+
+        Node(E element, Node<E> next, Node<E> prev) {
+            this.value = element;
+            this.next = next;
+            this.prev = prev;
+        }
+
+        public Node<E> getNext() {
+            return next;
+        }
+
+        public Node<E> getPrev() {
+            return prev;
+        }
+    }
+}
 ```
 ***
 
