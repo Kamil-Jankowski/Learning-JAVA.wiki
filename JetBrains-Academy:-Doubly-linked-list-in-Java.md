@@ -1041,14 +1041,470 @@ class CycledDoublyLinkedList<E> {
 ```
 or, without `switch-case`:
 ```java
+import java.util.*;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String delimiter = "\\s+";
+        String[] params = scanner.nextLine().split(delimiter);
+        int lines = Integer.parseInt(params[1]);
+        String[] elements = scanner.nextLine().split(delimiter);
+        
+        CycledDoublyLinkedList<Integer> list = InputUtils.asIntegerList(elements);
+        CycledDoublyLinkedList.Node<Integer> pointer = list.getHead();
+
+        for (int i = 0; i < lines; i++) {
+            String[] line = scanner.nextLine().split(delimiter);
+            String command = line[0];
+            int value = Integer.parseInt(line[1]);
+
+            pointer = InputUtils.execute(command, value, list, pointer);
+        }
+        
+        System.out.println(list.toString());
+    }
+}
+
+class InputUtils {
+
+    public static CycledDoublyLinkedList<Integer> asIntegerList(String[] array) {
+        CycledDoublyLinkedList<Integer> list = new CycledDoublyLinkedList<>();
+        for (String elem : array) {
+            list.addLast(Integer.parseInt(elem));
+        }
+        return list;
+    }
+    
+    /**
+     * Method analyzes provided direction and executes iteration by given value of steps;
+     * Then method removes pointed element and returns new pointer on element in the list;
+     * New pointer is next element in the list in case of RIGHT iteration
+     * and previous element in case of LEFT iteration.
+     *
+     * @param direction of iteration movement
+     * @param value - amount of steps for iteration
+     * @param list - CycledDoublyLinkedList to iterate on
+     * @param pointer - current pointer on the node in the list
+     * @param <E> - type of elements in the list
+     * @return pointer after operation
+     */
+    public static <E> CycledDoublyLinkedList.Node<E> execute(String direction, int value, CycledDoublyLinkedList<E> list, CycledDoublyLinkedList.Node<E> pointer) {
+        Direction dir = Direction.getDirection(direction);
+        return dir.apply(list, value, pointer);
+    }
+}
+
+enum Direction {
+    RIGHT("r") {
+        @Override
+        public <E> CycledDoublyLinkedList.Node<E> apply(CycledDoublyLinkedList<E> list, int value, CycledDoublyLinkedList.Node<E> pointer) {
+            for (int j = 0; j < value % list.getSize(); j++) {
+                pointer = pointer.getNext();
+            }
+            list.remove(pointer);
+            return pointer.getNext();
+        }
+    }, LEFT("l") {
+        @Override
+        public <E> CycledDoublyLinkedList.Node<E> apply(CycledDoublyLinkedList<E> list, int value, CycledDoublyLinkedList.Node<E> pointer) {
+            for (int j = 0; j < value % list.getSize(); j++) {
+                pointer = pointer.getPrev();
+            }
+            list.remove(pointer);
+            return pointer.getPrev();
+        }
+    };
+
+    private final String direction;
+
+    Direction(String direction) {
+        this.direction = direction;
+    }
+
+    public static Direction getDirection(String input) {
+        for (Direction dir : values()) {
+            if (dir.direction.equals(input)) {
+                return dir;
+            }
+        }
+        throw new IllegalArgumentException("Wrong command provided: " + input + "\n" +
+                "Please use following: <r> for right / <l> for left>");
+    }
+
+    public abstract <E> CycledDoublyLinkedList.Node<E> apply(CycledDoublyLinkedList<E> list, int value, CycledDoublyLinkedList.Node<E> pointer);
+}
+
+class CycledDoublyLinkedList<E> {
+
+    private Node<E> head;
+    private Node<E> tail;
+    private int size;
+
+    public CycledDoublyLinkedList() {
+        size = 0;
+    }
+
+    public Node<E> getHead() {
+        return head;
+    }
+
+    public Node<E> getTail() {
+        return tail;
+    }
+
+    public int getSize() {
+        return size;
+    }
+
+    public boolean isEmpty() {
+        return size == 0;
+    }
+
+    /**
+     * Method adds element at the tail of doubly linked list.
+     *
+     * @param elem - element to be added
+     */
+    public void addLast(E elem) {
+
+        Node<E> tmp = new Node<>(elem, head, tail);
+
+        if (tail != null) {
+            tail.next = tmp;
+            head.prev = tmp;
+        }
+
+        tail = tmp;
+
+        if (head == null) {
+            head = tmp;
+        }
+        size++;
+    }
+
+    /**
+     * Method removes first element of doubly linked list.
+     */
+    public void removeFirst() {
+        if (size == 0) {
+            throw new NoSuchElementException();
+        }
+        head = head.next;
+        if (head == null) {
+            tail = null;
+        } else {
+            head.prev = tail;
+            tail.next = head;
+        }
+        size--;
+    }
+
+    /**
+     * Method removes last element of doubly linked list.
+     */
+    public void removeLast() {
+        if (size == 0) {
+            throw new NoSuchElementException();
+        }
+        tail = tail.prev;
+        if (tail == null) {
+            head = null;
+        } else {
+            tail.next = head;
+            head.prev = tail;
+        }
+        size--;
+    }
+
+    /**
+     * Method removes indicated node.
+     *
+     * @param curr - node to be removed
+     */
+    public void remove(Node<E> curr) {
+        if (curr == null) {
+            throw new NoSuchElementException();
+        }
+        if (curr.equals(head)) {
+            removeFirst();
+            return;
+        }
+        if (curr.equals(tail)) {
+            removeLast();
+            return;
+        }
+        curr.prev.next = curr.next;
+        curr.next.prev = curr.prev;
+        size--;
+    }
+
+    @Override
+    public String toString() {
+
+        Node<E> tmp = head;
+        StringBuilder result = new StringBuilder();
+
+        for (int i = 0; i < size; i++) {
+            result.append(tmp.value).append(" ");
+            tmp = tmp.next;
+        }
+
+        return result.toString();
+    }
+
+    public static class Node<E> {
+
+        private E value;
+        private Node<E> next;
+        private Node<E> prev;
+
+        Node(E element, Node<E> next, Node<E> prev) {
+            this.value = element;
+            this.next = next;
+            this.prev = prev;
+        }
+
+        public Node<E> getNext() {
+            return next;
+        }
+
+        public Node<E> getPrev() {
+            return prev;
+        }
+
+        public E getValue() {
+            return value;
+        }
+    }
+}
 ```
 ***
 
-**Task:**
+**Rope:**
 
+You’re given a string with no more than 1000 Latin characters and the commands of two types:
 
+cut the string by given index and merge it back together in a different order. For example, given the index is 2 and the string is "example", first it is broken into "ex" and "ample", and then glued back again as "ampleex";
+reverse the whole string. If we reverse "example", we get "elpmaxe".
+These commands may be performed multiple times. Your task is to print the resulting string after performing all operations.
+
+Input: The first line is the given string. The second line is NN – the number of commands. In the following NN lines are commands.
+
+split index – split the string by index ‘index’ and invert the pieces;
+reverse – reverse the string.
+Output: print the resulting string after all operations.
 ```java
+import java.util.*;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        String word = scanner.nextLine();
+        int amountOfCommands = Integer.parseInt(scanner.nextLine());
+        CycledDoublyLinkedList<String> letters = InputUtils.splitToList(word);
+
+        for (int i = 0; i < amountOfCommands; i++) {
+            String line = scanner.nextLine();
+            InputUtils.runFromString(line, letters);
+        }
+
+        System.out.println(letters.toString());
+    }
+}
+
+class InputUtils {
+    /**
+     * This static fabric methods creates CycledDoublyLinkedList of letters as Strings from given String word.
+     *
+     * @param word - provided word to be split into letters and inserted into the list
+     * @return CycledDoublyLInkedList of String letters from given word
+     */
+    public static CycledDoublyLinkedList<String> splitToList(String word) {
+        CycledDoublyLinkedList<String> list = new CycledDoublyLinkedList<>();
+        String[] array = word.split("");
+        for (String elem : array) {
+            list.addLast(elem);
+        }
+        return list;
+    }
+    
+    /**
+     * Method analyzes provided String line and spilts it into command and parameter;
+     * for given String command it gets CycledCommand and runs apply method for cmd, with list and parameter arguments.
+     *
+     * @param line - line with arguments
+     * @param list - CycledDoublyLinkedList to be modified
+     * @param <E> - type of elements in the list
+     * @throws IllegalArgumentException - if command is not found
+     */
+    public static <E> void runFromString(String line, CycledDoublyLinkedList<E> list) {
+        String[] arguments = line.split("\\s+");
+        String command = arguments[0];
+        int emptyParameter = -1;
+        int parameter = arguments.length > 1 ? Integer.parseInt(arguments[1]) : emptyParameter;
+        CycledCommand cmd = CycledCommand.getCommandFor(command);
+        cmd.apply(list, parameter);
+    }    
+}
+
+enum CycledCommand {
+    REVERSE("reverse") {
+        @Override
+        public <E> void apply(CycledDoublyLinkedList<E> list, int parameter) {
+            list.reverse();
+        }
+    }, SPLIT("split") {
+        @Override
+        public <E> void apply(CycledDoublyLinkedList<E> list, int parameter) {
+            list.split(parameter);
+        }
+    };
+
+    private final String command;
+
+    CycledCommand(String command) {
+        this.command = command;
+    }
+
+    public static CycledCommand getCommandFor(String value) {
+        for (CycledCommand name : values()) {
+            if (name.command.equals(value)) {
+                return name;
+            }
+        }
+        throw new IllegalArgumentException("Wrong command provided: " + value + "\n" +
+                                            "Please use following: split X / reverse");
+    }
+
+    public abstract <E> void apply(CycledDoublyLinkedList<E> list, int parameter);
+}
+
+class CycledDoublyLinkedList<E> {
+
+    private Node<E> head;
+    private Node<E> tail;
+    private int size;
+
+    public CycledDoublyLinkedList() {
+        size = 0;
+    }
+
+    public Node<E> getHead() {
+        return head;
+    }
+
+    public Node<E> getTail() {
+        return tail;
+    }
+
+    public int getSize() {
+        return size;
+    }
+
+    public boolean isEmpty() {
+        return size == 0;
+    }
+
+    /**
+     * Method adds element at the tail of doubly linked list.
+     *
+     * @param elem - element to be added
+     */
+    public void addLast(E elem) {
+
+        Node<E> tmp = new Node<>(elem, head, tail);
+
+        if (tail != null) {
+            tail.next = tmp;
+            head.prev = tmp;
+        }
+
+        tail = tmp;
+
+        if (head == null) {
+            head = tmp;
+        }
+        size++;
+    }
+
+    /**
+     * Method reverse the order of cycled doubly linked list;
+     * The list will be reversed after this call returns.
+     */
+    public void reverse() {
+        Node<E> node;
+        Node<E> oldHead = head;
+        Node<E> oldTail = tail;
+        Node<E> current = head;
+
+        /* swap next and prev for all nodes of list */
+        for (int i = 0; i < size; i++) {
+            node = current.prev;
+            current.prev = current.next;
+            current.next = node;
+            current = current.prev;
+        }
+
+        /* swap first and last nodes of list */
+        head = oldTail;
+        tail = oldHead;
+    }
+
+    /**
+     * Method splits the list at given index and swaps the parts;
+     * For example: "example".split(2) => "ex" + ""ample" => "ampleex"
+     *
+     * @param index - index pointing new head of the list
+     */
+    public void split(int index) {
+        Node<E> pointer = this.head;
+        for (int i = 0; i < index; i++) {
+            pointer = pointer.getNext();
+        }
+        tail = pointer.getPrev();
+        head = pointer;
+    }
+
+    @Override
+    public String toString() {
+
+        Node<E> tmp = head;
+        StringBuilder result = new StringBuilder();
+
+        for (int i = 0; i < size; i++) {
+            result.append(tmp.value);
+            tmp = tmp.next;
+        }
+
+        return result.toString();
+    }
+
+    public static class Node<E> {
+
+        private final E value;
+        private Node<E> next;
+        private Node<E> prev;
+
+        Node(E element, Node<E> next, Node<E> prev) {
+            this.value = element;
+            this.next = next;
+            this.prev = prev;
+        }
+
+        public Node<E> getNext() {
+            return next;
+        }
+
+        public Node<E> getPrev() {
+            return prev;
+        }
+
+        public E getValue() {
+            return value;
+        }
+    }
+}
 ```
 ***
