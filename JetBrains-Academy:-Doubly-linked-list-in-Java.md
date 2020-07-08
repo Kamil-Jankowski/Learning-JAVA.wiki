@@ -1286,7 +1286,7 @@ class CycledDoublyLinkedList<E> {
 _You’re given a string with no more than 1000 Latin characters and the commands of two types:_
 
 * _cut the string by given index and merge it back together in a different order. For example, given the index is 2 and the string is "example", first it is broken into "ex" and "ample", and then glued back again as "ampleex";_
-*_ reverse the whole string. If we reverse "example", we get "elpmaxe"._
+* _reverse the whole string. If we reverse "example", we get "elpmaxe"._
 
 _These commands may be performed multiple times. Your task is to print the resulting string after performing all operations._
 
