@@ -79,11 +79,64 @@ class TreeUtils {
 ```
 ***
 
-**Task:**
+**A full binary tree:**
 
+_Given a tree represented as a list of pairs of adjacent nodes. Write a program that checks whether the given tree is a full binary tree._
 
+Input: _the first line contains an integer **n ≤ 100** — the number of edges in the tree. Each of the following **n** lines contains a pair of two integers representing an edge. The first integer is a parent node, the second one is a child. The node numbered 00 is a root. It is guaranteed that the input corresponds to a correct tree._
+
+Output: _print "yes" if the given tree is a full binary and "no" otherwise._
 ```java
+import java.util.*;
 
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int lines = Integer.parseInt(scanner.nextLine());
+        Map<Integer, List<Integer>> nodes = new HashMap<>();
+
+        for (int i = 0; i < lines; i++) {
+            String[] pair = scanner.nextLine().split("\\s+");
+            int parent = Integer.parseInt(pair[0]);
+            int child = Integer.parseInt(pair[1]);
+
+            if (nodes.containsKey(parent)) {
+                nodes.get(parent).add(child);
+            } else {
+                List<Integer> children = new ArrayList<>();
+                children.add(child);
+                nodes.put(parent, children);
+            }
+        }
+
+        System.out.println(TreeUtils.isFullBinaryTree(nodes) ? "yes" : "no");
+    }
+}
+
+class TreeUtils {
+    /**
+     * Method checks if given map represents full binary tree (all parents have exactly two children).
+     *
+     * @param map - map containing parent as a key and list of children as value;
+     * @param <E> - type of elements in the map;
+     * @return true if map is full binary tree, false otherwise;
+     */
+    public static <E> boolean isFullBinaryTree(Map<E, List<E>> map) {
+        Set<E> parents = map.keySet();
+        boolean isFullBinary = true;
+
+        for (E parent : parents) {
+            if (map.get(parent).size() == 2) {
+                isFullBinary = true;
+            } else {
+                isFullBinary = false;
+                break;
+            }
+        }
+
+        return isFullBinary;
+    }
+}
 ```
 ***
 
