@@ -140,11 +140,96 @@ class TreeUtils {
 ```
 ***
 
-**Task:**
+**Finding the leaves of a tree:**
 
+_Given a tree in the format of "parent-child" pairs. Write a program that prints the leaves of the tree in ascending order._
 
+Input: _The first line contains an integer **n** — the number of edges in a tree. Each of the next **n** lines contains two integers separated by space. Each pair of integers corresponds to an edge of a tree: the first integer is a parent, the second one is a child. The node numbered **0** is a root. It is guaranteed that the input corresponds to a correct tree._
+
+Output: _The first line should contain the number of leaves in the tree. The second line should be a sequence of these leaves in ascending order._
 ```java
+import java.util.*;
 
+public class Main {
+    public static void main(String[] args) {
+        Leafs<Integer> leafs = Leafs.create();
+        Scanner scanner = new Scanner(System.in);
+        int lines = Integer.parseInt(scanner.nextLine());
+        int[] parents = new int[lines];
+
+        for (int i = 0; i < lines; i++) {
+            String[] pair = scanner.nextLine().split("\\s+");
+            int parent = Integer.parseInt(pair[0]);
+            int child = Integer.parseInt(pair[1]);
+            leafs.add(child);
+            parents[i] = parent;
+        }
+
+        for (int p : parents) {
+            leafs.remove(p);
+        }
+
+        System.out.println(leafs.size());
+        System.out.println(leafs.toString());    
+    }
+}
+
+class Leafs<E> {
+
+    private final Set<E> leafSet;
+
+    /**
+     * Method initializes new collection of leafs.
+     *
+     * @param <E> - type of leaf elements
+     * @return empty Leafs collection
+     */
+    public static <E> Leafs<E> create() {
+        return new Leafs<>();
+    }
+
+    /**
+     * Private constructor.
+     */
+    private Leafs() {
+        leafSet = new TreeSet<>();
+    }
+
+    /**
+     * Method adds new child into the collection of leafs.
+     *
+     * @param child to be added to collection
+     */
+    public void add(E child) {
+        leafSet.add(child);
+    }
+
+    /**
+     * Method removes a leaf from the collection.
+     *
+     * @param parent - element to be removed from the collection of leafs
+     */
+    public void remove(E parent) {
+        leafSet.remove(parent);
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        for (E elem : leafSet) {
+            sb.append(elem).append(" ");
+        }
+        return sb.toString();
+    }
+
+    /**
+     *
+     * @return size of leafs collection
+     */
+    public int size() {
+        return leafSet.size();
+    }
+}
 ```
 ***
 
