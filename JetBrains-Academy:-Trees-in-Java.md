@@ -154,6 +154,20 @@ class TreeUtils {
 ```
 ***
 
+**The pre-order traversal:**
+
+_A full ternary tree with depth n is given. Write a program that prints all nodes of the tree in Pre-Order. Enumeration starts from 0 and goes sequentially through the levels. In the picture below you can see a tree with depth 2._
+
+_Pre-order for k-ary tree is (Root, Child_1, …., Child_k)._
+
+Input: _**n** is the depth of the tree._
+
+Output: _a sequence of nodes in Pre-Order divided by spaces._
+```java
+
+```
+***
+
 **The height of a tree (v1):**
 
 _One more way to represent a tree in computer memory is to store it as an array of parents. For example, an array of parents is as follows:_
@@ -232,20 +246,6 @@ class TreeUtils {
 }
 ```
 _v2 - **O(k)**_
-```java
-
-```
-***
-
-**The pre-order traversal:**
-
-_A full ternary tree with depth n is given. Write a program that prints all nodes of the tree in Pre-Order. Enumeration starts from 0 and goes sequentially through the levels. In the picture below you can see a tree with depth 2._
-
-_Pre-order for k-ary tree is (Root, Child_1, …., Child_k)._
-
-Input: _**n** is the depth of the tree._
-
-Output: _a sequence of nodes in Pre-Order divided by spaces._
 ```java
 
 ```
