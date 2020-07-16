@@ -34,7 +34,7 @@ public class Main {
     }
 }
 
-class Leafs<E> {
+class Leafs<E extends Comparable<E>> {
 
     private final Set<E> leafSet;
 
@@ -44,7 +44,7 @@ class Leafs<E> {
      * @param <E> - type of leaf elements
      * @return empty Leafs collection
      */
-    public static <E> Leafs<E> create() {
+    public static <E extends Comparable<E>> Leafs<E> create() {
         return new Leafs<>();
     }
 
