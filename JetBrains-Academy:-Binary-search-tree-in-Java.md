@@ -87,9 +87,19 @@ class BinarySearchTree {
 ```
 ***
 
-**Task:**
+**The in-order traversal:**
 
+_There is an empty binary tree and three operations on it:_
 
+* _`+ x value`: add a node with the key ‘x’ and the value ‘value’;_
+* _`- x`: delete the node with the key ‘x’;_
+* _`! x new`: change the value of the node with the key ‘x’ to ‘new’._
+
+_Print values of the resulting tree in-order._
+
+Input: _On the first line – the number of queries **n**. On the following **n** lines there are queries of three types: `+ x value`, `- x` and `! x new`._
+
+Output: _On the first line print the values of the resulted tree in-order, divided by spaces._
 ```java
 
 ```
