@@ -101,6 +101,168 @@ Input: _On the first line – the number of queries **n**. On the following **n*
 
 Output: _On the first line print the values of the resulted tree in-order, divided by spaces._
 ```java
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int lines = Integer.parseInt(scanner.nextLine());
+        BinarySearchTree tree = new BinarySearchTree();
+        int key; 
+        int value;
+        
+        for (int i = 0; i < lines; i++) {
+            String[] params = scanner.nextLine().split("\\s+");
+            String command = params[0];
+            switch (command) {
+                case "+":
+                    key = Integer.parseInt(params[1]);
+                    value = Integer.parseInt(params[2]);
+                    tree.insert(key, value);
+                    break;
+                case "-":
+                    key = Integer.parseInt(params[1]);
+                    tree.remove(key);
+                    break;
+                case "!":
+                    key = Integer.parseInt(params[1]);
+                    value = Integer.parseInt(params[2]);
+                    tree.changeValue(key, value);
+                    break;
+                default:
+                    System.out.println("Wrong command symbol provided. Please use: + / - / !");
+                    break;
+            }
+        }
+        
+        tree.printInOrder();
+    }
+}
+
+class BinarySearchTree {
+
+    private Node root;
+
+    private Node search(Node t, int key) {
+        if (t == null || t.key == key) {
+            return t;
+        }
+        if (key < t.key) {
+            return search(t.left, key);
+        } else {
+            return search(t.right, key);
+        }
+    }
+
+    /**
+     *
+     * @param key to be found
+     * @return first appearance of the key in the tree
+     */
+    public Node search(int key) {
+        return search(root, key);
+    }
+
+    private Node insert(Node t, Node parent, int key, int value) {
+        if (t == null) {
+            t = new Node(key, value, parent);
+        } else {
+            if (key < t.key) {
+                t.left = insert(t.left, t, key, value);
+            } else {
+                t.right = insert(t.right, t, key, value);
+            }
+        }
+        return t;
+    }
+
+    public void insert(int key, int value) {
+        root = insert(root, null, key, value);
+    }
+
+    void replace(Node a, Node b) {
+        if (a.parent == null) {
+            root = b;
+        } else if (a == a.parent.left) {
+            a.parent.left = b;
+        } else {
+            a.parent.right = b;
+        }
+        if (b != null){
+            b.parent = a.parent;
+        }
+    }
+
+    private void remove(Node t, int key) {
+        if (t == null) {
+            return;
+        }
+        if (key < t.key) {
+            remove(t.left, key);
+        } else if (key > t.key) {
+            remove(t.right, key);
+        } else if (t.left != null && t.right != null) {
+            Node m = t.right;
+            while (m.left != null) {
+                m = m.left;
+            }
+            t.key = m.key;
+            t.value = m.value;
+            replace(m, m.right);
+        } else if (t.left != null) {
+            replace(t, t.left);
+        } else if (t.right != null) {
+            replace(t, t.right);
+        } else {
+            replace(t, null);
+        }
+    }
+
+    /**
+     * Removes first key found in the tree
+     *
+     * @param key of the node to be removed
+     */
+    public void remove(int key) {
+        remove(root, key);
+    }
+
+    public void printInOrder() {
+        printInOrder(root);
+        System.out.println();
+    }
+
+    private void printInOrder(Node node) {
+        if (node == null) {
+            return;
+        }
+
+        printInOrder(node.left);
+        System.out.print(node.value + " ");
+        printInOrder(node.right);
+    }
+
+    public void changeValue(int key, int newValue) {
+        search(key).value = newValue;
+    }
+
+    static class Node {
+        int key;
+        int value;
+        Node left;
+        Node right;
+        Node parent;
+
+        public Node(int key, int value, Node parent) {
+            this.key = key;
+            this.value = value;
+            this.parent = parent;
+        }
+    }
+}
+```
+or
+```java
 
 ```
 ***
