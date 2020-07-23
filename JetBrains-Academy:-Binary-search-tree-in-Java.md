@@ -460,9 +460,13 @@ class BinarySearchTree {
 ```
 ***
 
-**Task:**
+**The depth of the nodes:**
 
+_There is an empty binary search tree. You receive two types of queries: add a node with a given key and determine the depth of the node with a given key. For each ‘depth determination’ query print the calculated depth._
 
+Input: _On the first line there is a number of queries **n**. On the next **n** lines there are queries of two types: `+ x` that adds an element with the key **x** to the binary search tree and `? x` that determines the depth of the vertex with the **x** key._
+
+Output: _For all queries of `? x` type print the depth of the node with the key **x** in the new line. If there is no such node, print `no`._
 ```java
 
 ```
