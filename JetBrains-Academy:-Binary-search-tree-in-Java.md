@@ -263,7 +263,200 @@ class BinarySearchTree {
 ```
 or
 ```java
+import java.util.*;
 
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        BinarySearchTree tree = new BinarySearchTree();
+        int lines = Integer.parseInt(scanner.nextLine());
+
+        for (int i = 0; i < lines; i++) {
+            String[] params = scanner.nextLine().split("\\s+");
+            InputUtils.executeOperations(params, tree);
+        }
+
+        tree.printInOrder();
+    }
+}
+
+class InputUtils {
+
+    public static void executeOperations(String[] arguments, BinarySearchTree tree) {
+        String command = arguments[0];
+        Command cmd = Command.getCommandFor(command);
+        run(Objects.requireNonNull(cmd), tree, arguments);
+    }
+
+
+    private static <E> void run(Command command, BinarySearchTree tree, String... arguments){
+        command.apply(tree, arguments);
+    }
+}
+
+enum Command {
+    INSERT("+") {
+        @Override
+        public void apply(BinarySearchTree tree, String... arguments) {
+            int key = Integer.parseInt(arguments[1]);
+            int value = Integer.parseInt(arguments[2]);
+            tree.insert(key, value);
+        }
+    }, REMOVE("-") {
+        @Override
+        public void apply(BinarySearchTree tree, String... arguments) {
+            int key = Integer.parseInt(arguments[1]);
+            tree.remove(key);
+        }
+    }, REPLACE("!") {
+        @Override
+        public void apply(BinarySearchTree tree, String... arguments) {
+            int key = Integer.parseInt(arguments[1]);
+            int value = Integer.parseInt(arguments[2]);
+            tree.changeValue(key, value);
+        }
+    };
+
+    private final String command;
+
+    Command(String command) {
+        this.command = command;
+    }
+
+    public static Command getCommandFor(String symbol) {
+        for (Command name : values()) {
+            if (name.command.equals(symbol)) {
+                return name;
+            }
+        }
+        throw new IllegalArgumentException("Wrong symbol provided: " + symbol + "\n" +
+                "Please use following: + / - / !");
+    }
+
+    public abstract void apply(BinarySearchTree tree, String... arguments);
+}
+
+class BinarySearchTree {
+
+    private Node root;
+
+    private Node search(Node t, int key) {
+        if (t == null || t.key == key) {
+            return t;
+        }
+        if (key < t.key) {
+            return search(t.left, key);
+        } else {
+            return search(t.right, key);
+        }
+    }
+
+    /**
+     *
+     * @param key to be found
+     * @return first appearance of the key in the tree
+     */
+    public Node search(int key) {
+        return search(root, key);
+    }
+
+    private Node insert(Node t, Node parent, int key, int value) {
+        if (t == null) {
+            t = new Node(key, value, parent);
+        } else {
+            if (key < t.key) {
+                t.left = insert(t.left, t, key, value);
+            } else {
+                t.right = insert(t.right, t, key, value);
+            }
+        }
+        return t;
+    }
+
+    public void insert(int key, int value) {
+        root = insert(root, null, key, value);
+    }
+
+    void replace(Node a, Node b) {
+        if (a.parent == null) {
+            root = b;
+        } else if (a == a.parent.left) {
+            a.parent.left = b;
+        } else {
+            a.parent.right = b;
+        }
+        if (b != null){
+            b.parent = a.parent;
+        }
+    }
+
+    private void remove(Node t, int key) {
+        if (t == null) {
+            return;
+        }
+        if (key < t.key) {
+            remove(t.left, key);
+        } else if (key > t.key) {
+            remove(t.right, key);
+        } else if (t.left != null && t.right != null) {
+            Node m = t.right;
+            while (m.left != null) {
+                m = m.left;
+            }
+            t.key = m.key;
+            t.value = m.value;
+            replace(m, m.right);
+        } else if (t.left != null) {
+            replace(t, t.left);
+        } else if (t.right != null) {
+            replace(t, t.right);
+        } else {
+            replace(t, null);
+        }
+    }
+
+    /**
+     * Removes first key found in the tree
+     *
+     * @param key of the node to be removed
+     */
+    public void remove(int key) {
+        remove(root, key);
+    }
+
+    public void printInOrder() {
+        printInOrder(root);
+        System.out.println();
+    }
+
+    private void printInOrder(Node node) {
+        if (node == null) {
+            return;
+        }
+
+        printInOrder(node.left);
+        System.out.print(node.value + " ");
+        printInOrder(node.right);
+    }
+
+    public void changeValue(int key, int newValue) {
+        search(key).value = newValue;
+    }
+
+    static class Node {
+        int key;
+        int value;
+        Node left;
+        Node right;
+        Node parent;
+
+        public Node(int key, int value, Node parent) {
+            this.key = key;
+            this.value = value;
+            this.parent = parent;
+        }
+    }
+}
 ```
 ***
 
