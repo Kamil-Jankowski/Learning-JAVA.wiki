@@ -705,11 +705,3 @@ class BinarySearchTree {
 }
 ```
 ***
-
-**Task:**
-
-
-```java
-
-```
-***
