@@ -468,7 +468,241 @@ Input: _On the first line there is a number of queries **n**. On the next **n** 
 
 Output: _For all queries of `? x` type print the depth of the node with the key **x** in the new line. If there is no such node, print `no`._
 ```java
+import java.util.*;
 
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        BinarySearchTree tree = new BinarySearchTree();
+        int lines = Integer.parseInt(scanner.nextLine());
+
+        for (int i = 0; i < lines; i++) {
+            String[] params = scanner.nextLine().split("\\s+");
+            InputUtils.executeOperations(params, tree);
+        }
+    }
+}
+
+class InputUtils {
+
+    /**
+     * Method reads array of arguments, firs of which should be command to execute, latter - key and value;
+     * Then it passes matched command to method run for execution along with rest of arguments
+     * 
+     * @param arguments - array of Strings containing command, key, value
+     * @param tree - on which matched command will be executed
+     */
+    public static void executeOperations(String[] arguments, BinarySearchTree tree) {
+        String command = arguments[0];
+        Command cmd = Command.getCommandFor(command);
+        run(Objects.requireNonNull(cmd), tree, arguments);
+    }
+
+    /**
+     * Method runs the apply method from enum for provided command
+     * 
+     * @param command to be executed
+     * @param tree on which we execute the command
+     * @param arguments to use with the command: key, value
+     */
+    private static void run(Command command, BinarySearchTree tree, String... arguments) {
+        command.apply(tree, arguments);
+    }
+}
+
+enum Command {
+    INSERT("+") {
+        @Override
+        public void apply(BinarySearchTree tree, String... arguments) {
+            int key = Integer.parseInt(arguments[1]);
+            int value;
+            if (arguments.length < 3) {
+                value = 0;
+            } else {
+                value = Integer.parseInt(arguments[2]);
+            }
+            tree.insert(key, value);
+        }
+    }, REMOVE("-") {
+        @Override
+        public void apply(BinarySearchTree tree, String... arguments) {
+            int key = Integer.parseInt(arguments[1]);
+            tree.remove(key);
+        }
+    }, REPLACE("!") {
+        @Override
+        public void apply(BinarySearchTree tree, String... arguments) {
+            int key = Integer.parseInt(arguments[1]);
+            int value = Integer.parseInt(arguments[2]);
+            tree.changeValue(key, value);
+        }
+    }, CHECK_DEPTH("?") {
+        @Override
+        public void apply(BinarySearchTree tree, String... arguments) {
+            int key = Integer.parseInt(arguments[1]);
+            if (tree.nodeDepth(key) >= 0) {
+                System.out.println(tree.nodeDepth(key));
+            } else {
+                System.out.println("no");
+            }
+        }
+    };
+
+    private final String command;
+
+    Command(String command) {
+        this.command = command;
+    }
+
+    /**
+     *
+     * @param symbol of command
+     * @return Command object which value matches provided symbol
+     * @throws IllegalArgumentException when no symbol matches are found
+     */
+    public static Command getCommandFor(String symbol) {
+        for (Command name : values()) {
+            if (name.command.equals(symbol)) {
+                return name;
+            }
+        }
+        throw new IllegalArgumentException("Wrong symbol provided: " + symbol + "\n" +
+                "Please use following: + / - / ! / ?");
+    }
+
+    /**
+     * 
+     * @param tree to be modified by Command object
+     * @param arguments i.e. key and value, or just key
+     */
+    public abstract void apply(BinarySearchTree tree, String... arguments);
+}
+
+class BinarySearchTree {
+
+    private Node root;
+
+    private Node search(Node t, int key) {
+        if (t == null || t.key == key) {
+            return t;
+        }
+        if (key < t.key) {
+            return search(t.left, key);
+        } else {
+            return search(t.right, key);
+        }
+    }
+
+    /**
+     *
+     * @param key to be found
+     * @return first appearance of the key in the tree
+     */
+    public Node search(int key) {
+        return search(root, key);
+    }
+
+    private Node insert(Node t, Node parent, int key, int value) {
+        if (t == null) {
+            t = new Node(key, value, parent);
+        } else {
+            if (key < t.key) {
+                t.left = insert(t.left, t, key, value);
+            } else {
+                t.right = insert(t.right, t, key, value);
+            }
+        }
+        return t;
+    }
+
+    public void insert(int key, int value) {
+        root = insert(root, null, key, value);
+    }
+
+    void replace(Node a, Node b) {
+        if (a.parent == null) {
+            root = b;
+        } else if (a == a.parent.left) {
+            a.parent.left = b;
+        } else {
+            a.parent.right = b;
+        }
+        if (b != null){
+            b.parent = a.parent;
+        }
+    }
+
+    private void remove(Node t, int key) {
+        if (t == null) {
+            return;
+        }
+        if (key < t.key) {
+            remove(t.left, key);
+        } else if (key > t.key) {
+            remove(t.right, key);
+        } else if (t.left != null && t.right != null) {
+            Node m = t.right;
+            while (m.left != null) {
+                m = m.left;
+            }
+            t.key = m.key;
+            t.value = m.value;
+            replace(m, m.right);
+        } else if (t.left != null) {
+            replace(t, t.left);
+        } else if (t.right != null) {
+            replace(t, t.right);
+        } else {
+            replace(t, null);
+        }
+    }
+
+    /**
+     * Removes first key found in the tree
+     *
+     * @param key of the node to be removed
+     */
+    public void remove(int key) {
+        remove(root, key);
+    }
+
+    public void changeValue(int key, int newValue) {
+        search(key).value = newValue;
+    }
+
+    public int nodeDepth(int key) {
+        int depth = 0;
+        Node node = search(key);
+        if (node == null) {
+            return -1;
+        } else {
+            while (node.hasParent()) {
+                depth++;
+                node = node.parent;
+            }
+        }
+        return depth;
+    }
+
+    static class Node {
+        int key;
+        int value;
+        int depth;
+        Node left;
+        Node right;
+        Node parent;
+
+        public Node(int key, int value, Node parent) {
+            this.key = key;
+            this.value = value;
+            this.parent = parent;
+        }
+
+        public boolean hasParent() {
+            return parent != null;
+        }
+    }
+}
 ```
 ***
 
