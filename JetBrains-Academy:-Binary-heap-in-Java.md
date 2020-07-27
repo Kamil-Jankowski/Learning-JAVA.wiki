@@ -211,9 +211,15 @@ class MinBinaryHeap {
 ```
 ***
 
-**Task:**
+**Swaps:**
 
+_Numbers from **1** to **n** are added to `minHeap` in a certain order. For each number find out how many times it changed its position in the `minHeap`. Presume that you use the code that was given in the first part of the lesson._
 
+Clarification: _for addition use method `insert()`, add nodes in the same order as they are in the input._
+
+Input: _In the first line is the number **n**. In the second line, divided by spaces, are **n** numbers from **1** to **n**._
+
+Output: _**n** numbers divided by spaces: **i-th** number indicates the number of position changes of the number **i** in the constructed `minHeap`._
 ```java
 
 ```
