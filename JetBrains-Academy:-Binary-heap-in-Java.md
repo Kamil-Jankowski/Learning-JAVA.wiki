@@ -221,13 +221,157 @@ Input: _In the first line is the number **n**. In the second line, divided by sp
 
 Output: _**n** numbers divided by spaces: **i-th** number indicates the number of position changes of the number **i** in the constructed `minHeap`._
 ```java
+import java.util.*;
 
+class Main {
+    public static void main(String[] args) {
+        
+        Scanner scanner = new Scanner(System.in);
+        int size = scanner.nextInt();
+        MinBinaryHeap myHeap = new MinBinaryHeap(size);
+
+        for (int i = 0; i < size; i++) {
+            myHeap.insert(scanner.nextInt());
+        }
+
+        int[] swaps = myHeap.countSwaps();
+        
+        for (int i = 0; i < size; i++) {
+            System.out.print(swaps[i] + " ");
+        }
+    }
+}
+```
+```java
+class MinBinaryHeap {
+
+    private final int maxSize;
+    private int size;
+    private final int[] heap;
+    private final int[] swaps;
+
+    public MinBinaryHeap(int maxSize) {
+        this.maxSize = maxSize;
+        this.size = 0;
+        heap = new int[this.maxSize + 1];
+        swaps = new int[this.maxSize];
+        heap[0] = Integer.MIN_VALUE;
+    }
+
+    public boolean isEmpty() {
+        return size == 0;
+    }
+
+    public int depth() {
+        int depth = 0;
+        for (int i = size; i > 1; i = i / 2) {
+            depth++;
+        }
+        return depth;
+    }
+
+    public int[] countSwaps() {
+        // sorting swaps in ascending order:
+        Map<Integer, Integer> elementSwaps = new TreeMap<>();
+        for (int i = 1; i <= size; i++) {
+            elementSwaps.put(this.heap[i], this.swaps[i - 1]);
+        }
+        // getting sorted array of swaps from values of the map
+        Collection<Integer> swapCounts = elementSwaps.values();
+        return swapCounts.stream().mapToInt(x -> x).toArray();
+    }
+
+    public void insert(int element) throws Overflow {
+        int index = ++size;
+        if (size > maxSize) {
+            throw new Overflow();
+        }
+        this.heap[index] = element;
+
+        while (heap[index] < heap[index / 2]) {
+            swap(index, index / 2);
+            index = index / 2;
+        }
+    }
+
+    public int extractMin() {
+        if (isEmpty()) {
+            throw new NoSuchElementException("No elements in the heap");
+        }
+        int popped = heap[1];
+        heap[1] = heap[size--];
+        minHeapify(1);
+        return popped;
+    }
+
+    public void convertToMinHeap() {
+        for (int pos = size / 2; pos >= 1; pos--) {
+            minHeapify(pos);
+        }
+    }
+
+    private void swap(int fpos, int spos) {
+        int tmp = heap[fpos];
+        heap[fpos] = heap[spos];
+        heap[spos] = tmp;
+
+        // swaps counter:
+        int tmpS = swaps[fpos - 1];
+        swaps[fpos - 1] = swaps[spos - 1] + 1;
+        swaps[spos - 1] = tmpS + 1;
+    }
+
+    /**
+     * Method is based on the principle that there is a convenient way of storing binary trees in arrays;
+     * where children of the node i will be nodes numbered 2i and 2i+1.
+     *
+     * @param pos - position of node i in the array
+     */
+    private void minHeapify(int pos) {
+        // if pos is in the middle of the heap array
+        if (2 * pos == size) {
+            // if element at the pos i is greater than the element at 2i
+            if (heap[pos] > heap[2 * pos]) {
+                swap(pos, 2 * pos);
+                minHeapify(2 * pos);
+            }
+            return;
+        }
+
+        // if pos is in the first half of the heap array
+        if (2 * pos <= size) {
+            // if element at the pos i is greater than the element at 2i or 2i+1
+            if (heap[pos] > heap[2 * pos] || heap[pos] > heap[2 * pos + 1]) {
+                // if 21 element is smaller, than it is selected to be swapped with i element on pos index
+                if (heap[2 * pos] < heap[2 * pos + 1]) {
+                    swap(pos, 2 * pos);
+                    minHeapify(2 * pos);
+                } else {
+                    swap(pos, 2 * pos + 1);
+                    minHeapify(2 * pos + 1);
+                }
+            }
+        }
+    }
+
+    static class Overflow extends ArrayIndexOutOfBoundsException {
+        Overflow() {
+            System.out.println("Heap overflow");
+        }
+    }
+}
 ```
 ***
 
-**Task:**
+**Sort with States:**
+
+_You're given an array of elements. Your task is to sort it in ascending order using a binary heap. Print not only the sorted array but also the initial state of the heap and its states after extracting every element._
 
 
+Input: _The first line contains **N**, that is the length of the array. In the next line, there are elements of the array. These are the integers that don't exceed **10<sup>9</sup>** in absolute value (**1 ≤ N ≤ 100**)._
+
+
+Output: _In the first line print the heap that was constructed after calling `minHeap()`, and in the following **N – 1** lines print heap states after removing the next element. In the last (**N + 1**) line print the sorted array._
 ```java
 
 ```
