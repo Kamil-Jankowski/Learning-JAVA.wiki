@@ -535,11 +535,3 @@ class MinBinaryHeap {
 }
 ```
 ***
-
-**Task:**
-
-
-```java
-
-```
-***
