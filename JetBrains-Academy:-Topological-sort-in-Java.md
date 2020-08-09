@@ -99,7 +99,7 @@ class Graph {
 
 _You are given several variables. There are a few constraints for those variables. Determine if the constraints conflict with each other. In case they don’t, print the number of variables that can take the smallest values._
 
-Input: _the first line contains two number n and m – the number of variables and the number of constraints. Next n lines have names of variables in Latin. The length of a variable name is less than 11. The next m lines describe constraints: {name1}<{name2} or {name1}>{name2}._
+Input: _The first line contains two numbers **n** – the number of variables, and **m** - the number of constraints. Next **n** lines have names of variables in Latin. The length of a variable name is less than 11. The next **m** lines describe constraints: `{name1} < {name2}` or `{name1} > {name2}`._
 
 Output: _NO, if constraints contradict each other. Otherwise print the number of variables that can take the smallest values._
 ```java
