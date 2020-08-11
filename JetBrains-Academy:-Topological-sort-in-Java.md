@@ -278,9 +278,13 @@ class Graph<E> {
 ```
 ***
 
-**Task:**
+**Alphabet:**
 
+_There is a made-up language. Determine the alphabetic order of its letters using lexicographically ordered words from the language. It is guaranteed that such order exists and is unambiguous._
 
+Input: _Number **n** in the first line ­­is the number of words from the language, ordered lexicographically. Next **n** lines contain those words. The length of each word is no greater than 20 characters._
+
+Output: _Print the alphabet of the language without spaces. There's only one correct output._
 ```java
 
 ```
