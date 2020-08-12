@@ -286,7 +286,174 @@ Input: _Number **n** in the first line ­­is the number of words from the langu
 
 Output: _Print the alphabet of the language without spaces. There's only one correct output._
 ```java
+import java.util.*;
 
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int lines = Integer.parseInt(scanner.nextLine());
+        String[] orderedWords = new String[lines];
+
+        for (int i = 0; i < lines; i++) {
+            orderedWords[i] = scanner.nextLine();
+        }
+
+        String alphabet = GraphUtils.createAlphabetFrom(orderedWords);
+
+        System.out.println(alphabet);
+    }
+}
+```
+```java
+class GraphUtils {
+
+    public static String createAlphabetFrom(String... words) {
+        Graph<Character> alphabet = new Graph<>(20);
+
+        checkFirstLetter(words, alphabet);
+        checkLetters(words, alphabet);
+
+        alphabet.topologicalSort();
+        return alphabet.toString();
+    }
+
+    private static void checkLetters(String[] words, Graph<Character> alphabet) {
+        for (int i = 0; i < words.length - 1; i++) {
+            String s = words[i];
+            String t = words[i + 1];
+            int minLength = Math.min(s.length(), t.length());
+
+            for (int j = 1; j < minLength; j++) {
+                if (s.charAt(j - 1) == t.charAt(j - 1) && s.charAt(j) != t.charAt(j)) {
+                    char a = s.charAt(j);
+                    char b = t.charAt(j);
+                    alphabet.addEdge(a, b);
+                    break;
+                }
+            }
+        }
+    }
+
+    private static void checkFirstLetter(String[] words, Graph<Character> alphabet) {
+        for (int i = 0; i < words.length - 1; i++) {
+            String s = words[i];
+            String t = words[i + 1];
+
+            if (s.charAt(0) != t.charAt(0)) {
+                char a = s.charAt(0);
+                char b = t.charAt(0);
+                alphabet.addEdge(a, b);
+            }
+        }
+    }
+}
+```
+```java
+class Graph<E> {
+    private final int capacity;
+    private final List<E>[] adjList;
+    private final List<E> topSort;
+    private final boolean[] visited;
+    private final List<E> nodes;
+    private final List<E> minimums;
+
+    public Graph(int n) {
+        this.capacity = n;
+        adjList = new ArrayList[n + 1];
+        topSort = new ArrayList<>();
+        visited = new boolean[n + 1];
+        nodes = new ArrayList<>();
+        minimums = new ArrayList<>();
+
+        for (int i = 0; i < capacity; i++) {
+            adjList[i] = new ArrayList<>();
+        }
+    }
+
+    public int getCapacity() {
+        return this.capacity;
+    }
+
+    public List<E> getPossibleMinimums() {
+        return minimums;
+    }
+
+    public int countMinimums() {
+        if (this.isDAG()) {
+            return this.getPossibleMinimums().size();
+        } else {
+            throw new RuntimeException("NO");
+        }
+    }
+
+    public void addNode(E node) {
+        nodes.add(node);
+        minimums.add(node);
+    }
+
+    public void addEdge(E a, E b) {
+        if (!nodes.contains(a)) {
+            addNode(a);
+        }
+        if (!nodes.contains(b)) {
+            addNode(b);
+        }
+        int indexA = nodes.indexOf(a);
+        adjList[indexA].add(b);
+        minimums.remove(b);
+    }
+
+    private void dfs(int node) {
+        visited[node] = true;
+        for (E next : adjList[node]) {
+            if (!visited[nodes.indexOf(next)]) {
+                dfs(nodes.indexOf(next));
+            }
+        }
+        topSort.add(nodes.get(node));
+    }
+
+    public List<E> topologicalSort() {
+        for (int i = 0; i < nodes.size(); i++) {
+            visited[i] = false;
+        }
+        topSort.clear();
+
+        for (int i = 0; i < nodes.size(); i++) {
+            if (!visited[i]) {
+                dfs(i);
+            }
+        }
+        Collections.reverse(topSort);
+        return topSort;
+    }
+
+    public boolean isDAG() {
+        topologicalSort();
+
+        for (int i = 0; i < capacity; i++) {
+            for (int j = 0; j <= i; j++) {
+                final E node = topSort.get(i);
+                int index = nodes.indexOf(node);
+                if (adjList[index].contains(topSort.get(j))) {
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        for (E elem : nodes) {
+            sb.append(elem);
+        }
+        return sb.toString();
+    }
+
+}
 ```
 ***
 
