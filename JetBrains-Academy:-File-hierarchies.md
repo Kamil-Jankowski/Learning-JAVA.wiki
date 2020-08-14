@@ -26,9 +26,15 @@ _Enter the names of the directories separated by spaces in any order._
 ```
 ***
 
-**Task:**
+**Find a directory with the max number of files:**
 
+_Download and unpack the following archive: https://stepik.org/media/attachments/lesson/91404/basedir.zip._
 
+_If you unpack and open it, you will see a lot of directories containing files._
+
+_You must write a program that finds a directory with the maximum number of files._
+
+_Enter the name of the directory and the number of files in it separated by one space._
 ```java
 
 ```
