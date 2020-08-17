@@ -36,7 +36,28 @@ _You must write a program that finds a directory with the maximum number of file
 
 _Enter the name of the directory and the number of files in it separated by one space._
 ```java
+    static int count = 0;
+    static int max = 0;
 
+    private static void getFile(File dirPath) {
+        File[] files = dirPath.listFiles();
+
+        if (files != null) {
+            for (File value : files) {
+                if (value.isDirectory()) {
+                    getFile(value);
+                } else {
+                    count++;
+                }
+            }
+
+            if (count > max) {
+                max = count;
+                System.out.println("Directory " + dirPath + " has " + max + " elements");
+            }
+            count = 0;
+        }
+    }
 ```
 ***
 
