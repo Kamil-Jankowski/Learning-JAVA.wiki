@@ -61,9 +61,15 @@ _Enter the name of the directory and the number of files in it separated by one 
 ```
 ***
 
-**Task:**
+**The deepest file:**
 
+_Download and unpack the following archive: https://stepik.org/media/attachments/lesson/91426/basedir.zip._
 
+_If you open it, you will see a hierarchy of files._
+
+_Write a program that finds the deepest file (or a directory) in this hierarchy._
+
+_Enter the name of the file you will get._
 ```java
 
 ```
