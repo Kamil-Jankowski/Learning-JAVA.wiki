@@ -71,7 +71,40 @@ _Write a program that finds the deepest file (or a directory) in this hierarchy.
 
 _Enter the name of the file you will get._
 ```java
+        Path path = Paths.get("basedir3");
+        Map<String, String> files;
+        try {
+            files = Files.walk(path)
+                         .map(e -> new File(String.valueOf(e)))
+                         .filter(File::isFile)
+                         .collect(Collectors.toMap(File::getName, File::getAbsolutePath));
 
+            int depth = 0;
+            int maxDepth = 0;
+            String deepestFile = "";
+
+            for (String file : files.keySet()) {
+                String absolutePath = files.get(file);
+                depth = findDepth(absolutePath);
+                if (depth > maxDepth) {
+                    maxDepth = depth;
+                    deepestFile = absolutePath;
+                }
+                depth = 0;
+            }
+
+            System.out.println(deepestFile + " depth: " + maxDepth);
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+    }
+
+    private static int findDepth(String path) {
+        String[] levels = path.split("\\\\");
+        return levels.length;
+    }
 ```
 ***
 
