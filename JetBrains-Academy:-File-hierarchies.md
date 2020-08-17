@@ -107,11 +107,3 @@ _Enter the name of the file you will get._
     }
 ```
 ***
-
-**Task:**
-
-
-```java
-
-```
-***
