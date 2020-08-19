@@ -59,7 +59,23 @@ _Read an input text from the console and print the number of words. By word we m
 
 _If the input is empty or there are no characters except spaces, print 0._
 ```java
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
 
+class Main {
+    public static void main(String[] args) throws Exception {
+        BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
+        String input = reader.readLine();
+        reader.close();
+        final String trimmed = input.trim();
+        if (trimmed.length() > 0) {
+            String[] words = trimmed.split("\\s+");
+            System.out.println(words.length);
+        } else {
+            System.out.println(0);
+        }
+    }
+}
 ```
 ***
 
