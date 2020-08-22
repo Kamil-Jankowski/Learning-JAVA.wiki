@@ -35,11 +35,31 @@ class Main {
 ```
 ***
 
-**Task:**
+**Pow:**
 
+_You are given two floating-point numbers: **a** and **b**._
 
+_Calculate and output the value of the expression **a<sup>b</sup>**._
+
+_Note: use double variables for **a** and **b**._
+
+Input data format:<br>
+_Two floating-point numbers in one line._
+
+Output data format:<br>
+_The result of the expression._
 ```java
+import java.util.*;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        double a = scanner.nextDouble();
+        double b = scanner.nextDouble();
+
+        System.out.println(Math.pow(a, b));
+    }
+}
 ```
 ***
 
