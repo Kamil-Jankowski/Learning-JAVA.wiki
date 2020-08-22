@@ -63,9 +63,15 @@ class Main {
 ```
 ***
 
-**Task:**
+**The angle between vectors:**
 
+_You are given two 2D vectors. Find the angle (in degrees) between them._
 
+Input data format:<br>
+_The first line contains two components of the first vector; the second line contains two components of the second vector. Components in one line are separated by space._
+
+Output data format:<br>
+_One `double` value: an angle between two vectors. The result can have an error of less than 1e-8._
 ```java
 
 ```
