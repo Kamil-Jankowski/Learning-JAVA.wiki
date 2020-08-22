@@ -24,30 +24,22 @@ _This program may throw `StringIndexOutOfBoundsException`. Fix it to avoid the e
 
 _In the case when the exception might happen, your updated program should output: **"Out of bounds!"**._
 ```java
+import java.util.*;
 
-```
-***
+class FixingStringIndexOutOfBoundsException {
 
-**Task:**
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
 
+        String string = scanner.nextLine();
+        int index = scanner.nextInt();
 
-```java
-
-```
-***
-
-**Task:**
-
-
-```java
-
-```
-***
-
-**Task:**
-
-
-```java
-
+        if (index < 0 || index >= string.length()) {
+            System.out.println("Out of bounds!");
+        } else {
+            System.out.println(string.charAt(index));
+        }
+    }
+}
 ```
 ***
