@@ -74,9 +74,11 @@ public class Main {
 ```
 ***
 
-**Task:**
+**The smallest value:**
 
+_A user inputs a `long` number **M**. You need to find out what is the smallest `long` **n**, so that **n! >= M**._
 
+_Use the `BigInteger` class to solve the problem. Otherwise, your solution won't pass all the tests._
 ```java
 
 ```
