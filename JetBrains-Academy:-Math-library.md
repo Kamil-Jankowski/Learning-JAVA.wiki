@@ -134,7 +134,7 @@ class Vector {
 
 _You are given real numbers **a**, **b** and **c**, where **a ≠ 0**._
 
-_Solve the quadratic equation **ax<sup>2</sup> + bx + c = 0** and output all of its roots._
+_Solve the quadratic equation **ax<sup>2</sup> + bx + c = 0** and output all of its roots in ascending order._
 
 _It is guaranteed that the equation always has two roots._
 ```java
