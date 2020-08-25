@@ -80,13 +80,45 @@ _A user inputs a `long` number **M**. You need to find out what is the smallest 
 
 _Use the `BigInteger` class to solve the problem. Otherwise, your solution won't pass all the tests._
 ```java
+import java.math.BigInteger;
+import java.util.Scanner;
 
+public class Main {
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String m = scanner.nextLine();
+        
+        BigInteger biggestFactorial = findMaxFactorialLowerThan(new BigInteger(m));
+        System.out.println(biggestFactorial);
+    }
+
+    private static BigInteger findMaxFactorialLowerThan(BigInteger m) {
+        BigInteger factorial = BigInteger.ONE;
+        BigInteger n = BigInteger.ZERO;
+
+        while (n.compareTo(m) < 0) {
+            n = n.add(BigInteger.ONE);
+            factorial = factorial.multiply(n);
+            if (factorial.compareTo(m) >= 0) {
+                break;
+            }
+        }
+        return n;
+    }
+}
 ```
 ***
 
-**Task:**
+**Double factorial:**
 
+_Implement a function to compute the double factorial. It is the product of natural numbers of the same parity, not exceeding a given number._
 
+_For example:_
+_7!!=7⋅5⋅3⋅1_
+_8!!=8⋅6⋅4⋅2_
+
+_The function argument can be any non-negative integer._
 ```java
 
 ```
