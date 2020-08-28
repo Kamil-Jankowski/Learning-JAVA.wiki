@@ -2,44 +2,56 @@
 
 **Convert numbers to days:**
 
-Write a program that reads a year and three days of this year (by their numbers) from the standard input and output all dates corresponding to these numbers in the same order.
-
- Report a typo
-Sample Input 1:
-
-2017
-315
-5
-42
-Sample Output 1:
-
-2017-11-11
-2017-01-05
-2017-02-11
+_Write a program that reads a year and three days of this year (by their numbers) from the standard input and output all dates corresponding to these numbers in the same order._
 ```java
+import java.util.*;
+import java.time.*;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int year = Integer.parseInt(scanner.nextLine());
+        int day1 = Integer.parseInt(scanner.nextLine());
+        int day2 = Integer.parseInt(scanner.nextLine());
+        int day3 = Integer.parseInt(scanner.nextLine());
+
+        LocalDate date1 = convertNumberToDate(year, day1);
+        LocalDate date2 = convertNumberToDate(year, day2);
+        LocalDate date3 = convertNumberToDate(year, day3);
+        
+        System.out.println(date1);
+        System.out.println(date2);
+        System.out.println(date3);
+    }
+    
+    public static LocalDate convertNumberToDate(int year, int day) {
+        return LocalDate.ofYearDay(year, day);
+    }
+}
 ```
 ***
 
 **10 days before:**
 
-Write a program that reads a date from the standard input and prints a date that is 10 days before.
-
- Report a typo
-Sample Input 1:
-
-2017-06-03
-Sample Output 1:
-
-2017-05-24
-Sample Input 2:
-
-2017-04-28
-Sample Output 2:
-
-2017-04-18
+_Write a program that reads a date from the standard input and prints a date that is 10 days before._
 ```java
+import java.util.*;
+import java.time.*;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(input);
+        LocalDate date1 = LocalDate.parse(scanner.nextLine());
+        LocalDate date2 = LocalDate.parse(scanner.nextLine());
+
+        System.out.println(earlier10Days(date1));
+        System.out.println(earlier10Days(date2));
+    }
+    
+    public static LocalDate earlier10Days(LocalDate date) {
+        return date.minusDays(10);
+    }
+}
 ```
 ***
 
