@@ -1,0 +1,243 @@
+## JetBrains Academy: LocalDate
+
+**Convert numbers to days:**
+
+Write a program that reads a year and three days of this year (by their numbers) from the standard input and output all dates corresponding to these numbers in the same order.
+
+ Report a typo
+Sample Input 1:
+
+2017
+315
+5
+42
+Sample Output 1:
+
+2017-11-11
+2017-01-05
+2017-02-11
+```java
+
+```
+***
+
+**10 days before:**
+
+Write a program that reads a date from the standard input and prints a date that is 10 days before.
+
+ Report a typo
+Sample Input 1:
+
+2017-06-03
+Sample Output 1:
+
+2017-05-24
+Sample Input 2:
+
+2017-04-28
+Sample Output 2:
+
+2017-04-18
+```java
+
+```
+***
+
+**The first day of a month or not:**
+
+We are used to talking about days in relation to their position in a month, for example, February 22. But as we've already mentioned, there's another way to address a day: to give an order number to each day in a year. Then we could say, for example, "53rd day of the year".
+
+Write a program that reads a year and the order number of a day, and checks if this day is the first day of a month or not.
+
+The program must output either "true" or "false".
+
+ Report a typo
+Sample Input 1:
+
+2017 31
+Sample Output 1:
+
+false
+```java
+
+```
+***
+
+**30 years before and after:**
+
+Write a program that reads a date from the standard input and prints two dates: 30 years before and after compared to the given date.
+
+ Report a typo
+Sample Input 1:
+
+2017-06-03
+Sample Output 1:
+
+1987-06-03
+2047-06-03
+Sample Input 2:
+
+2017-04-28
+Sample Output 2:
+
+1987-04-28
+2047-04-28
+```java
+
+```
+***
+
+**2 weeks after:**
+
+Write a program that reads a date from the standard input and prints a date that is 2 weeks after.
+
+ Report a typo
+Sample Input 1:
+
+2017-06-03
+Sample Output 1:
+
+2017-06-17
+Sample Input 2:
+
+2017-04-28
+Sample Output 2:
+
+2017-05-12
+```java
+
+```
+***
+
+**Getting information on a day:**
+
+Write a program that reads a date from the standard input and output the following information on it:
+
+1) number of the day in the year;
+
+2) the number of the day in the month.
+
+ Report a typo
+Sample Input 1:
+
+2017-06-03
+Sample Output 1:
+
+154 3
+Sample Input 2:
+
+2017-04-28
+Sample Output 2:
+
+118 28
+```java
+
+```
+***
+
+**The first and the last day of a month:**
+
+Write a program that reads a year and a month and outputs the first and the last day of this month.
+
+ Report a typo
+Sample Input 1:
+
+2017
+1
+Sample Output 1:
+
+2017-01-01 2017-01-31
+```java
+
+```
+***
+
+**The last day of a month:**
+
+We normally speak of a day by addressing a month, for example, August 30. Another way to indicate a day is to give an order number to each day in a year. Then we could say, for example, "242nd day of the year".
+
+Write a program that reads a year and the number of a day in this year, and checks if the day is the last day of a month or not.
+
+The program must output either "true" or "false".
+
+ Report a typo
+Sample Input 1:
+
+2017 31
+Sample Output 1:
+
+true
+```java
+
+```
+***
+
+**The n-th day from the end of a month:**
+
+Write a program that prints the n-th day from the end of a month.
+
+The program must read a year, a month and an offset from the end of the month and output the date.
+
+ Report a typo
+Sample Input 1:
+
+2017 1 1
+Sample Output 1:
+
+2017-01-31
+```java
+
+```
+***
+
+**Print dates of a year with an offset:**
+
+Write a program that prints all dates of the given year with a specified offset applied.
+
+It should read a starting date and a value of an offset (in days).
+
+In the output, dates should be printed in ascending order with the starting date included. Do not output the dates from the next year.
+
+ Report a typo
+Sample Input 1:
+
+2017-12-19
+4
+Sample Output 1:
+
+2017-12-19
+2017-12-23
+2017-12-27
+2017-12-31
+Sample Input 2:
+
+2017-09-22
+100
+Sample Output 2:
+
+2017-09-22
+2017-12-31
+```java
+
+```
+***
+
+**Find all mondays:**
+
+Write a program that reads a year and the number of a month (1-12) and prints dates of all Mondays of this month in the correct order (from the first to the last).
+
+ Report a typo
+Sample Input 1:
+
+2017 1
+Sample Output 1:
+
+2017-01-02
+2017-01-09
+2017-01-16
+2017-01-23
+2017-01-30
+```java
+
+```
+***
