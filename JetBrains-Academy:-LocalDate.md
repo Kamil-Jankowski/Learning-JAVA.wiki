@@ -40,12 +40,10 @@ import java.time.*;
 
 class Main {
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(input);
-        LocalDate date1 = LocalDate.parse(scanner.nextLine());
-        LocalDate date2 = LocalDate.parse(scanner.nextLine());
+        Scanner scanner = new Scanner(System.in);
+        LocalDate date = LocalDate.parse(scanner.nextLine());
 
-        System.out.println(earlier10Days(date1));
-        System.out.println(earlier10Days(date2));
+        System.out.println(earlier10Days(date));
     }
     
     public static LocalDate earlier10Days(LocalDate date) {
