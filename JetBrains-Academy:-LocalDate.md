@@ -55,65 +55,64 @@ class Main {
 
 **The first day of a month or not:**
 
-We are used to talking about days in relation to their position in a month, for example, February 22. But as we've already mentioned, there's another way to address a day: to give an order number to each day in a year. Then we could say, for example, "53rd day of the year".
+_We are used to talking about days in relation to their position in a month, for example, February 22. But as we've already mentioned, there's another way to address a day: to give an order number to each day in a year. Then we could say, for example, "53rd day of the year"._
 
-Write a program that reads a year and the order number of a day, and checks if this day is the first day of a month or not.
+_Write a program that reads a year and the order number of a day, and checks if this day is the first day of a month or not._
 
-The program must output either "true" or "false".
-
- Report a typo
-Sample Input 1:
-
-2017 31
-Sample Output 1:
-
-false
+_The program must output either "**true**" or "**false**"._
 ```java
+import java.time.*;
+import java.util.*;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String[] data = scanner.nextLine().split("\\s+");
+
+        final int year = Integer.parseInt(data[0]);
+        final int dayOfYear = Integer.parseInt(data[1]);
+        
+        LocalDate date = LocalDate.ofYearDay(year, dayOfYear);
+        System.out.println(isFirstDayOfTheMonth(date));
+    }
+    
+    public static boolean isFirstDayOfTheMonth(LocalDate date) {
+        return date.getDayOfMonth() == 1;
+    }
+}
 ```
 ***
 
 **30 years before and after:**
 
-Write a program that reads a date from the standard input and prints two dates: 30 years before and after compared to the given date.
-
- Report a typo
-Sample Input 1:
-
-2017-06-03
-Sample Output 1:
-
-1987-06-03
-2047-06-03
-Sample Input 2:
-
-2017-04-28
-Sample Output 2:
-
-1987-04-28
-2047-04-28
+_Write a program that reads a date from the standard input and prints two dates: 30 years before and after compared to the given date._
 ```java
+import java.time.*;
+import java.util.*;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        LocalDate date = LocalDate.parse(scanner.nextLine());
+        
+        System.out.println(get30YearsBefore(date));
+        System.out.println(get30YearsAfter(date));
+    }
+    
+    public static LocalDate get30YearsBefore(LocalDate date) {
+        return date.minusYears(30);
+    }
+
+    public static LocalDate get30YearsAfter(LocalDate date) {
+        return date.plusYears(30);
+    }
+}
 ```
 ***
 
 **2 weeks after:**
 
-Write a program that reads a date from the standard input and prints a date that is 2 weeks after.
-
- Report a typo
-Sample Input 1:
-
-2017-06-03
-Sample Output 1:
-
-2017-06-17
-Sample Input 2:
-
-2017-04-28
-Sample Output 2:
-
-2017-05-12
+_Write a program that reads a date from the standard input and prints a date that is 2 weeks after._
 ```java
 
 ```
