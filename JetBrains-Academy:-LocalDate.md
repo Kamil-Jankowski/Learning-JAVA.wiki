@@ -114,33 +114,53 @@ class Main {
 
 _Write a program that reads a date from the standard input and prints a date that is 2 weeks after._
 ```java
+import java.util.Scanner;
+import java.time.LocalDate;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String line = scanner.nextLine();
+        LocalDate date = LocalDate.parse(line);
+
+        LocalDate twoWeeksAfter = twoWeeksAfter(date);
+        System.out.println(twoWeeksAfter);
+    }
+    
+    public static LocalDate twoWeeksAfter(LocalDate date) {
+        return date.plusWeeks(2);
+    }
+}
 ```
 ***
 
 **Getting information on a day:**
 
-Write a program that reads a date from the standard input and output the following information on it:
+_Write a program that reads a date from the standard input and output the following information on it:_
 
-1) number of the day in the year;
+_1. number of the day in the year;_
 
-2) the number of the day in the month.
-
- Report a typo
-Sample Input 1:
-
-2017-06-03
-Sample Output 1:
-
-154 3
-Sample Input 2:
-
-2017-04-28
-Sample Output 2:
-
-118 28
+_2. the number of the day in the month._
 ```java
+import java.util.Scanner;
+import java.time.LocalDate;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String line = scanner.nextLine();
+        LocalDate date = LocalDate.parse(line);
+
+        String dayInfo = getDayInfo(date);
+        System.out.println(dayInfo);
+    }
+    
+    public static String getDayInfo(LocalDate date) {
+        int dayOfYear = date.getDayOfYear();
+        int dayOfMonth = date.getDayOfMonth();
+        return dayOfYear + " " + dayOfMonth;
+    }
+}
 ```
 ***
 
