@@ -166,106 +166,125 @@ class Main {
 
 **The first and the last day of a month:**
 
-Write a program that reads a year and a month and outputs the first and the last day of this month.
-
- Report a typo
-Sample Input 1:
-
-2017
-1
-Sample Output 1:
-
-2017-01-01 2017-01-31
+_Write a program that reads a year and a month and outputs the first and the last day of this month._
 ```java
+import java.util.Scanner;
+import java.time.LocalDate;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int year = Integer.parseInt(scanner.nextLine());
+        int month = Integer.parseInt(scanner.nextLine());
+
+        LocalDate[] borderDays = getFirstAndLastDayOfTheMonth(year, month);
+        System.out.println(borderDays[0] + " " + borderDays[1]);
+    }
+    
+    public static LocalDate[] getFirstAndLastDayOfTheMonth(int year, int month) {
+        LocalDate firstDay = LocalDate.of(year, month, 1);
+        LocalDate lastDay = firstDay.plusMonths(1).minusDays(1);
+        return new LocalDate[]{firstDay, lastDay};
+    }
+}
 ```
 ***
 
 **The last day of a month:**
 
-We normally speak of a day by addressing a month, for example, August 30. Another way to indicate a day is to give an order number to each day in a year. Then we could say, for example, "242nd day of the year".
+_We normally speak of a day by addressing a month, for example, August 30. Another way to indicate a day is to give an order number to each day in a year. Then we could say, for example, "242nd day of the year"._
 
-Write a program that reads a year and the number of a day in this year, and checks if the day is the last day of a month or not.
+_Write a program that reads a year and the number of a day in this year, and checks if the day is the last day of a month or not._
 
-The program must output either "true" or "false".
-
- Report a typo
-Sample Input 1:
-
-2017 31
-Sample Output 1:
-
-true
+_The program must output either "true" or "false"._
 ```java
+import java.util.Scanner;
+import java.time.LocalDate;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String[] line = scanner.nextLine().split("\\s+");
+        int year = Integer.parseInt(line[0]);
+        int day = Integer.parseInt(line[1]);
+
+        System.out.println(isLastDayOfTheMonth(year, day));
+    }
+    
+    public static boolean isLastDayOfTheMonth(int year, int day) {
+        LocalDate date = LocalDate.ofYearDay(year, day);
+        return date.plusDays(1).getDayOfMonth() == 1;
+    }
+}
 ```
 ***
 
 **The n-th day from the end of a month:**
 
-Write a program that prints the n-th day from the end of a month.
+_Write a program that prints the n-th day from the end of a month._
 
-The program must read a year, a month and an offset from the end of the month and output the date.
-
- Report a typo
-Sample Input 1:
-
-2017 1 1
-Sample Output 1:
-
-2017-01-31
+_The program must read a year, a month and an offset from the end of the month and output the date._
 ```java
+import java.util.Scanner;
+import java.time.LocalDate;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String[] line = scanner.nextLine().split("\\s+");
+        int year = Integer.parseInt(line[0]);
+        int month = Integer.parseInt(line[1]);
+        int shift = Integer.parseInt(line[2]);
+
+        LocalDate shiftedDate = getShiftedDateFromTheEndOfTheMonth(year, month, shift);
+        System.out.println(shiftedDate);
+    }
+    
+    public static LocalDate getShiftedDateFromTheEndOfTheMonth(int year, int month, int shift) {
+        LocalDate date = LocalDate.of(year, month, 1);
+        return date.plusMonths(1).minusDays(shift);
+    }
+}
 ```
 ***
 
 **Print dates of a year with an offset:**
 
-Write a program that prints all dates of the given year with a specified offset applied.
+_Write a program that prints all dates of the given year with a specified offset applied._
 
-It should read a starting date and a value of an offset (in days).
+_It should read a starting date and a value of an offset (in days)._
 
-In the output, dates should be printed in ascending order with the starting date included. Do not output the dates from the next year.
-
- Report a typo
-Sample Input 1:
-
-2017-12-19
-4
-Sample Output 1:
-
-2017-12-19
-2017-12-23
-2017-12-27
-2017-12-31
-Sample Input 2:
-
-2017-09-22
-100
-Sample Output 2:
-
-2017-09-22
-2017-12-31
+_In the output, dates should be printed in ascending order with the starting date included. Do not output the dates from the next year._
 ```java
+import java.util.*;
+import java.time.LocalDate;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        LocalDate date = LocalDate.parse(scanner.nextLine());
+        int offset = Integer.parseInt(scanner.nextLine());
+
+        List<LocalDate> offsetDates = getOffsetDates(date, offset);
+        offsetDates.forEach(System.out::println);
+    }
+    
+    public static List<LocalDate> getOffsetDates(LocalDate date, int offset) {
+        List<LocalDate> dates = new ArrayList<>();
+        LocalDate current = date;
+        while (current.getYear() == date.getYear()) {
+            dates.add(current);
+            current = current.plusDays(offset);
+        }
+        return dates;
+    }
+}
 ```
 ***
 
 **Find all mondays:**
 
-Write a program that reads a year and the number of a month (1-12) and prints dates of all Mondays of this month in the correct order (from the first to the last).
-
- Report a typo
-Sample Input 1:
-
-2017 1
-Sample Output 1:
-
-2017-01-02
-2017-01-09
-2017-01-16
-2017-01-23
-2017-01-30
+_Write a program that reads a year and the number of a month (1-12) and prints dates of all Mondays of this month in the correct order (from the first to the last)._
 ```java
 
 ```
