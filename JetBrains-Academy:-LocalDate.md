@@ -286,6 +286,37 @@ class Main {
 
 _Write a program that reads a year and the number of a month (1-12) and prints dates of all Mondays of this month in the correct order (from the first to the last)._
 ```java
+import java.util.*;
+import java.time.LocalDate;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String[] line = scanner.nextLine().split("\\s+");
+        int year = Integer.parseInt(line[0]);
+        int month = Integer.parseInt(line[1]);
+        int day = 1;
+
+        LocalDate date = LocalDate.of(year, month, day);
+
+        List<LocalDate> mondays = findMondays(date);
+        mondays.forEach(System.out::println);
+    }
+    
+    public static List<LocalDate> findMondays(LocalDate month) {
+        List<LocalDate> mondays = new ArrayList<>();
+        LocalDate current = month;
+        while (current.getMonth() == month.getMonth()) {
+            if ("MONDAY".equals(current.getDayOfWeek().toString())) {
+                mondays.add(current);
+                current = current.plusWeeks(1);
+                continue;
+            }
+            current = current.plusDays(1);
+        }
+
+        return mondays;
+    }
+}
 ```
 ***
