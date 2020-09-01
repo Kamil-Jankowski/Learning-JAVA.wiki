@@ -20,9 +20,15 @@ class Main {
 ```
 ***
 
-**Task:**
+**Some hours and minutes ago:**
 
+_Write a program that reads a point in time and prints another point in time at the specified number of hours and minutes before the given one._
 
+Input data format<br>
+_The first line contains a point in time in hours:minutes format. The second line contains two numbers: hours and minutes separated by a space._
+
+Output data format<br>
+_The single output line should contain a point in time before the input time in the same format._
 ```java
 
 ```
