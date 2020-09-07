@@ -77,11 +77,33 @@ public class Main {
 ```
 ***
 
-**Task:**
+**The passed hours since the beginning of year:**
 
+_Write a program that reads a date-time pair and calculates how many hours have passed since the beginning of the year (1st January, 00:00)._
 
+Input data format<br>
+_The first line contains a date-time pair in the format **year-month-dayThour:minute:second**._
+
+Output data format<br>
+_The line containing an integer number._
 ```java
+import java.util.Scanner;
+import java.time.LocalDateTime;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        LocalDateTime dateTime = LocalDateTime.parse(scanner.nextLine());
+        
+        System.out.println(countHours(dateTime));
+    }
+    
+    public static int countHours(LocalDateTime dateTime) {
+        int day = dateTime.getDayOfYear() - 1;
+        int h = dateTime.getHour();
+        return h + 24 * day;
+    }
+}
 ```
 ***
 
