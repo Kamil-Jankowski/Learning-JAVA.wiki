@@ -107,7 +107,31 @@ class Main {
 ```
 ***
 
-**Task:**
+**Add days and subtract hours:**
+
+
+```java
+
+```
+***
+
+**Adding N minutes:**
+
+
+```java
+
+```
+***
+
+**Subtracting hours and adding minutes:**
+
+
+```java
+
+```
+***
+
+**Whole hours between two date-time pairs:**
 
 
 ```java
