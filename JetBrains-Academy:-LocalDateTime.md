@@ -155,22 +155,93 @@ _Two lines: the first one containing date-time, the second one containing a numb
 Output data format<br>
 _The single line must contain a string with the result._
 ```java
+import java.util.Scanner;
+import java.time.*;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        LocalDateTime dateTime = LocalDateTime.parse(scanner.nextLine());
+        int minutes = Integer.parseInt(scanner.nextLine());
+        
+        addMinutesAndPrint(dateTime, minutes);
+    }
+    
+    public static void addMinutesAndPrint(LocalDateTime dateTime, int minutes) {
+        LocalDateTime dt = dateTime.plusMinutes(minutes);
+        LocalTime time = dt.toLocalTime();
+        int year = dt.getYear();
+        int day = dt.getDayOfYear();
+        
+        System.out.printf("%d %d %s", year, day, time);
+    }
+}
 ```
 ***
 
 **Subtracting hours and adding minutes:**
 
+_Write a program that subtracts N hours and adds M minutes to a date-time pair._
 
+Input data format<br>
+_The first line contains a date-time pair (year-month-dayThours:minutes). The second line contains two numbers separated by a space: hours to subtract and minutes to add._
+
+Output data format<br>
+_A single line with a date-time pair (year-month-dayThours:minutes)._
 ```java
+import java.util.Scanner;
+import java.time.LocalDateTime;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        LocalDateTime dateTime = LocalDateTime.parse(scanner.nextLine());
+        String[] inputs = scanner.nextLine().split("\\s+");
+        
+        int hours = Integer.parseInt(inputs[0]);
+        int minutes = Integer.parseInt(inputs[1]);
+        
+        System.out.println(dateTime.minusHours(hours).plusMinutes(minutes));
+    }
+}
 ```
 ***
 
 **Whole hours between two date-time pairs:**
 
+_Write a program that calculates how many whole hours are between the two date-time pairs of the same year._
 
+Input data format<br>
+_Two lines containing a date-time in a year-month-dayThour:minute format (without seconds and nanoseconds)._
+
+Output data format<br>
+_The line containing an integer non-negative number._
 ```java
+import java.util.Scanner;
+import java.time.LocalDateTime;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        LocalDateTime dt1 = LocalDateTime.parse(scanner.nextLine());
+        LocalDateTime dt2 = LocalDateTime.parse(scanner.nextLine());
+        
+        System.out.println(countHoursBetween(dt1, dt2));
+    }
+    
+    public static int countHoursBetween(LocalDateTime dt1, LocalDateTime dt2) {        
+        int minutesOfYear1 = dt1.getDayOfYear() * 24 * 60; // days * hours per day * minutes in an hour
+        int minutesOfYear2 = dt2.getDayOfYear() * 24 * 60;
+        
+        minutesOfYear1 += dt1.getHour() * 60;
+        minutesOfYear1 += dt1.getMinute();
+        
+        minutesOfYear2 += dt2.getHour() * 60;
+        minutesOfYear2 += dt2.getMinute();
+        
+        int minutesDifference = Math.abs(minutesOfYear1 - minutesOfYear2);
+        return minutesDifference / 60;
+    }
+}
 ```
 ***
