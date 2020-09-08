@@ -109,15 +109,51 @@ class Main {
 
 **Add days and subtract hours:**
 
+_Write a program that changes the given point of time: adds a certain number of days and subtracts a few hours._
 
+_Input and output date-time like this `2017-12-31T22:30`._
+
+Input data format<br>
+_The single line containing date-time and two numbers: days to add and hours to subtract. Input elements are separated by spaces._
+
+Output data format<br>
+_The output must contain only a date-time in the specified format._
 ```java
+import java.util.Scanner;
+import java.time.LocalDateTime;
 
+class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String[] inputLine = scanner.nextLine().split("\\s+");
+        LocalDateTime dateTimeInput = LocalDateTime.parse(inputLine[0]);
+        int daysPlus = Integer.parseInt(inputLine[1]);
+        int hoursMinus = Integer.parseInt(inputLine[2]);
+        
+        LocalDateTime dateTime = modifyDate(dateTimeInput, daysPlus, hoursMinus);
+        System.out.println(dateTime);
+    }
+    
+    public static LocalDateTime modifyDate(LocalDateTime dateTime, int daysToAdd, int hoursToSubtract) {
+        return dateTime.plusDays(daysToAdd).minusHours(hoursToSubtract);
+    }
+}
 ```
 ***
 
 **Adding N minutes:**
 
+_Write a program that adds N minutes to a given date and time and prints out the resulting year, day of the year, hours and minutes._
 
+_The input date-time should look like `2017-12-31T22:30:15`, the result date must be similar to `2018 139 19:50:15` (year, day of the year, hours, minutes, seconds)._
+
+_If the result has no seconds, the program must not print them._
+
+Input data format<br>
+_Two lines: the first one containing date-time, the second one containing a number of minutes to add._
+
+Output data format<br>
+_The single line must contain a string with the result._
 ```java
 
 ```
